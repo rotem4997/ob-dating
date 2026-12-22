@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Estimate dates for undated Old Babylonian contracts from the people named in them.
 
-Input:  the CDLI bulk export (cdli_cat.csv and cdliatf_unblocked.atf).
-Output: results/evaluation.json, results/estimates.csv
-Usage:  python ob_dating.py --cat cdli_cat.csv --atf cdliatf_unblocked.atf
+Input:  ob.ndjson, saved from cdli.earth by download.js.
+Output: results/evaluation.json, results/estimates_raw.csv
+Usage:  python ob_dating.py ob.ndjson
 """
-import argparse, collections as C, csv, json, math, os, random, re, sys
+import argparse, collections as C, csv, json, math, os, random, re
 import numpy as np
 
 # Middle Chronology, first regnal year (negative = BCE)
@@ -24,23 +24,20 @@ YEARS = np.arange(-1900, -1590)
 # Fixed on a 40% development split of the exactly dated tablets
 H, A_NAME, A_PAIR, TEMPER = 4, 2, .5, .7
 
-def load(cat, atf):
-    csv.field_size_limit(sys.maxsize)
-    K = {}
-    with open(cat, encoding='utf-8', errors='replace', newline='') as f:
-        for r in csv.DictReader(f):
-            if 'Old Bab' in (r.get('period') or '') and 'Early' not in r['period'] and 'Akkadian' in (r.get('language') or ''):
-                K[r['id_text'].zfill(6)] = {k: r.get(k) or '' for k in ('primary_publication', 'museum_no', 'provenience', 'dates_referenced')}
-    T, cur = {}, None
-    with open(atf, encoding='utf-8', errors='replace') as f:
+def load(path):
+    """Read the records saved by download.js."""
+    T, K = {}, {}
+    with open(path, encoding='utf-8') as f:
         for l in f:
-            l = l.rstrip('\n')
-            m = re.match(r'&P(\d+)', l)
-            if m:
-                cur = m.group(1).zfill(6); cur = cur if cur in K else None
-                if cur: T[cur] = []
-            elif cur and l.strip(): T[cur].append(l)
-    return {p: v for p, v in T.items() if any(LINE.match(l) for l in v)}, K
+            if not l.strip(): continue
+            x = json.loads(l); p = str(x['id']).zfill(6); d = x.get('dates_referenced'); pv = x.get('provenience')
+            pub = [y.get('publication', {}).get('designation', '')+' '+str(y.get('exact_reference') or '')
+                   for y in x.get('publications') or [] if y.get('publication_type') == 'primary']
+            K[p] = dict(primary_publication=(pub or [x.get('designation') or ''])[0].strip(), museum_no=x.get('museum_no') or '',
+                        provenience=(pv.get('provenience') if isinstance(pv, dict) else '') or '', dates_referenced=d if isinstance(d, str) else '')
+            L = [z.strip() for z in ((x.get('inscription') or {}).get('atf') or '').split('\n') if z.strip()]
+            if any(LINE.match(z) for z in L): T[p] = L
+    return T, K
 
 def clean(w): return re.sub(r'[#!?\*<>]', '', w).replace('_', '')
 def tokens(l): return re.sub(r'\(\$.*?\$\)', '', re.sub(r"^\d+'?\.[a-z]?\s*", '', l)).split()
@@ -81,6 +78,10 @@ def king(K, p):
 def year(K, p):
     k, y = king(K, p)
     return FIRST[k]+int(y)-1 if k in FIRST and y and y != '00' and int(y) <= LENGTH.get(k, 60) else None
+def series(K, p):
+    """Publication a tablet appeared in, without the text number."""
+    s = K[p]['primary_publication'] or K[p]['museum_no']
+    return re.sub(r'\s*[,(]?\s*(p?pl?\.|p\.|no\.|\d).*', '', s).strip() or s
 def city(K, p): return K[p]['provenience'].split(' (')[0].split('-')[0]
 def is_witnessed(lines):
     return sum(1 for l in lines if LINE.match(l) and re.search(r'(^|[\s_\[#])igi[\]_#]* ', re.sub(r"^\S+ ", '', l))) >= 2
@@ -94,17 +95,17 @@ class Dater:
     def __init__(s, T, K):
         s.T, s.K = T, K; s.Y = {p: year(K, p) for p in T}; s.F = {p: features(T[p]) for p in T}
         s.dated = sorted(p for p in T if s.Y[p] is not None)
-        s.idx, s.bycity = C.defaultdict(list), C.defaultdict(list)
+        s.idx, s.bycity, s.byseries = C.defaultdict(list), C.defaultdict(list), C.defaultdict(set)
         for p in s.dated:
-            s.bycity[city(K, p)].append(p)
+            s.bycity[city(K, p)].append(p); s.byseries[series(K, p)].add(p)
             for f in s.F[p]: s.idx[f].append(p)
         s.kern = {d: np.exp(-abs(YEARS-d)/H)/(2*H) for d in YEARS}; s.all = smooth([s.Y[p] for p in s.dated])
     def copies(s, p):
         """Copies of the same contract: never used as evidence."""
         c = C.Counter(q for f in s.F[p] for q in s.idx[f] if q != p)
         return {q for q, k in c.items() if k >= 4 and k >= .7*min(len(s.F[p]), len(s.F[q]))}
-    def predict(s, p):
-        ex = {p} | s.copies(p); c0 = city(s.K, p)
+    def predict(s, p, hide_series=False):
+        ex = {p} | s.copies(p) | (s.byseries[series(s.K, p)] if hide_series else set()); c0 = city(s.K, p)
         loc = [s.Y[q] for q in s.bycity[c0] if q not in ex] if c0 not in ('', 'uncertain') else []
         g = smooth(loc) if len(loc) >= 5 else s.all
         L, used = np.zeros(len(YEARS)), []
@@ -122,27 +123,34 @@ def widen(E):
     E = np.sort(E); return max(0, int(E[min(int(np.ceil((len(E)+1)*.8))-1, len(E)-1)]))
 def quantiles(R): return {i: widen([max(r[2]-r[0], r[0]-r[3]) for r in R if wbin(r[3]-r[2]) == i]) for i in range(4)}
 
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--cat', required=True); ap.add_argument('--atf', required=True); ap.add_argument('--out', default='results')
-    a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-    T, K = load(a.cat, a.atf); D = Dater(T, K)
-    test = [p for p in D.dated if is_witnessed(T[p])]
+def evaluate(D, tablets, hide_series):
     R = []
-    for p in test:
-        m, lo, hi, u, b = D.predict(p)
-        if u: R.append((D.Y[p], m, lo, hi, b))
+    for p in tablets:
+        m, lo, hi, u, b = D.predict(p, hide_series)
+        if u: R.append((D.Y[p], m, lo, hi, b, series(D.K, p)))
     e = np.array([abs(r[0]-r[1]) for r in R]); eb = np.array([abs(r[0]-r[4]) for r in R])
-    rg, cov, width = random.Random(0), C.defaultdict(list), C.defaultdict(list)
+    return R, dict(tablets=len(R), median_error=float(np.median(e)), mean_error=round(float(e.mean()), 1), within_5=round(float((e <= 5).mean()), 3),
+        within_15=round(float((e <= 15).mean()), 3), over_40=round(float((e > 40).mean()), 3), baseline_median_error=float(np.median(eb)), baseline_mean_error=round(float(eb.mean()), 1))
+
+def coverage(R):
+    """Calibrate on half of the publications, measure on the other half, 200 times."""
+    G, rg, cov, wid = sorted({r[5] for r in R}), random.Random(0), C.defaultdict(list), C.defaultdict(list)
     for _ in range(200):
-        s = R[:]; rg.shuffle(s); h = len(s)//2; q = quantiles(s[:h])
-        for r in s[h:]:
+        rg.shuffle(G); h = set(G[:len(G)//2]); q = quantiles([r for r in R if r[5] in h])
+        for r in R:
+            if r[5] in h: continue
             i = wbin(r[3]-r[2]); lo, hi = r[2]-q[i], r[3]+q[i]; w = '<=50' if hi-lo <= 50 else '>50'
-            cov[w].append(lo <= r[0] <= hi); width[w].append(hi-lo)
-    Q = quantiles(R)
-    ev = dict(tablets=len(T), exactly_dated=len(D.dated), dated_contracts_with_witnesses=len(test), with_shared_people=len(R),
-              median_error=float(np.median(e)), mean_error=round(float(e.mean()), 1), within_5=round(float((e <= 5).mean()), 3), within_15=round(float((e <= 15).mean()), 3),
-              over_40=round(float((e > 40).mean()), 3), baseline_median_error=float(np.median(eb)), baseline_mean_error=round(float(eb.mean()), 1),
-              range_coverage={k: round(float(np.mean(v)), 3) for k, v in cov.items()}, range_median_width={k: float(np.median(v)) for k, v in width.items()}, widening=Q)
+            cov[w].append(lo <= r[0] <= hi); wid[w].append(hi-lo)
+    return {w: dict(coverage=round(float(np.mean(cov[w])), 3), median_width=float(np.median(wid[w]))) for w in cov}
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('data'); ap.add_argument('--out', default='results')
+    a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+    T, K = load(a.data); D = Dater(T, K)
+    test = [p for p in D.dated if is_witnessed(T[p])]
+    R, strict = evaluate(D, test, True); _, loose = evaluate(D, test, False); Q = quantiles(R)
+    ev = dict(texts=len(T), exactly_dated=len(D.dated), dated_contracts_with_witnesses=len(test), hiding_whole_publication=strict,
+              hiding_one_tablet=loose, ranges=coverage(R), widening=Q)
     json.dump(ev, open(f'{a.out}/evaluation.json', 'w'), indent=1); print(json.dumps(ev, indent=1))
     rows = []
     for p in sorted(T):

@@ -4,33 +4,35 @@ Many Old Babylonian contracts have lost their date. Their witnesses and parties 
 
 ## Results
 
-Dates were hidden from 673 dated contracts with witnesses. In 640 of them at least one person was shared with another dated tablet from the same city.
+The main test hides a dated contract together with every other tablet from the same publication, then estimates its date. Tablets published together often come from one archive, so leaving them in makes the task too easy.
 
-| | This method | Guess from the city alone |
+| 711 contracts with witnesses | This method | Guess from the city alone |
 | --- | --- | --- |
-| Median error | 8 years | 36.5 years |
-| Mean error | 17.1 years | 45.6 years |
+| Median error | 11 years | 44 years |
+| Mean error | 20.3 years | 49.1 years |
 
-- 40% of estimates fall within 5 years and 68% within 15. About 10% are off by more than 40 years.
-- Each estimate has a range meant to contain the true date 80% of the time. On held-out halves, ranges of 50 years or less did so 81% of the time.
+- 33% of estimates fall within 5 years and 61% within 15. About 14% are off by more than 40 years.
+- Each estimate has a range meant to contain the true date 80% of the time. When calibrated on half of the publications and checked on the other half, ranges of 50 years or less did so 81% of the time.
+- If only the contract itself is hidden, the median error is 7 years. Real cases fall somewhere between the two.
 
-**Check against outside dates.** Fifteen tablets had no date in the data used here but are dated in ARCHIBAB or on the live CDLI site (`results/blind_check.csv`).
+**Tablets that came later.** The first version used an export from about 2022. CDLI has since added or dated 121 contracts it could be tested on. Its median error on them was 12 years, against 46 for the guess from the city (`results/later_tablets_test.csv`). It had claimed 8 years, and its ranges of 50 years or less held the true date only 66% of the time. This version was recalibrated because of that.
 
-- Ranges of 50 years or less: 11 tablets. Six have an exact year, with a median error of 2.5 years, and five of the six fall inside the range. For the other five only the reign is known: four estimates fall inside it and one misses by 3 years.
-- Wider ranges: 4 tablets, and only two fall inside the range. Do not rely on wide ranges.
+**Check against outside dates.** Fifteen tablets without a date in the first version are dated in ARCHIBAB or on the live CDLI site (`results/blind_check.csv`). Ten have a range of 50 years or less. Five of these have an exact year: all five are inside the range, with a median error of 3 years. For the other five only the reign is known, and every range overlaps it. Of the five with wider ranges, only two are inside. Do not rely on wide ranges.
 
 ## New estimates
 
-`results/estimates.csv` lists 28 contracts with a range of 50 years or less and no date on CDLI on 22 December 2026. The column `archibab_2026_12_22` says what was found in ARCHIBAB: 16 are listed there without a date, 10 were not found by museum number, and 2 were not checked. Some may already have been dated in print.
+`results/estimates.csv` lists 55 contracts with a range of 50 years or less and no date on CDLI on 22 December 2026. The column `archibab_2026_12_22` says what was found in ARCHIBAB: 12 are listed there without a date, 7 were not found by museum number, and 36 were not checked. Some may already have been dated in print.
 
-`results/estimates_raw.csv` holds every estimate, including wide ranges.
+`results/estimates_raw.csv` holds every estimate, including wide ranges and tablets dated elsewhere.
 
 ## Run it
 
+    npm install cdli-api-client
+    node download.js
     pip install numpy
-    python ob_dating.py --cat cdli_cat.csv --atf cdliatf_unblocked.atf
+    python ob_dating.py ob.ndjson
 
-The two input files are the CDLI bulk export (github.com/cdli-gh/data). They are not included here. The export used is from about 2022.
+The data is not included here. Results will change as CDLI is updated.
 
 ## How it works
 
@@ -45,8 +47,8 @@ Copies of the same contract are never used as evidence. Years follow the Middle 
 
 - Different people can share a name. The method does not tell them apart.
 - Only contracts with at least two witnesses are estimated. Lists of fields can name owners from earlier generations and mislead it: MHET 2/6, 894, a dated list, came out almost 100 years too early.
-- Most of the evidence is from Sippar. Results for other cities are weaker.
-- Three settings were chosen on 40% of the dated tablets, some of which are also among the 640 above. An earlier version tested only on the other 60% gave a median error of 7 years.
+- Most of the evidence is from Sippar.
+- Four settings were chosen on part of the older data, which is also in the main test.
 - No specialist has reviewed the estimates.
 
 ## Related work
@@ -57,4 +59,4 @@ The code and analysis were made with an AI model (Claude).
 
 ## License
 
-The code is released under the MIT License. The tablet data comes from CDLI and ARCHIBAB and is not covered by it.
+The code is released under the MIT License. The tablet data comes from CDLI (https://cdli.earth) and ARCHIBAB (https://archibab.fr) and is not covered by it.
