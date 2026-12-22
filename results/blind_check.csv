@@ -1,0 +1,16 @@
+cdli,publication,museum_no,external_date,external_first_bce,external_last_bce,estimate_bce,earliest_bce,latest_bce,width_years,error_years,in_range,source
+P258679,Fs de Meyer 159-168,CBS 01346,Ammi-saduqa 16,1631,1631,1634,1642,1627,15,3,yes,https://cdli.earth/P258679
+P511808,Fs Wilcke 313-332,BM 096998,Ammi-ditana 29,1655,1655,1652,1661,1644,17,3,yes,https://archibab.fr/T1959
+P511830,"NABU 1991/110, 3",BM 096990,Ammi-ditana 32,1652,1652,1652,1662,1644,18,0,yes,https://archibab.fr/T39135
+P512445,"Akkadica 137, 049 28",IM 082043,"Ammi-saduqa, year unknown",1646,1626,1638,1648,1628,20,0,overlaps,https://archibab.fr/T22258
+P366225,"CT 48, 029",BM 082424 & BM 082424A,"Apil-Sin, year unknown",1830,1813,1833,1839,1817,22,3,overlaps,https://archibab.fr/T21331
+P512421,"RA 104, 028-030",IM 082916,"Samsu-iluna, year unknown",1749,1712,1720,1737,1714,23,0,overlaps,https://archibab.fr/T13279
+P464385,"RA 069, 110 no. 01",BM 013153,Ammi-ditana or Ammi-saduqa,1683,1626,1650,1656,1632,24,0,overlaps,https://archibab.fr/T33405
+P258464,"PBS 08/2, 208",CBS 01130,Samsu-iluna 3,1747,1747,1747,1758,1728,30,0,yes,https://archibab.fr/T28785
+P256788,"OB Contracts, pl. E3 no. 32",UM 29-16-214,"Samsu-iluna, year unknown",1749,1712,1738,1756,1726,30,0,overlaps,https://cdli.earth/P256788
+P512561,"JCS 34, 174-175, 224 no. 35",OIM A26375,Hammurabi 41,1752,1752,1750,1777,1741,36,2,yes,https://archibab.fr/T2735
+P511800,Fs de Meyer 143-153 text F,BM 097489 & BM 097489a,Hammurabi 8,1785,1785,1779,1784,1738,46,6,no,https://archibab.fr/T24434
+P414611,DCS 099,BNUS 335,Rim-Sin 3,1820,1820,1790,1796,1745,51,30,no,https://cdli.earth/P414611
+P414613,DCS 101,BNUS 342,Samsu-iluna 7,1743,1743,1738,1772,1644,128,5,yes,https://cdli.earth/P414613
+P414616,DCS 104,BNUS 347,Rim-Sin 20,1803,1803,1735,1789,1633,156,68,no,https://cdli.earth/P414616
+P414684,DCS 098,BNUS 354,Samsu-iluna 8,1742,1742,1724,1790,1633,157,18,yes,https://cdli.earth/P414684
