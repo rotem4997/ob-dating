@@ -10,8 +10,12 @@ The rules were written before any model was trained (`RULES.md`; later additions
 | --- | --- | --- | --- |
 | This model | 2 years | 3.6 years | 61% |
 | This model, without the tablet's place | 2 years | 3.9 years | 56% |
-| Ordinary text classifier | 3 years | 4.9 years | 44% |
+| Strong opponent: blend of four standard methods, added later | 2 years | 3.6 years | 61% |
+| Well-tuned linear text classifier, added later | 2 years | 3.9 years | 57% |
+| Ordinary text classifier, poorly tuned | 3 years | 4.9 years | 44% |
 | Typical year of the place | 5 years | 6.9 years | 26% |
+
+**Correction, 22 December 2026.** This page first said that the model's mean error is 27% below that of an ordinary text classifier. That classifier was poorly tuned. We then built stronger opponents on the development volumes and ran them on these tablets after the test had been opened, so this comparison is not a clean test. Against a well-tuned linear classifier our mean error is 8% lower (95% interval 4 to 14%). Against a blend of four standard methods (two linear classifiers, nearest dated texts and a small transformer) it is a tie: 3.573 against 3.583 years, with a gain of 0.01 (95% interval -0.13 to 0.18). The blend is our own, not a published system.
 
 ProsopyEstimation (Klein, Romach and Gordin 2026, code unchanged) does not date every tablet, so it is compared on the tablets both methods date:
 
@@ -22,22 +26,22 @@ ProsopyEstimation (Klein, Romach and Gordin 2026, code unchanged) does not date 
 
 The range meant to hold the true year 80% of the time held it 81% of the time, and the 95% range 97%.
 
-**Five conditions were set in advance. Four held, one is undecided.**
+**Five conditions were set in advance. Three held. One held only against a poorly tuned opponent, so we no longer count it as met. One is undecided.**
 
 1. At most half the mean error of ProsopyEstimation with names only: held. The interval of the ratio reaches 0.53.
-2. At least 20% below the ordinary classifier: held (27%).
+2. At least 20% below the ordinary classifier: **not met** against a well-tuned one (8%). It held only against the poorly tuned one used in the test (27%).
 3. At least half of all tablets within two years: held (61%).
 4. The 80% range holds 75 to 85%: held.
-5. The same on tablets that had no year in 2021 and have one on CDLI now: **undecided**. There are only 20 such tablets, and the rule asked for 50. By the rules, the set of five is therefore not complete.
+5. The same on tablets that had no year in 2021 and have one on CDLI now: **undecided**. There are only 20 such tablets, and the rule asked for 50. The set of five is therefore not complete.
 
-**A further test on new tablets**, added to the rules before any of these dates was read: 4,785 tablets whose text CDLI added after October 2021. Estimates were saved first (`results/estimates_fixed_before_reading.txt`). Other tablets of the same collections could be known to the model here. Median error 2 years, mean 3.4, 60% within 2 years, and the 80% range held 81%. The ordinary classifier has a mean of 4.3. On the 4,338 tablets that ProsopyEstimation dates from names, the means are 3.3 and 6.8.
+**A further test on new tablets**, added to the rules before any of these dates was read: 4,785 tablets whose text CDLI added after October 2021. Estimates were saved first (`results/estimates_fixed_before_reading.txt`). Other tablets of the same collections could be known to the model here. Median error 2 years, mean 3.4, 60% within 2 years, and the 80% range held 81%. The poorly tuned classifier has a mean of 4.3. The stronger opponents were not run on these tablets. On the 4,338 tablets that ProsopyEstimation dates from names, the means are 3.3 and 6.8.
 
 **A small check added later:** 40 tablets without a year in the catalogue still have a readable year name. The saved estimates have a median error of 2 years and a mean of 3.3 (`results/yn_score.txt`). We read these year names ourselves.
 
 ## Limits
 
 - ProsopyEstimation was made for people identified by specialists. Here it gets raw names, so this is not its best case. Our model also uses wording.
-- An earlier study of one archive, "Dating Tablets in the Garshana Corpus" (Hearne et al., FLAIRS 2017), reports 79 to 84% accuracy. We have read only its abstract, which does not say what counts as correct. In a similar setting, with date lines removed, our model gets 55% of the tablets in exactly the right year and 81% within one year (`results/garshana.txt`). We therefore do not claim to be better than that study.
+- An earlier study of one archive, "Dating Tablets in the Garshana Corpus" (Hearne et al., FLAIRS 2017), reports 51 to 61% accuracy for classifiers that use personal names, and 73 to 84% when place names are added. It does not say outright that the unit is the exact year, or whether the lines with the date were removed. In our copy of the setting, on CDLI's texts and not on their annotated corpus, adding place names gives a rise of that size (to 71 to 77%) only when the places come from the date lines, because year names mention places. Without the date lines the result stays at 42 to 53%. A leak of the date into their features is therefore likely, but not proven. With date lines removed, our model gets 55% of the tablets in exactly the right year and 81% within one year (`results/garshana.txt`), and an ordinary support vector machine gets 57% in exactly the right year. We do not claim to be better than that study.
 - Nearly all tests use tablets that do have a date. Tablets without one may be harder.
 - The model assumes a date between 2075 and 2005 BCE.
 - Girsu is the weakest large site (mean error 5.0 years). Drehem is the best (1.7).
