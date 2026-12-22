@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Estimate dates for undated Old Babylonian contracts from the people named in them.
+"""Estimate dates for undated Old Babylonian contracts from the people named in them and from their wording.
 
-Input:  ob.ndjson and ob_legal.ndjson, saved from cdli.earth by download.js.
+Input:  ob.ndjson and ob_texts.ndjson, saved from cdli.earth by download.js.
 Output: results/evaluation.json, results/test_tablets.csv, results/estimates_raw.csv
-Usage:  python ob_dating.py ob.ndjson ob_legal.ndjson
+Usage:  python ob_dating.py ob.ndjson ob_texts.ndjson
 """
-import argparse, collections as C, csv, hashlib, json, os, re
+import argparse, collections as C, csv, hashlib, json, multiprocessing as mp, os, re
 import numpy as np
 from scipy.optimize import minimize
+from scipy.sparse import hstack
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
 
 # Middle Chronology, first regnal year (negative = BCE)
 FIRST = {'Sumu-abum': -1894, 'Sumu-la-El': -1880, 'Sumu-la-el': -1880, 'Sabium': -1844, 'Apil-Sin': -1830,
@@ -32,6 +35,18 @@ PARTS = [('m', 5, 2, 'same'), ('q', 3, .5, 'same'), ('m', 12, 5, 'other'), ('q',
 # Evidence from undated tablets that were estimated in a first pass
 SECOND = [('m', 8, 3), ('q', 4, 1)]
 
+# Shared name seen as a father in one tablet and as an active person in the other: the dates differ by about a generation.
+# Key: role in the tablet to date, then role in the dated tablet (f = father only, a = active). Values: shift and width in years.
+ROLES = {'aa': (0, 6), 'fa': (22, 14), 'af': (-22, 14), 'ff': (0, 12)}
+# Museum numbers close to each other often come from the same find or purchase
+LOTS = (100, 1000)
+# Wording model: 20-year periods, and the starting weights of all rows
+PERIODS = np.arange(-1885, -1590, 20)
+START = np.array([.9]+[.4]*7+[.1]*6+[.5])
+
+# Only these kinds of tablets get an estimate. School texts and literature can copy older names.
+DOCUMENTS = {'Legal', 'Administrative', 'Business / Contracts', 'Receipt', 'Marriage Documents', 'Dowries and other gifts', 'Purchase and sale contracts'}
+
 def load(path):
     """Read the records saved by download.js."""
     T, K = {}, {}
@@ -42,7 +57,8 @@ def load(path):
             pub = [y.get('publication', {}).get('designation', '')+' '+str(y.get('exact_reference') or '')
                    for y in x.get('publications') or [] if y.get('publication_type') == 'primary']
             K[p] = dict(primary_publication=(pub or [x.get('designation') or ''])[0].strip(), museum_no=x.get('museum_no') or '',
-                        provenience=(pv.get('provenience') if isinstance(pv, dict) else '') or '', dates_referenced=d if isinstance(d, str) else '')
+                        provenience=(pv.get('provenience') if isinstance(pv, dict) else '') or '', dates_referenced=d if isinstance(d, str) else '',
+                        genre={(z.get('genre') or {}).get('genre') for z in x.get('genres') or []}, school=bool(x.get('is_school_text')))
             L = [z.strip() for z in ((x.get('inscription') or {}).get('atf') or '').split('\n') if z.strip()]
             if any(LINE.match(z) for z in L): T[p] = L
     return T, K
@@ -148,11 +164,44 @@ def people(lines, lex):
     near = {i+k for i, l in enumerate(L) if OATH.search(re.sub(r'[#!?_<>]', '', l)) for k in range(-3, 2)}
     m |= {x for x in (same_spelling(c) for i, l in enumerate(L) if i not in near for c in words([l]) if not KINGS.search(c) and not EARLY.match(same_spelling(c))) if x in lex}
     return {'m': {x for x in m if not DAMAGED.search(x)}, 'q': {p for p in q if not DAMAGED.search(p[0]+p[1])}}
+# Kings as written in oaths. Used only for undated contracts, never in the tests: there it would give the answer away.
+OATH_KINGS = {'Hammurapi': 'ha-(am-)?mu-ra-(pi2|bi)', 'Samsu-iluna': 'sa-am-su2?-i-lu-na', 'Abi-ešuḫ': 'a-bi-e-szu-uh', 'Ammi-ditana': 'am-mi-di-ta-na',
+              'Ammi-saduqa': 'am-mi-s,a-du-qa', 'Rim-Sin': 'ri-im-({d}suen|sin)', 'Sin-muballit': '({d}suen|sin)-mu-ba-li-it', 'Apil-Sin': 'a-pil-({d}suen|sin)',
+              'Sabium': 'sa-bi-(um|u2)', 'Sumu-la-El': 'su-mu-la-(el3?|dingir|il)'}
+def oath_king(lines):
+    """The king by whom the parties swear, when exactly one is named."""
+    L = [re.sub(r'[\[\]#!?_<>]', '', l) for l in without_date(lines)]; found = set()
+    for i, l in enumerate(L):
+        if re.search(r'in-pa|it-mu|tesz2|\bnisz ', l): found |= {k for k, r in OATH_KINGS.items() if re.search(r'(?<![\w-])(?:'+r+r')(?![\w-])', ' '.join(L[max(0, i-2):i+2]))}
+    return found.pop() if len(found) == 1 else None
 def bucket(s): return int(hashlib.md5(s.encode()).hexdigest(), 16) % 100
+
+def body(lines):
+    """The contract before the first witness, and the witness lines. Dates come after the witnesses, so nothing near one is left."""
+    L = without_date(restored(lines)); t = lambda l: re.sub(r"^\S+ ", '', re.sub(r'[\[\]#!?_<>]', '', l))
+    k = [i for i, l in enumerate(L) if re.match(r'(igi|kiszib3?) ', t(l))]
+    if not k: return []
+    L = [l for i, l in enumerate(L) if i < k[0] or t(l).startswith('igi ')]
+    near = {i+k for i, l in enumerate(L) if OATH.search(re.sub(r'[#!?_<>]', '', l)) for k in range(-3, 2)}
+    return [l for i, l in enumerate(L) if i not in near]
+def wording(lines, who):
+    """Three views of the text: words with names and numbers masked, signs used to write names, signs used to write other words."""
+    known = who['m'] | {z for q in who['q'] for z in q}; text, signs = [], {True: [], False: []}
+    for l in body(lines):
+        w = []
+        for t in tokens(l):
+            c = re.sub(r'[\[\]]', '', clean(t)).replace('{disz}', ''); g = c.split('-')
+            if not c or 'x' in g or '...' in c or c in ('iti', 'mu') or c.endswith('-kam'): continue
+            royal = KINGS.search(c) or EARLY.match(same_spelling(c)); name = same_spelling(c) in known; number = re.match(r'^\d', c)
+            w.append('NAME' if royal or name else 'NUM'+re.sub(r'^[\d/]*', '', c) if number else c)
+            if len(g) > 1 and not royal and not number: signs[name] += g+[a+'_'+b for a, b in zip(g, g[1:])]
+        text.append(' '.join(w))
+    return ' EOL '.join(text), ' '.join(signs[True]), ' '.join(signs[False])
 
 DIST = abs(YEARS[:, None]-YEARS[None, :])
 LAP = {h: np.exp(-DIST/h)/(2*h) for h in (3, 4, 5, 6, 12)}
 WIDE = np.exp(-.5*(DIST/15)**2)
+def shifted(shift, h): return np.exp(-abs(YEARS[:, None]-YEARS[None, :]-shift)/h)/(2*h)
 SPREAD = {h: np.exp(-DIST/h)/np.exp(-DIST/h).sum(0) for h in (4, 8)}
 
 class Corpus:
@@ -168,6 +217,13 @@ class Corpus:
                 for x in s.F[p][f]: s.idx[f][x].append(p)
         cut = lambda M, p: M[s.span[p][0]-YEARS[0]:s.span[p][1]-YEARS[0]+1].mean(0)
         s.lap = {h: {p: cut(LAP[h], p) for p in s.span} for h in LAP}; s.wide = {p: cut(WIDE, p) for p in s.span}
+        s.role = {r: {p: shifted(*v)[:, s.span[p][0]-YEARS[0]:s.span[p][1]-YEARS[0]+1].mean(1) for p in s.span} for r, v in ROLES.items()}
+        s.fathers = {p: {b for a, b in s.F[p]['q']} for p in T}; s.sons = {p: {a for a, b in s.F[p]['q']} for p in T}
+        s.lot, s.by_lot = {}, C.defaultdict(list)
+        for p in T:
+            m = re.match(r'([A-Za-z][A-Za-z .]*?)\s*(?:\d{4}-)?0*(\d+)', K[p]['museum_no'] or ''); s.lot[p] = (m.group(1).strip(), int(m.group(2))) if m else None
+            if m and p in s.span: s.by_lot[s.lot[p][0]].append(p)
+        s.words = {p: wording(T[p], s.F[p]) for p in T if is_witnessed(T[p])}
         s.dated = sorted(p for p in T if s.Y[p] is not None); s.test = [p for p in s.dated if is_witnessed(T[p])]; s._copies = {}
     def copies(s, p):
         """Copies of the same contract, dated or not: never used as evidence."""
@@ -230,13 +286,39 @@ class Model:
         rows.append(np.log((sum(n*D.lap[4][q] for q, n in v.items())+s.all)/(sum(v.values())+1)/s.all) if v else np.zeros(len(YEARS)))
         return np.array(rows)
 
+    def more(s, p):
+        """Rows for ROLES and LOTS."""
+        D = s.D; g = np.exp(s.evidence(p)[0]); g /= g.sum(); out = {k: np.zeros(len(YEARS)) for k in (*ROLES, *LOTS)}
+        role = lambda q, x: 'f' if x in D.fathers[q] and x not in D.sons[q] else 'a'; weight = lambda q: 1 if D.city[q] == D.city[p] else .3
+        for x, Q in s.links(p, 'm'):
+            by = C.defaultdict(list)
+            for q in Q:
+                if q in s.ref: by[role(p, x)+role(q, x)].append(q)
+            for r, L in by.items(): out[r] += np.log((sum(weight(q)*D.role[r][q] for q in L)+2*g)/(sum(map(weight, L))+2)/g)
+        if D.lot[p]:
+            a, z = D.lot[p]; ex = D.copies(p); V = [(q, abs(D.lot[q][1]-z)) for q in D.by_lot[a] if q in s.ref and q not in ex]
+            for h in LOTS:
+                w = [(q, np.exp(-d/h)) for q, d in V if d < 5*h]
+                if w: out[h] = np.log((sum(v*D.wide[q]/D.wide[q].sum() for q, v in w)+2*g)/(sum(v for _, v in w)+2)/g)
+        return np.array(list(out.values()))
+    def style(s, ps, skip=()):
+        """One row per tablet: how much more likely each year is given the wording. Learned from dated contracts, copies of `ps` left out."""
+        D = s.D; ex = set(skip).union(*(D.copies(p) for p in ps)); tr = [p for p in D.test if p in s.ref and p not in ex]
+        y = np.array([np.argmin(abs(PERIODS-D.Y[p])) for p in tr]); A, B = [], []
+        for k in range(3):
+            v = TfidfVectorizer(token_pattern=r'\S+', lowercase=k == 0, ngram_range=(1, 2 if k == 0 else 1), min_df=5, sublinear_tf=True)
+            A.append(v.fit_transform([D.words[p][k] for p in tr])); B.append(v.transform([D.words[p][k] for p in ps]))
+        m = LogisticRegression(C=3, max_iter=300).fit(hstack(A).tocsr(), y); P = m.predict_proba(hstack(B).tocsr())
+        K = np.exp(-.5*((YEARS[None]-PERIODS[m.classes_][:, None])/12)**2); K /= K.sum(1, keepdims=True); prior = np.bincount(y, minlength=len(PERIODS))[m.classes_]/len(y)
+        return dict(zip(ps, np.log((P@K+1e-4)/(prior@K+1e-4))))
+
 def posterior(X, w): L = w@X; P = np.exp(L-L.max()); return P/P.sum()
 def quantile(P, q): return int(YEARS[min(np.searchsorted(P.cumsum(), q), len(YEARS)-1)])
 def summary(P): return quantile(P, .5), quantile(P, .1), quantile(P, .9)
 
 def fit(XS, ys, l2=.3):
     """Weights that minimise the continuous ranked probability score, pulled towards modest values."""
-    w0 = np.array([.9]+[.4]*(len(XS[0])-1))
+    w0 = START[:len(XS[0])]
     def f(w):
         s, g = 0, np.zeros(len(w))
         for X, y in zip(XS, ys):
@@ -244,19 +326,24 @@ def fit(XS, ys, l2=.3):
         return s/len(XS)+l2*((w-w0)**2).sum(), g/len(XS)+2*l2*(w-w0)
     return minimize(f, w0, jac=True, method='L-BFGS-B', bounds=[(0, 2)]*len(w0)).x
 
-def hide_publications(D, tablets, w1=None):
-    """Evidence for each tablet with every tablet of its publication hidden."""
-    X1, X = {}, {}; fold = lambda p: bucket('F'+D.series[p]) % FOLDS; M = {}
-    for i in range(FOLDS):
-        S = {D.series[p] for p in tablets if fold(p) == i}; M[i] = Model(D, {q for q in D.span if D.series[q] in S})
-        for p in tablets:
-            if fold(p) == i: X1[p] = M[i].evidence(p)
-    if w1 is None: w1 = fit([X1[p] for p in tablets if X1[p][1:].any()], [D.Y[p] for p in tablets if X1[p][1:].any()])
-    for i in range(FOLDS):
-        M[i].first_pass(w1)
-        for p in tablets:
-            if fold(p) == i and X1[p][1:].any(): X[p] = M[i].full(p)
-    return X, w1, fold
+def fold(D, p): return bucket('F'+D.series[p]) % FOLDS
+def hidden(D, tablets, i): return {D.series[p] for p in tablets if fold(D, p) == i}
+def one_fold(a):
+    """All rows for the tablets of one fold, with every tablet of their publications hidden."""
+    i, tablets, w1, skip = a; D = SHARED[0]; S = hidden(D, tablets, i); M = Model(D, {q for q in D.span if D.series[q] in S}); X1 = {p: M.evidence(p) for p in tablets if fold(D, p) == i}
+    if w1 is None: return X1
+    M.first_pass(w1); ps = [p for p in X1 if X1[p][1:].any()]; W = M.style(ps, skip) if ps else {}
+    return {p: np.vstack([M.full(p), M.more(p), W[p]]) for p in ps}
+SHARED = []
+def hide_publications(D, tablets, w1=None, skip=()):
+    """Evidence for each tablet with every tablet of its publication hidden. The wording model does not learn from `skip`."""
+    SHARED[:] = [D]
+    for p in tablets: D.copies(p)
+    with mp.get_context('fork').Pool(min(4, os.cpu_count())) as pool:
+        run = lambda w: {p: x for r in pool.map(one_fold, [(i, tablets, w, skip) for i in range(FOLDS)]) for p, x in r.items()}
+        if w1 is None:
+            X1 = run(None); ps = [p for p in tablets if X1[p][1:].any()]; w1 = fit([X1[p] for p in ps], [D.Y[p] for p in ps])
+        return run(w1), w1
 
 def wbin(w): return 0 if w <= 20 else 1 if w <= 40 else 2 if w <= 70 else 3
 def widen(E): E = np.sort(E); return max(0, int(E[min(int(np.ceil((len(E)+1)*.8))-1, len(E)-1)]))
@@ -264,12 +351,12 @@ def scores(e):
     e = np.array(e); return dict(tablets=len(e), median_error=float(np.median(e)), mean_error=round(float(e.mean()), 1), within_5=round(float((e <= 5).mean()), 3),
                                  within_15=round(float((e <= 15).mean()), 3), over_40=round(float((e > 40).mean()), 3))
 
-def train(D, tablets):
-    X, w1, fold = hide_publications(D, tablets); ps = sorted(X); R = {}
+def train(D, tablets, skip=()):
+    X, w1 = hide_publications(D, tablets, skip=skip); ps = sorted(X); R = {}
     for i in range(FOLDS):
-        tr = [p for p in ps if fold(p) != i]; w = fit([X[p] for p in tr], [D.Y[p] for p in tr])
+        tr = [p for p in ps if fold(D, p) != i]; w = fit([X[p] for p in tr], [D.Y[p] for p in tr])
         for p in ps:
-            if fold(p) == i: R[p] = summary(posterior(X[p], w))
+            if fold(D, p) == i: R[p] = summary(posterior(X[p], w))
     Q = {b: widen([max(R[p][1]-D.Y[p], D.Y[p]-R[p][2]) for p in ps if wbin(R[p][2]-R[p][1]) == b]) for b in range(4)}
     return w1, fit([X[p] for p in ps], [D.Y[p] for p in ps]), Q, R
 
@@ -282,7 +369,7 @@ def main():
     D = Corpus(T, K)
     # Test: 40% of the publications, tablets of the first file only. The second file was added later and is used for development.
     held = [p for p in D.test if p in first and bucket('lock'+D.series[p]) < 40]; dev = sorted(set(D.test)-set(held))
-    w1, w, Q, R = train(D, dev); X, _, _ = hide_publications(D, held, w1); H = {p: summary(posterior(X[p], w)) for p in sorted(X)}
+    w1, w, Q, R = train(D, dev, held); X, _ = hide_publications(D, held, w1); H = {p: summary(posterior(X[p], w)) for p in sorted(X)}
     cov, table = C.defaultdict(list), []
     for p, (m, lo, hi) in H.items():
         q = Q[wbin(hi-lo)]; lo, hi = lo-q, hi+q; cov['<=50' if hi-lo <= 50 else '>50'].append((lo <= D.Y[p] <= hi, hi-lo, abs(m-D.Y[p])))
@@ -294,19 +381,21 @@ def main():
     json.dump(ev, open(f'{a.out}/evaluation.json', 'w'), indent=1); print(json.dumps(ev, indent=1))
     save(f'{a.out}/test_tablets.csv', sorted(table, key=lambda r: (r['error_years'], r['cdli'])))
     M = Model(D); M.first_pass(w1); rows = []
-    for p in sorted(T):
-        if p in D.span or not is_witnessed(T[p]) or (king(K, p)[0] or '').strip('0 -x'): continue
-        X = M.full(p)
+    ps = [p for p in sorted(T) if p not in D.span and is_witnessed(T[p]) and not (king(K, p)[0] or '').strip('0 -x') and K[p]['genre'] & DOCUMENTS and not K[p]['school']]; W = M.style(ps)
+    for p in ps:
+        X = np.vstack([M.full(p), M.more(p), W[p]])
         if not X[1:5].any(): continue
-        m, lo, hi = summary(posterior(X, w)); q = Q[wbin(hi-lo)]
+        P = posterior(X, w); k = oath_king(T[p]); m, lo, hi = summary(P); q = Q[wbin(hi-lo)]; lo, hi = lo-q, hi+q
+        if k:
+            start, end = REIGN[k]; inside = (YEARS >= start) & (YEARS <= end); P = P*inside; m, lo, hi = summary(P/P.sum()); q = Q[wbin(hi-lo)]; lo, hi = max(start, lo-q), min(end, hi+q)
         u = [(f, x, [z for z in L if z in M.ref]) for f in 'qm' for x, L in M.links(p, f)]; u = [z for z in u if z[2]]
         date = lambda z: str(-D.span[z][0]) if D.Y[z] is not None else f'{-D.span[z][0]}-{-D.span[z][1]}'
         best = sorted(u, key=lambda z: (z[0] != 'q', len(z[2]), z[1]))[:6]
-        rows.append(dict(cdli='P'+p, publication=K[p]['primary_publication'], museum_no=K[p]['museum_no'], place=K[p]['provenience'].split(' (')[0],
-            estimate_bce=-m, earliest_bce=-(lo-q), latest_bce=-(hi+q), width_years=hi-lo+2*q, shared_people=len(u), father_son_matches=sum(z[0] == 'q' for z in u),
+        rows.append(dict(cdli='P'+p, publication=K[p]['primary_publication'], museum_no=K[p]['museum_no'], genre=', '.join(sorted(K[p]['genre'])), place=K[p]['provenience'].split(' (')[0],
+            estimate_bce=-m, earliest_bce=-lo, latest_bce=-hi, width_years=hi-lo, king_in_oath=k or '', shared_people=len(u), father_son_matches=sum(z[0] == 'q' for z in u),
             evidence=' | '.join((' son of '.join(x) if f == 'q' else x)+': '+', '.join(f'P{z} ({date(z)})' for z in L[:3]) for f, x, L in best)))
     rows.sort(key=lambda r: (r['width_years'], r['cdli'])); save(f'{a.out}/estimates_raw.csv', rows)
-    print(len(rows), 'undated contracts estimated;', sum(r['width_years'] <= 50 for r in rows), 'with a range of 50 years or less')
+    print(len(rows), 'undated documents estimated;', sum(r['width_years'] <= 50 for r in rows), 'with a range of 50 years or less')
 def save(path, rows):
     with open(path, 'w', newline='', encoding='utf-8') as f: w = csv.DictWriter(f, rows[0].keys()); w.writeheader(); w.writerows(rows)
 if __name__ == '__main__': main()
