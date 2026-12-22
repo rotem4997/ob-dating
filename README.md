@@ -14,9 +14,12 @@ It also uses titles: "Ilshu-bani the scribe" is matched as one person.
 | Cross-validation, 1,765 development contracts | Median error | Mean error |
 | --- | --- | --- |
 | Whole publication hidden (strict) | 7 years | 13.4 years |
-| Other dated texts of the publication visible (as in real use) | 5 years | 9.7 years |
+| Other dated texts of the publication visible | 5 years | 9.7 years |
+| Same, only the 83 contracts that the catalogue leaves undated and whose year name was read from the text | 6 years | 13.3 years |
 
-The two rows answer different questions. The second is easier, and is not an improvement over the first.
+The rows answer different questions. The second is easier, and is not an improvement over the first. The third is the best guide to the error on tablets that really have no date: they are harder than dated ones.
+
+**A trap we did not fall into.** Adding the dates of the neighbouring texts in the same publication cut the mean error from 9.7 to 7.9 years. It did nothing for the contracts in the third row (13.3 and 13.2). Editors often arrange dated texts by date, so the text number gives the answer away for dated tablets only. This evidence is not used.
 
 **Published estimates checked against the tablets themselves.** Among the 346 estimates published with version 5, 37 turned out to be tablets with a readable year name. The range held that year for 31 of them, and the median error was 4 years (`results/year_name_check.csv`). Two or three of the year names may be misread.
 
@@ -56,7 +59,7 @@ After that test the new dates were added. In cross-validation the mean error on 
 
 ## New estimates
 
-`results/estimates.csv` lists 285 documents with a range of 50 years or less, no exact date or king on CDLI on 22 December 2026, and no readable year name. Version 5 had 346, and 37 of those now have a date from their own year name. Weights and ranges for these estimates come from the "real use" row above. Six of the 285 carry the warning about places with few dated texts. The column `archibab_2026_12_22` says what was found in ARCHIBAB: 18 are listed there without a date, 10 were not found, and 257 were not checked. Some may already have been dated in print. The list includes administrative texts with witnesses.
+`results/estimates.csv` lists 285 documents with a range of 50 years or less, no exact date or king on CDLI on 22 December 2026, and no readable year name. Version 5 had 346, and 37 of those now have a date from their own year name. Weights and ranges for these estimates come from the second row of the table above. Six of the 285 carry the warning about places with few dated texts. The column `archibab_2026_12_22` says what was found in ARCHIBAB: 18 are listed there without a date, 10 were not found, and 257 were not checked. Some may already have been dated in print. The list includes administrative texts with witnesses.
 
 `results/estimates_raw.csv` holds every estimate, including wide ranges and tablets dated elsewhere.
 
