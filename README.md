@@ -62,6 +62,21 @@ The rows answer different questions. The second is easier, and is not an improve
 
 After that test the new dates were added. In cross-validation the mean error on contracts of those kings fell from 49 to 24 years (95% interval of the gain 14 to 33). The other contracts did not change (12.7 and 12.8). There is no clean test of version 6 with the new dates.
 
+**Compared with ProsopyEstimation on the same contracts.** The dating functions of ProsopyEstimation (Klein, Romach and Gordin 2026, code by DigitalPasts) were run unchanged, with their 17-year limit, on the contracts used here. The whole publication was hidden from both methods, and copies were left out. That method was built for people identified by specialists. Here there are only names, so a person was taken to be a name with the father's name, or the bare name when that gave no date.
+
+| Contracts, publication hidden | Version 8 | ProsopyEstimation |
+| --- | --- | --- |
+| Development contracts that get a date, of 1,771 | 1,764 | 1,470 |
+| Median error on those 1,470 | 7 years | 12 years |
+| Mean error on those 1,470 | 12.8 years | 23.7 years |
+| True year inside a range of the same width | 38% | 29% |
+
+- With name and father only, ProsopyEstimation dates 559 of these contracts. The mean error on them is 12.1 years, against 7.6 for version 8.
+- On the older held-out set it dates 185 of 214, with a median error of 12 years against 7. With name and father only (84 contracts) the difference is not significant.
+- Version 8 was developed on these contracts, and the held-out set has been used many times. With people identified by specialists, ProsopyEstimation could do better than it does here.
+
+**Weak spot: early texts.** Eighteen contracts name an early local king of Sippar (Immerum, Ilumma-ila or Buntahtun-ila), so they should be earlier than about 1845 BCE. They were never used before. Version 8 dates them about 20 years too late on average. Spreading the city's dates more evenly over the years cut this to about 14 years, but made the older held-out set worse (mean 18.3 years against 16.4), so it is not used. Treat estimates between about 1850 and 1800 BCE as possibly too late.
+
 **Weak spot: places with few dated texts.** In version 5, when a city had fewer than five dated texts to learn from, only 58% of the narrow ranges held the true date (24 contracts, nearly all from Kutalla). Estimates from such places are marked in the `warning` column and should not be relied on.
 
 **Clean test of version 4.** 336 dated contracts from 26 publications, found in a later and fuller CDLI download and never used before. The model and the test script were fixed before the download was complete, and the test was run once. Each contract was dated with its whole publication hidden. Copies of texts already known were left out.
@@ -124,7 +139,11 @@ Copies of the same contract are never used as evidence. Years follow the Middle 
 
 ## Related work
 
-Dating tablets through people is not new. For Nuzi, see "Computational Dating for the Nuzi Cuneiform Archive" (arXiv:2308.12883).
+Dating tablets through people is not new.
+
+- "Dating Tablets in the Garshana Corpus" (FLAIRS 2017) dates Ur III tablets from one archive by computer.
+- "Computational Dating for the Nuzi Cuneiform Archive" (arXiv:2308.12883) uses family trees at Nuzi.
+- Klein, Romach and Gordin 2026 (preprint, doi:10.21203/rs.3.rs-9033722) date Neo-Babylonian tablets through a network of people. Their method is compared with this one above.
 
 The code and analysis were made with an AI model (Claude).
 
