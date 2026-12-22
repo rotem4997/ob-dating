@@ -38,6 +38,19 @@ The range meant to hold the true year 80% of the time held it 81% of the time, a
 
 **A small check added later:** 40 tablets without a year in the catalogue still have a readable year name. The saved estimates have a median error of 2 years and a mean of 3.3 (`results/yn_score.txt`). We read these year names ourselves.
 
+**A check against another catalogue, which failed.** After the list below was first published, estimates for tablets without an exact year in CDLI were compared with the years in BDTNS (Database of Neo-Sumerian Texts, M. Molina, CSIC). The rules and the estimates were fixed first. 52 tablets had an exact year there and no trace of a year name in our copy of the text.
+
+| 52 tablets | This model | Typical year of the place | Ordinary classifier (poorly tuned) |
+| --- | --- | --- | --- |
+| Median error | 4 years | 7.5 years | 6 years |
+| Mean error | 9.5 years | 10.2 years | 8.8 years |
+| Within 2 years | 38% | 25% | 35% |
+
+- The gain over the typical year of the place is not significant, fewer than half are within two years, and the 80% range held only 60%. All three conditions of this test were missed.
+- With three more tablets from other published work, grades A and B did well: 14 of 16 within 2 years, mean error 1.1. Grades C and D did not: 7 of 39 within 2 years, mean error 12.6, no better than the typical year of the place.
+- The sample is small, and these are tablets on which two catalogues differ, so they are not a random draw.
+- The good results above are for tablets that have a date. They do not carry over to undated tablets in general.
+
 ## Limits
 
 - ProsopyEstimation was made for people identified by specialists. Here it gets raw names, so this is not its best case. Our model also uses wording.
@@ -50,18 +63,16 @@ The range meant to hold the true year 80% of the time held it 81% of the time, a
 
 ## Estimates
 
-`results/undated_tablets.csv` lists 12,633 tablets, tags, bullae and envelopes with a text on CDLI and no exact year in its catalogue on 22 December 2026. This does not mean that nobody has dated them: some may be dated in print. The grade comes from the probability the model gives to the two years on each side of its estimate. The shares are from dated tablets, near repeats left out:
+`results/undated_tablets.csv` lists 2,221 tablets, tags, bullae and envelopes with grade A or B, a text on CDLI and no exact year in its catalogue on 22 December 2026. The first version also listed 10,412 with grades C and D. They were removed after the failed check. This does not mean that nobody has dated them: some may be dated in print. The grade comes from the probability the model gives to the two years on each side of its estimate. The shares are from dated tablets, near repeats left out:
 
 | Grade | Probability | Tablets listed | Locked test, within 2 years | New tablets, within 2 years |
 | --- | --- | --- | --- | --- |
 | A | 80% or more | 364 | 98% | 99% |
 | B | 60 to 80% | 1,857 | 91% | 89% |
-| C | 40 to 60% | 3,137 | 66% | 62% |
-| D | below 40% | 7,275 | 28% | 30% |
 
-Treat grade D as a rough guess. `broken_mu_line` marks 629 tablets with a broken line that may have held a year name.
+`broken_mu_line` marks 171 tablets with a broken line that may have held a year name.
 
-`results/possible_year_name_on_tablet.csv` lists 464 more tablets with a line that looks like a year name, whole or in part. Read that line first. Some of these lines are not year names.
+`results/possible_year_name_on_tablet.csv` lists 464 more tablets with a line that looks like a year name, whole or in part. Read that line first, and ignore estimates there with grade C or D. Some of these lines are not year names.
 
 `results/locked_test.csv` and `results/new_tablets_test.csv` give the true year and every method's estimate for each tablet.
 

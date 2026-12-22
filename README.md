@@ -2,7 +2,7 @@
 
 Many Old Babylonian contracts have lost their date. Their witnesses and parties often appear in other contracts that do have one. This script uses those shared people, and the wording and spelling of the contract itself, to estimate when an undated contract was written.
 
-**Also here: Ur III tablets.** `ur3/` holds a separate model for administrative tablets of the Ur III period, its locked test and estimates for 12,633 tablets. On 12,243 locked tablets the median error is 2 years. See `ur3/README.md`. The rest of this page is about Old Babylonian contracts.
+**Also here: Ur III tablets.** `ur3/` holds a separate model for administrative tablets of the Ur III period, its locked test and estimates for 2,221 tablets. On 12,243 locked tablets that have a date the median error is 2 years. A check on undated tablets failed for the lower grades, which were removed. See `ur3/README.md`. The rest of this page is about Old Babylonian contracts.
 
 ## Results
 
