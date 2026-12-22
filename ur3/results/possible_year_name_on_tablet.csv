@@ -1,0 +1,465 @@
+cdli,publication,museum_no,place,catalogue_date,estimate_bce,estimate_as_year,earliest_80,latest_80,earliest_95,latest_95,chance_within_2_years,reliability,words,line
+P209335,Nisaba 9 187,BM 108119,Umma,,2027,Ibbi-Suen 2,2028,2026,2030,2024,0.89,A,93,mu ... ba-hul
+P108023,CST (JRL) 507,JRL 0507,Puzriš-Dagan,,2049,Šulgi 46,2050,2047,2052,2046,0.85,A,95,mu ... ba-hul
+P362484,Nisaba 33 365,PUL Ex 1037,Puzriš-Dagan,Šulgi.41.01.12 (us2-us2 year),2055,Šulgi 40,2057,2054,2059,2053,0.85,A,33,mu us2-sa e2 puzur4-isz-{d}da-gan ba-du3 mu us2-sa-bi
+P141265,UTI 5 3246,Ist Um 3246,Umma,,2034,Šū-Suen 4,2035,2032,2037,2030,0.84,A,107,mu us2-sa ...{ki} ba-hul
+P200148,UMTBM 1 = Nisaba 1 94,BM 104605,Umma,,2034,Šū-Suen 4,2035,2032,2037,2030,0.83,A,86,mu {d}szu-{d}suen ... x ...
+P389827,LB 2164,LB 2164,Puzriš-Dagan,Šulgi.44,2049,Šulgi 46,2051,2048,2054,2046,0.83,A,48,mu us2-sa ur-bi2-lum{ki} ba-hul
+P389938,LB 2348,LB 2348,Puzriš-Dagan,Šulgi.43,2045,Amar-Suen 2,2046,2043,2048,2042,0.83,A,29,mu ur-bi2-lum{ki} ba-hul
+P529590,TCT-SAMA 28,SAMA 86.138.797,Umma,Ibbi-Suen.03.13.00 (intercalated),2026,Ibbi-Suen 3,2028,2025,2029,2023,0.83,A,21,mu si-mu-ru-um ba-hul
+P515842,CUSAS 40 1058,IM —,Umma,,2031,Šū-Suen 7,2032,2029,2033,2027,0.82,A,18,mu us2-sa ... x ... ba-hul
+P519691,Nisaba 32 19,CUNES 48-03-003bis,Puzriš-Dagan,Šulgi.41.10.00 (us2-us2 year),2054,Šulgi 41,2056,2053,2058,2050,0.82,A,35,mu us2-sa e2 puzur4-isz-{d}da-gan ba-du3-a mu us2-sa-bi / mu us2-sa e2 puzur4-isz-{d}da-gan ba-du3-a mu us2-sa-bi
+P550408,AfO 55 (pp. 25-50) 31 2.5,UPS 7710114,Umma,,2072,Šulgi 23,2073,2070,2075,2068,0.82,A,13,mu 3(disz)-kam us2-sa-bi
+P113010,MLVS 1 p. 17-18 = p. 301-302,LB 0612,Puzriš-Dagan,,2028,Ibbi-Suen 1,2030,2027,2033,2026,0.8,B,446,mu us2-sa-ba-a
+P362417,Nisaba 33 624,PUL Ex 0969,Puzriš-Dagan,Šulgi.41.09.00 (us2-us2 year),2056,Šulgi 39,2058,2054,2060,2053,0.8,B,38,mu us2-sa e2 puzur4-isz-{d}da-gan ba-du3 mu us2-sa-bi
+P390117,LB 3050,LB 3050,Puzriš-Dagan,Šulgi.44,2049,Šulgi 46,2051,2048,2053,2046,0.8,A,19,mu us2-sa ur-bi2-lum{ki} ba-hul
+P506637,YRBC 373,RBC 00415,Puzriš-Dagan,,2047,Šulgi 48,2049,2046,2051,2043,0.8,A,56,mu ...{ki} ba-hul
+P507210,YRBC 1162,RBC 03304,Umma,Šū-Suen.--.00.8-10,2036,Šū-Suen 2,2038,2035,2040,2033,0.8,A,32,mu {d}szu-{d}suen lugal-e ...
+P519853,New IM 3 045,IM 221941,Irisagrig,,2026,Ibbi-Suen 3,2027,2024,2029,2021,0.79,B,41,mu {d}i-bi2-{d}suen lugal uri5{ki}-ma si-mu-ru{ki} mu-hul
+P275204,ICP varia 07,ICP 1227,Girsu,,2037,Šū-Suen 1,2038,2035,2041,2032,0.78,B,80,mu lu2-{d}nin-szubur-sze3 gen-na-me
+P390249,LB 3188,LB 3188,Puzriš-Dagan,Šulgi.38,2055,Šulgi 40,2057,2053,2058,2051,0.78,B,23,mu us2-sa e2 puzur4{isz}-{d}da-gan ba-du3
+P515457,CUSAS 40 673,IM —,Irisagrig,Ibbi-Suen.02!.08.00,2028,Ibbi-Suen 1,2030,2027,2032,2024,0.78,B,25,mu en {d}inanna
+P116897,MVN 13 125,FLP 1637,Puzriš-Dagan,,2041,Amar-Suen 6,2043,2040,2045,2037,0.77,B,140,mu ... {d}en-lil2 {d}nin-lil2
+P330155,CM 26 140,SM 1911.10.171,Puzriš-Dagan,,2041,Amar-Suen 6,2042,2039,2045,2036,0.77,B,51,mu sza-asz-ru{ki} ba-hul
+P507051,YRBC 869,RBC 02601,Puzriš-Dagan,"Šulgi.42.06.18, Šulgi.42.06.19",2054,Šulgi 41,2055,2052,2058,2050,0.77,B,25,mu sza-asz-ru{ki} ba-hul
+P507151,YRBC 964,RBC 03088,Umma,Amar-Suen.07.13.05 (intercalated),2040,Amar-Suen 7,2042,2039,2044,2036,0.77,B,52,mu us2-sa sza-asz-ru-um
+P303650,BPOA 7 2860,NCBT 01605,Puzriš-Dagan,,2049,Šulgi 46,2051,2047,2053,2045,0.76,B,72,mu ...{ki} ba-hul
+P407203,HSS 68 294,SM 1911.10.181,Puzriš-Dagan,,2034,Šū-Suen 4,2036,2032,2038,2030,0.76,B,40,mu {d}szu-{d}suen ...{ki} mu-hul
+P506916,YRBC 725,RBC 02447,Puzriš-Dagan,Šū-Suen.02.03.30 ?,2035,Šū-Suen 3,2036,2033,2038,2030,0.76,B,28,mu x ... {d}en-ki ...
+P101231,AnOr 1 240,BNUS 256,Umma,,2040,Amar-Suen 7,2041,2038,2043,2035,0.75,B,107,mu us2-sa
+P127691,RA 019 (pp. 1-44) 041 046a,ICP —,Girsu,,2037,Šū-Suen 1,2039,2036,2042,2033,0.75,B,54,mu geme2 usz-bar-sze3 gen-na
+P128932,SACT 1 177,SMUI 1913.14.1094,Puzriš-Dagan,,2049,Šulgi 46,2051,2047,2053,2046,0.75,B,54,mu ... ba-hul
+P362451,Nisaba 33 649,PUL Ex 1004,Puzriš-Dagan,Amar-Suen.05.04.30 ?,2042,Amar-Suen 5,2044,2040,2046,2038,0.75,B,14,mu en-unu6 {d}inanna unu{ki} ba-hun
+P506986,YRBC 796,RBC 02527,Puzriš-Dagan,Šulgi.32.11.00 (Reichskalender),2064,Šulgi 31,2066,2063,2069,2059,0.75,B,14,mu a-ra2 3(disz)-kam-ma-asz si-mu-ru-um{ki} ba-hul
+P507130,YRBC 942,RBC 03067,Umma,Šulgi.41.00.00 (us2-us2 year),2053,Šulgi 42,2055,2051,2057,2047,0.75,B,18,mu us2-sa e2 mu us2-sa-a-bi
+P101892,ArOr 62 (pp. 227-249) 244 I 874,Prague I 874,Umma,,2035,Šū-Suen 3,2037,2034,2040,2031,0.74,B,89,mu us2-sa AN-...
+P114588,MVN 6 132,Ist L 07133,Girsu,,2046,Amar-Suen 1,2048,2044,2052,2041,0.74,B,63,mu en {d}...
+P119990,MVN 18 629,MM 0921,Umma,,2030,Šū-Suen 8,2031,2028,2035,2025,0.74,B,39,mu {d}szu-{d}suen ...
+P390221,LB 3158,LB 3158,Puzriš-Dagan,Šū-Suen.--.09.13,2030,Šū-Suen 8,2032,2028,2035,2026,0.74,B,43,mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 ...
+P499191,01.IS.41 unpublished unassigned,01.IS.41,Puzriš-Dagan,Šulgi.47.[07.11],2049,Šulgi 46,2051,2048,2053,2046,0.74,B,67,mu us2-sa ur-bi2-lum{ki} ba-hul
+P101232,AnOr 1 241,BNUS 279,Umma,,2033,Šū-Suen 5,2035,2031,2036,2027,0.73,B,93,mu us2-sa ...-x
+P103573,AUCT 1 728,AUAM 73.1654,Puzriš-Dagan,,2042,Amar-Suen 5,2044,2040,2047,2038,0.73,B,16,mu ... ba-hun
+P105791,Berens 080,CBL CT 080,Girsu,,2037,Šū-Suen 1,2039,2035,2043,2032,0.73,B,101,mu szu-ku6-e-ne gen-na / mu ku6-sze3 gen-na
+P108852,DAS 70,AO 02556,Girsu,,2037,Šū-Suen 1,2039,2035,2042,2032,0.73,B,31,mu szu-ku6-e-ne-sze3 gen-na
+P127680,RA 019 (pp. 1-44) 040 018,ICP —,Girsu,,2037,Šū-Suen 1,2039,2035,2043,2032,0.73,B,88,mu erin2-na-sze3 gen-na-me
+P362381,Nisaba 33 587,PUL Ex 0932,Puzriš-Dagan,Šulgi.45.11.00 ?,2053,Šulgi 42,2055,2051,2057,2048,0.73,B,36,mu sza-asz-ru{ki} ba-hul
+P102755,"ASJ 19, p.147-228 p. 223 69",NHMU 0347,Umma,,2039,Amar-Suen 8,2041,2037,2043,2034,0.72,B,232,mu ... ba-hun
+P361770,Nisaba 33 744,PUL Ex 0158,Girsu,,2047,Šulgi 48,2049,2045,2052,2043,0.72,B,39,mu us2-sa ...
+P389872,LB 2249,LB 2249,Puzriš-Dagan,Šulgi.43,2049,Šulgi 46,2051,2048,2053,2044,0.72,B,34,mu ur-bi2-lum{ki} ba-hul
+P498382,YRBC 601,RBC 00653,Umma,,2035,Šū-Suen 3,2037,2033,2039,2031,0.72,B,94,mu us2-sa ...
+P105309,BCT 2 68,A.1160_1982,Umma,,2033,Šū-Suen 5,2034,2030,2036,2027,0.71,B,92,mu ... ba-du3
+P110514,ITT 2 645,Ist L 00645,Girsu,,2036,Šū-Suen 2,2038,2034,2041,2030,0.71,B,113,mu aga3-us2 lugal-ke4-ne-sze3 gen-na
+P315541,BPOA 1 4,BM 012467,Girsu,,2046,Amar-Suen 1,2048,2044,2051,2040,0.71,B,56,mu ...{ki} ba-hul
+P362175,Nisaba 33 405,PUL Ex 0720,Umma,"Šū-Suen.02.03.28, Šū-Suen.02.03.29",2035,Šū-Suen 3,2037,2033,2039,2030,0.71,B,43,mu ma2 {d}suen ba-ab-du8
+P390195,LB 3132,LB 3132,Puzriš-Dagan,Šulgi.45.08.14 ?,2050,Šulgi 45,2052,2048,2054,2045,0.71,B,28,mu {d}szul-gi lugal-e ur-bi2-lum{ki} lu-lu-bu{ki} si-mu-ru-um{ki} u3 kar2-har{ki} u4 1(asz)-sze3 sag-bi-sze3 BUR2-a bi2-in-ra-a
+P507143,YRBC 956,RBC 03080,Umma,Šulgi.43.00.00 !,2053,Šulgi 42,2054,2050,2056,2040,0.71,B,20,mu en {d}nanna
+P110510,ITT 2 641,Ist L 00641,Girsu,,2037,Šū-Suen 1,2039,2035,2044,2030,0.7,B,89,mu gu4 zuh-a-sze3 gen-na
+P126474,PDT 2 1139,Ist PD —,Puzriš-Dagan,,2047,Šulgi 48,2049,2045,2051,2042,0.7,B,24,mu ... ba-hul
+P203955,BM 021012,BM 021012,Girsu,"Šulgi.46.06.15, Šulgi.48.04.00 (us2-us2 year)",2047,Šulgi 48,2049,2045,2053,2043,0.7,B,158,mu ki-masz{ki} ba-hul / mu us2-sa ki-masz{ki} ba-hul / mu us2-sa ki-masz{ki} / mu us2-sa-a-bi / mu ki-masz{ki} ba-hul-ta
+P206368,BM 021357,BM 021357,Girsu,Šulgi.48.11d.00 (intercalated),2047,Šulgi 48,2049,2045,2052,2042,0.7,B,139,mu ha-ar-szi{ki} ba-hul
+P292015,NBC 00352,NBC 00352,Umma,,2072,Šulgi 23,2074,2069,2075,2040,0.7,B,61,mu 4(disz)-kam us2-sa
+P315961,PPAC 5 194,BM 014404,Girsu,,2033,Šū-Suen 5,2036,2032,2041,2029,0.7,B,90,mu ... uri5{ki} ...
+P362454,Nisaba 33 651,PUL Ex 1007,Puzriš-Dagan,"Šulgi.42.06.26, Šulgi.42.06.28",2054,Šulgi 41,2056,2051,2057,2049,0.7,B,30,mu sza-asz-ru{ki} ba-hul
+P362544,Nisaba 33 710,PUL Ex 1097,Puzriš-Dagan,Šulgi.39.02.00 (us2-us2 year),2056,Šulgi 39,2058,2055,2063,2051,0.7,B,29,mu us2-sa bad3 ma-da ba-du3 mu us2-sa-bi
+P362549,Nisaba 33 712,PUL Ex 1102,Umma,Šulgi.48.03.17 (us2-us2 year),2047,Šulgi 48,2049,2045,2052,2040,0.7,B,28,mu us2-sa ki-masz{ki} mu us2-sa-a-bi
+P376054,"Fs Pomponio 160, 3",BM 110193,Umma,"Šulgi.37.00.00, Šulgi.42.00.00",2045,Amar-Suen 2,2047,2043,2052,2034,0.7,B,27,mu bad3 ma-da ba-du3-ta / mu sza-asz-ru{ki} ba-hul
+P507214,YRBC 1166,RBC 03308,Umma,"Šū-Suen.06.03.11, Šū-Suen.07.01.00",2032,Šū-Suen 6,2034,2030,2038,2028,0.7,B,22,mu na-ru2-a mah-ta
+P517358,Nisaba 33 178,Schrijver 20-171,Puzriš-Dagan,Amar-Suen.06.12.10 ?,2041,Amar-Suen 6,2044,2039,2046,2038,0.7,B,51,mu sza-asz-ru{ki} ba-hul
+P117113,MVN 13 341,FLP 0343,Umma,,2030,Šū-Suen 8,2032,2028,2034,2026,0.69,B,90,mu x x ba-du3
+P134357,TMH NF 1-2 045,HS 1045,Nippur,,2030,Šū-Suen 8,2032,2028,2035,2025,0.69,B,25,mu en {d}...
+P361836,Nisaba 33 803,PUL Ex 0240,Girsu,Šulgi.48.00.00 (us2-us2 year),2047,Šulgi 48,2049,2045,2052,2042,0.69,B,34,mu us2-sa ki-masz{ki} mu us2-sa-bi
+P362413,Nisaba 33 619,PUL Ex 0965,Puzriš-Dagan,"Šulgi.41.02.22 (us2-us2 year), Šulgi.41.02.23 (us2-us2 year)",2054,Šulgi 41,2055,2051,2057,2049,0.69,B,56,mu us2-sa e2 puzur4-isz-{d}da-gan ba-du3-a mu us2-sa-bi
+P468891,YRBC 115,RBC 00126,Umma,Ibbi-Suen.03.13.00 (intercalated),2028,Ibbi-Suen 1,2030,2026,2035,2024,0.69,B,22,mu si-bu-ru-um{ki} ba-hul
+P506480,YRBC 81,RBC 00088,Puzriš-Dagan,Amar-Suen.04.09.00 ?,2043,Amar-Suen 4,2045,2041,2048,2038,0.69,B,41,mu en {d}nanna ba-hun
+P516313,CUSAS 40 1529,IM —,Irisagrig,,2028,Ibbi-Suen 1,2030,2026,2034,2023,0.69,B,26,mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4
+P104718,"AuOr 8, p.69-87 p. 82 3",MSD 008,Umma,,2051,Šulgi 44,2053,2049,2056,2046,0.68,B,19,mu x x-ru-um{ki} ba-hul
+P107211,BM Messenger 332,BM 020322,Girsu,,2038,Amar-Suen 9,2040,2036,2044,2030,0.68,B,46,u4 5(disz)-kam en-um-mi-li2 lu2 kas4 mu dumu dab5-ba-sze3 du-ni
+P121751,Nebraska 66,OPL —,Puzriš-Dagan,,2046,Amar-Suen 1,2048,2044,2051,2041,0.68,B,100,mu lugal-e ...{ki} mu-hul
+P205202,BM 025771,BM 025771,Girsu,Šū-Suen.--.--.--,2030,Šū-Suen 8,2032,2028,2037,2025,0.68,B,21,mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 ...
+P498154,YRBC 144,RBC 00155,Umma,,2044,Amar-Suen 3,2046,2042,2051,2040,0.68,B,38,mu us2-sa {d}...
+P507369,YRBC 1034,RBC 03161,Umma,,2048,Šulgi 47,2050,2046,2054,2043,0.68,B,46,mu us2-sa ...
+P514934,CUSAS 40 150,IM —,Irisagrig,"Amar-Suen.07.00.00, Amar-Suen.08.00.00",2038,Amar-Suen 9,2040,2036,2043,2027,0.68,B,26,mu hu-uh2-nu-ri{ki} ba-hul-ta
+P127699,RA 019 (pp. 1-44) 042 073,Souvay 21,Girsu,,2037,Šū-Suen 1,2039,2035,2045,2031,0.67,B,70,mu ug3-IL2-sze3 gen-na
+P203994,QNAR 1 BM 27723,BM 027723,Girsu,Šulgi.48.11d.00 (intercalated),2047,Šulgi 48,2049,2045,2053,2042,0.67,B,37,mu ha-ar-szi{ki} ba-hul
+P204040,BM 019975,BM 019975,Girsu,Šulgi.--.00.00,2046,Amar-Suen 1,2048,2044,2052,2041,0.67,B,302,mu {d}szul-gi ...
+P253689,CUSAS 39 41,MS 4679,Umma,,2034,Šū-Suen 4,2037,2032,2041,2030,0.67,B,593,sze sumun 1(esze3) GAN2 gu4 mu en-mah-gal-an-na ba-hun / sze sumun mu amar-{d}suen-ke4 ur-bi2-lum mu-hul / sze sumun mu en-unu6-gal-an-na ba-hun
+P389934,LB 2343,LB 2343,Puzriš-Dagan,Šulgi.--.03.26,2049,Šulgi 46,2051,2046,2053,2042,0.67,B,22,mu ...{ki} ba-hul
+P132991,TCTI 2 3791,Ist L 03791,Girsu,,2037,Šū-Suen 1,2039,2035,2043,2031,0.66,B,79,mu zi3 KA-sze3 gen-na
+P407472,HSS 68 507,SM 1911.10.477,Puzriš-Dagan,,2051,Šulgi 44,2053,2048,2055,2043,0.66,B,52,mu ...{ki} ...-hul
+P110512,ITT 2 643,Ist L 00643,Girsu,,2037,Šū-Suen 1,2039,2034,2043,2030,0.65,B,90,mu gada lugal-sze3 gen-na
+P207618,BM 020633,BM 020633,Girsu,,2049,Šulgi 46,2051,2047,2054,2044,0.65,B,19,mu us2-sa ...{ki} ba-hul
+P389972,LB 2389/1,LB 2389/1,Puzriš-Dagan,,2050,Šulgi 45,2052,2047,2054,2045,0.65,B,52,mu us2-sa ...
+P507197,YRBC 1150,RBC 03291,Umma,Amar-Suen.04.04.00 ?,2043,Amar-Suen 4,2046,2042,2053,2039,0.65,B,19,mu en {d}nanna ba-hun-ga2
+P104200,AUCT 2 382,AUAM 73.1081,Puzriš-Dagan,,2050,Šulgi 45,2052,2047,2054,2045,0.64,B,76,mu na-ru2-a {d}en-lil2-la2
+P275220,ICP varia 23,ICP 1257,Girsu,,2037,Šū-Suen 1,2039,2035,2045,2030,0.64,B,44,mu gesz-i3-ka-sze3 gen-na
+P299556,BPOA 10 pl. 2 NBC 8113,NBC 08113,Puzriš-Dagan,,2033,Šū-Suen 5,2035,2031,2040,2025,0.64,B,42,mu us2-sa ... ba ...
+P361944,Nisaba 33 914,PUL Ex 0350,Girsu,Šulgi.48.09.00 (us2-us2 year),2048,Šulgi 47,2050,2045,2054,2039,0.64,B,25,mu us2-sa ki-masz{ki} mu us2-sa-a-bi
+P407591,HSS 68 620,SM 1911.10.605,Puzriš-Dagan,"Amar-Suen.02.01.05, Amar-Suen.02.01.09",2048,Šulgi 47,2050,2045,2052,2040,0.64,B,21,mu ur-bi2-lum{ki} ba-hul
+P506995,YRBC 806,RBC 02537,Puzriš-Dagan,Amar-Suen.06.05.11 ?,2042,Amar-Suen 5,2045,2040,2051,2037,0.64,B,21,mu sza-asz-ru-um{ki} ba-hul
+P507193,YRBC 1146,RBC 03287,Umma,"Amar-Suen.03.05.00, Amar-Suen.05.01.00",2041,Amar-Suen 6,2043,2038,2047,2036,0.64,B,25,mu gu-za ba-dim2-ta
+P519825,New IM 3 017,IM 221951,Irisagrig,,2027,Ibbi-Suen 2,2030,2025,2038,2022,0.64,B,72,mu en-{d}inanna unu{ki}-ga masz2-e i3-pa3
+P519830,New IM 3 022,IM 226953,Irisagrig,,2027,Ibbi-Suen 2,2030,2025,2039,2022,0.64,B,50,mu en-{d}nanna unu{ki} masz2-e i3-pa3
+P519848,New IM 3 040,IM 226053,Irisagrig,,2039,Amar-Suen 8,2040,2035,2042,2028,0.64,B,17,mu {d}szu-{d}suen lugal uri5{ki}-ma
+P218220,SANTAG 7 145,NME H94633,Puzriš-Dagan,,2042,Amar-Suen 5,2044,2039,2046,2035,0.63,B,15,mu ... ba-hun
+P275251,ICP varia 54,ICP 1306,Girsu,,2038,Amar-Suen 9,2040,2035,2045,2031,0.63,B,80,mu e2-usz-bar-sze3 gen-na
+P361888,Nisaba 33 857,PUL Ex 0293,Girsu,Šulgi.48.08.00 (us2-us2 year),2047,Šulgi 48,2049,2045,2053,2037,0.63,B,32,mu us2-sa ki-masz{ki} mu us2-sa-bi
+P429644,ZA 101 (pp.1-71) p. 39 6N-T0173,IM —,Nippur,,2040,Amar-Suen 7,2042,2038,2058,2033,0.63,B,19,mu ... mu-hul
+P517364,Nisaba 33 184,Schrijver 20-177,Umma,Šulgi.41.00.00 (us2-us2 year),2053,Šulgi 42,2055,2050,2058,2044,0.63,B,10,mu us2-sa e2 puzur4-isz-{d}da-gan ba-du3-a mu us2-sa-bi
+P136094,"UCP 9/2 Part II, 90",HMA 9-02780,Umma,,2035,Šū-Suen 3,2037,2033,2040,2028,0.62,B,85,mu x x ba IGI x x ba-hul
+P138470,UET 9 339,IM — ?,Ur,,2023,Ibbi-Suen 6,2025,2020,2031,2016,0.62,B,35,mu ... ba-du3
+P145367,SAT 3 2167,YBC 01408,Umma,,2041,Amar-Suen 6,2044,2039,2047,2036,0.62,B,39,mu en {d}...
+P362196,Nisaba 33 426,PUL Ex 0741,Umma,Amar-Suen.05.09.00 (Reichskalender),2046,Amar-Suen 1,2049,2044,2052,2040,0.62,B,26,mu en unu{ki} ba-hun
+P362408,Nisaba 33 613,PUL Ex 0960,Puzriš-Dagan,Šulgi.45.12.19 ?,2041,Amar-Suen 6,2044,2039,2046,2036,0.62,B,12,mu sza-asz-ru{ki} ba-hul
+P506933,YRBC 743,RBC 02468,Puzriš-Dagan,,2032,Šū-Suen 6,2035,2030,2039,2027,0.62,B,10,mu {d}x-{d}suen lugal ... x ... mu-hul
+P532188,Fs Schretter 635,Fortunat 01,Puzriš-Dagan,"Šū-Suen.02.01.00, Šū-Suen.02.03.00, Šū-Suen.02.07.08",2036,Šū-Suen 2,2038,2033,2042,2028,0.62,B,30,mu ma2 dara3-abzu ba-ab-du8
+P138477,UET 9 346,IM — ?,Ur,,2024,Ibbi-Suen 5,2027,2022,2030,2018,0.61,B,83,mu en {d}inanna ...
+P361841,Nisaba 33 808,PUL Ex 0245,Girsu,"Amar-Suen.03.01.00, Amar-Suen.03.08.00 (us2-us2 year)",2049,Šulgi 46,2051,2046,2055,2036,0.61,B,38,mu us2-sa ur-bi2-lum{ki} ba-hul / mu us2-sa ur-bi2-lum{ki} ba-hul
+P361918,Nisaba 33 888,PUL Ex 0324,Girsu,"Šulgi.48.07.00, Šulgi.48.10.00",2048,Šulgi 47,2050,2045,2054,2034,0.61,B,45,mu ha-ar-szi{ki} ba-hul
+P362045,Nisaba 33 1010,PUL Ex 0487,Girsu,Šulgi.48.07.00 (us2-us2 year),2047,Šulgi 48,2050,2045,2054,2031,0.61,B,28,mu us2-sa ki-masz{ki} mu us2-sa-bi
+P518298,Nisaba 33 1123,Anonymous 518298,Nippur,Šulgi.31.00.00 ?,2064,Šulgi 31,2065,2056,2068,2032,0.61,B,13,mu kar2-har{ki} a-ra2 2(disz@t)-kam ba-hul
+P104171,AUCT 2 353,AUAM 73.2232,Puzriš-Dagan,,2041,Amar-Suen 6,2044,2039,2048,2035,0.6,B,139,mu ... ba-hul
+P113514,MVN 2 215,MAH 16309,Girsu,,2037,Šū-Suen 1,2039,2034,2043,2031,0.6,C,87,mu ma2-lah5-sze3 gen-na
+P128130,Rochester 25,Crozer 068,Puzriš-Dagan,,2047,Šulgi 48,2050,2045,2053,2042,0.6,B,50,mu ...{ki} ba-hul
+P145890,JCS 52 (pp. 1-53) 053 96,ASM 12127,Umma,,2036,Šū-Suen 2,2038,2033,2042,2029,0.6,C,10,mu kiszib3 lugal-ezem
+P389895,LB 2279,LB 2279,Puzriš-Dagan,Amar-Suen.--.08.10,2044,Amar-Suen 3,2047,2042,2051,2040,0.6,C,76,mu {d}amar-{d}suen lugal-e ...{ki} mu-hul
+P389905,LB 2300,LB 2300,Puzriš-Dagan,,2039,Amar-Suen 8,2041,2036,2044,2030,0.6,B,10,mu ... ba-hun
+P361814,Nisaba 33 776,PUL Ex 0218,Girsu,Šulgi.44.07.00 ?,2028,Ibbi-Suen 1,2031,2026,2049,2023,0.59,C,17,mu si-mu-ru-um{ki} ba-hul
+P361942,Nisaba 33 913,PUL Ex 0348,Girsu,Šulgi.48.07.00 (us2-us2 year),2048,Šulgi 47,2051,2045,2055,2029,0.59,C,30,mu us2-sa ki-masz{ki} mu us2-sa-bi
+P362391,Nisaba 33 597,PUL Ex 0942,Puzriš-Dagan,Šulgi.41.07.00 (us2-us2 year),2046,Amar-Suen 1,2049,2043,2051,2040,0.59,C,20,mu ha-ar-szi{ki} ba-hul
+P498416,YRBC 360,RBC 00402,Puzriš-Dagan,Amar-Suen.04.12.21 ?,2041,Amar-Suen 6,2043,2038,2045,2035,0.59,C,27,mu en {d}nanna ba-hun
+P516485,CUSAS 40 1701,IM —,Irisagrig,"Šū-Suen.07.01.00, Šū-Suen.07.12.00",2028,Ibbi-Suen 1,2031,2026,2034,2023,0.59,C,119,mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 na-ru2-a-mah {d}en-lil2 {d}nin-lil2-ra mu-ne-du3 / mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 ma-da za-ab-sza-li{ki} mu-hul
+P110013,HLC HLC 136 (pl. 099),OIM A31803,Girsu,,2037,Šū-Suen 1,2040,2034,2047,2029,0.58,C,48,mu szu-ku6-re-ne gen-na / mu dumu dab5-ba-ne-sze3 gen-na
+P203578,BM 020039,BM 020039,Girsu,"Šulgi.46.00.00, Šulgi.47.00.00 (us2 year)",2048,Šulgi 47,2051,2046,2055,2043,0.58,C,144,mu ki-masz{ki} ba-hul / mu us2-sa ki-masz{ki} ba-hul
+P362426,Nisaba 33 632,PUL Ex 0978,Puzriš-Dagan,"Šulgi.45.09.27, Šulgi.45.09.30",2054,Šulgi 41,2056,2050,2058,2048,0.58,C,63,mu ur-bi2-lum{ki} ba-hul
+P377995,PPAC 5 732,BM 086469,Girsu,,2046,Amar-Suen 1,2049,2044,2054,2040,0.58,C,16,mu ... ba-hul
+P514920,CUSAS 40 136,IM —,Irisagrig,"Amar-Suen.07.07.00, Amar-Suen.09.02.00",2030,Šū-Suen 8,2034,2028,2040,2025,0.58,C,26,mu hu-uh2-nu-ri{ki} ba-hul-ta
+P515445,CUSAS 40 661,IM —,Irisagrig,"Amar-Suen.07.00.00, Amar-Suen.09.00.00",2029,Šū-Suen 9,2032,2027,2040,2024,0.58,C,13,mu hu-uh2-nu-ri{ki} ba-hul-ta
+P207649,BM 024825,BM 024825,Girsu,,2048,Šulgi 47,2050,2043,2053,2031,0.57,C,21,mu us2-sa ...
+P506504,YRBC 142,RBC 00153,Umma,"Amar-Suen.06.01.00,  Amar-Suen.06.08.00",2037,Šū-Suen 1,2040,2035,2043,2032,0.57,C,25,mu sza-asz-szu2-ru-um{ki} (x x x) ba-hul
+P507293,YRBC 1106,RBC 03239,Umma,Amar-Suen.--.07.00,2038,Amar-Suen 9,2041,2036,2045,2033,0.57,C,23,mu {d}amar-{d}suen lugal-e ...
+P361920,Nisaba 33 890,PUL Ex 0326,Girsu,Šulgi.48.07.00 (us2-us2 year),2048,Šulgi 47,2052,2046,2056,2042,0.56,C,25,mu us2-sa ki-masz{ki} mu us2-sa-a-bi
+P406484,Nisaba 22 158,SM 1909.05.364,Girsu,,2045,Amar-Suen 2,2047,2041,2051,2037,0.56,C,53,mu ...-{d}suen lugal ...{ki} mu-hul
+P469490,YRBC 293,RBC 00334,Umma,Amar-Suen.03.00.00 ?,2050,Šulgi 45,2053,2047,2056,2038,0.56,C,16,mu us2-sa ur-bi2-i3-lum{ki} ba-hul
+P514986,CUSAS 40 202,IM —,Irisagrig,Šū-Suen.06.03.00 ?,2033,Šū-Suen 5,2035,2029,2038,2025,0.56,C,29,mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 ...-mah {d}en-lil2 {d}nin-lil2-ra mu-ne-du3
+P514989,CUSAS 40 205,IM —,Irisagrig,"Amar-Suen.07.00.00, Amar-Suen.08.00.00",2029,Šū-Suen 9,2032,2027,2040,2024,0.56,C,12,mu hu-uh2-nu-ri{ki} ba-hul-ta
+P119365,MVN 16 1317,Ist Um 1317,Umma,,2038,Amar-Suen 9,2042,2036,2047,2033,0.55,C,29,mu geme2 HA u3{ki} ba-hul
+P132409,TCTI 2 2816,Ist L 02816,Girsu,,2044,Amar-Suen 3,2047,2041,2050,2037,0.55,C,379,1(asz@c) nu eme6 su-su ur-{d}nin-gesz-zi-da mu lu2-la-ga en-nu-ta
+P201162,Princeton 2 164,PTS 0946,Umma,,2034,Šū-Suen 4,2036,2030,2039,2026,0.55,C,96,mu ... ba-hun
+P516226,CUSAS 40 1442,IM —,Garšana,Šū-Suen.--.02.00,2030,Šū-Suen 8,2033,2027,2039,2024,0.55,C,16,mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 ...
+P102285,"ASJ 9, p.203-275 p. 236 9",X.3.054,Umma,,2031,Šū-Suen 7,2034,2028,2042,2025,0.54,C,53,mu ... lugal uri5{ki} ...
+P126945,Princeton 1 256,PTS 0502,Umma,,2069,Šulgi 26,2071,2064,2073,2044,0.54,C,55,... x mu x ru ... ba-hul
+P127690,RA 019 (pp. 1-44) 041 046,ICP —,Girsu,,2038,Amar-Suen 9,2044,2036,2050,2033,0.54,C,61,mu ku6-sze3 gen-na
+P325561,Nisaba 32 170,CUNES 51-07-079,,,2027,Ibbi-Suen 2,2032,2025,2045,2022,0.54,C,93,mu en {d}...
+P406850,HSS 68 84,SM 1911.03.115,Puzriš-Dagan,,2053,Šulgi 42,2055,2049,2057,2047,0.54,C,27,mu us2-sa ...
+P499778,JCSSS 5 58,IM —,Du-Enlila,,2027,Ibbi-Suen 2,2032,2025,2038,2022,0.54,C,20,mu x x x ba-hul
+P515705,CUSAS 40 921,IM —,Garšana,,2032,Šū-Suen 6,2035,2030,2039,2026,0.54,C,19,mu us2-sa ...
+P519819,New IM 3 011,IM 221765,Irisagrig,,2028,Ibbi-Suen 1,2035,2026,2041,2024,0.54,C,31,mu {d}szu-suen lugal uri5{ki}-ma-ke4
+P519845,New IM 3 037,IM 226041,Irisagrig,,2028,Ibbi-Suen 1,2033,2026,2040,2023,0.54,C,18,mu en-nun-e ba-hug
+P141395,UTI 5 3376,Ist Um 3376,Umma,,2034,Šū-Suen 4,2037,2031,2042,2028,0.53,C,65,mu ... ba-du3
+P209514,Ontario 2 65,ROM 925.062.112,Umma,,2054,Šulgi 41,2058,2051,2063,2047,0.53,C,21,mu us2-sa ... x x ...
+P235406,USC 6594,USC 6594,Umma,,2043,Amar-Suen 4,2047,2040,2051,2035,0.53,C,26,mu x-{d}suen lugal ... mu-hul
+P362004,Nisaba 33 970,PUL Ex 0426,Girsu,,2047,Šulgi 48,2050,2044,2055,2037,0.53,C,10,mu us2-sa ...
+P362007,Nisaba 33 973,PUL Ex 0433,Girsu,"Šulgi.47.12.00 (us2 year), Šulgi.48.11.00 (us2-us2 year)",2049,Šulgi 46,2053,2046,2058,2042,0.53,C,34,mu us2-sa ki-masz{ki} mu us2-sa-bi
+P498114,YRBC 187,RBC 00199,Umma,"Amar-Suen.--.10.2, Amar-Suen.--.12.30",2038,Amar-Suen 9,2041,2035,2046,2032,0.53,C,24,mu {d}amar-{d}suen ...
+P515530,CUSAS 40 746,IM —,Irisagrig,"Amar-Suen.07.00.00, Amar-Suen.08.00.00",2029,Šū-Suen 9,2033,2026,2041,2023,0.53,C,34,mu hu-uh2-nu-ri{ki} ba-hul-ta
+P519835,New IM 3 027,IM 226935,Irisagrig,,2028,Ibbi-Suen 1,2035,2026,2040,2023,0.53,C,13,mu en-{d}inanna unu{ki} masz2-e i3-pa2
+P115726,MVN 9 083,EAH 00086a,Girsu,,2046,Amar-Suen 1,2049,2041,2053,2026,0.52,C,140,mu ... lugal-e ...
+P135976,"UCP 9/2 Part I, 72",HMA 9-02621,Umma,,2044,Amar-Suen 3,2048,2042,2051,2039,0.52,C,73,mu {d}gu-za ...
+P202296,QNAR 1 BM 20926,BM 020926,Girsu,Šulgi.--.07.00,2049,Šulgi 46,2053,2046,2060,2040,0.52,C,18,mu en-igi-ni-ib2-zu / mu ki-masz{ki} u3 hu-lim{ki} ba-hul
+P210039,LB 2423,LB 2423,Girsu,,2029,Šū-Suen 9,2038,2027,2052,2024,0.52,C,29,mu x x ba-du3
+P362228,Nisaba 33 454,PUL Ex 0773,Girsu,,2031,Šū-Suen 7,2035,2028,2044,2025,0.52,C,143,mu us2-sa ...
+P498300,YRBC 808,RBC 02539,Umma,Amar-Suen.06.13.00 (intercalated),2043,Amar-Suen 4,2046,2040,2055,2036,0.52,C,19,mu sza-asz-ru-um ba-hul
+P506452,YRBC 51,RBC 00058,Puzriš-Dagan,Amar-Suen.02.10.25 ?,2048,Šulgi 47,2050,2044,2053,2037,0.52,C,19,mu ur-bi2-lum{ki} ba-hul
+P515315,CUSAS 40 531,IM —,Irisagrig,"Amar-Suen.07.00.00, Amar-Suen.08.00.00",2037,Šū-Suen 1,2039,2031,2042,2027,0.52,C,37,mu hu-uh2-nu-ri{ki} ba-hul-ta
+P523839,Anonymous 523839 unpublished unassigned ?,Anonymous 523839,Puzriš-Dagan,,2047,Šulgi 48,2049,2043,2053,2040,0.52,C,15,mu x x x x{ki} x x x x x x x x x x
+P135665,TUT 094,VAT 02240,Girsu,,2047,Šulgi 48,2050,2043,2053,2035,0.51,C,938,mu {d}en-lil2-...
+P361867,Nisaba 33 836,PUL Ex 0272,Girsu,"Šulgi.41.06.00 (us2-us2 year), Šulgi.41.10.00 (us2-us2 year)",2053,Šulgi 42,2056,2049,2060,2040,0.51,C,27,mu us2-sa mu us2-sa-a-bi
+P362333,Nisaba 33 541,PUL Ex 0883,Puzriš-Dagan,"Šulgi.45.--.26, Šulgi.45.--.27",2053,Šulgi 42,2056,2050,2058,2047,0.51,C,97,mu ur-bi2-lum{ki} ba-hul
+P123064,OTR 129,CULC 006,Girsu,,2039,Amar-Suen 8,2047,2037,2058,2033,0.5,C,67,mu gada {d}en-lil2-la2-ka-sze3 gen-na / mu tug2 gada-sze3 gen-na
+P362046,Nisaba 33 1011,PUL Ex 0488,Girsu,Šulgi.42.11d.00 (intercalated),2045,Amar-Suen 2,2049,2042,2054,2031,0.5,C,28,mu sza-asz-ru-um{ki} ba-hul
+P384821,Robson CDLJ 2009/2 3.3,FSU 22,Umma,,2039,Amar-Suen 8,2042,2035,2045,2032,0.5,C,132,mu ...{ki} ba-hul
+P406889,HSS 68 121,SM 1911.03.154,Puzriš-Dagan,Šulgi.--.05.00,2048,Šulgi 47,2051,2044,2054,2040,0.5,C,13,mu {d}szul-gi lugal-e ...{ki} mu-hul
+P506404,YRBC 3,RBC 00003,Puzriš-Dagan,Šulgi.48.10.06 ?,2046,Amar-Suen 1,2049,2042,2051,2039,0.5,C,25,mu ha-ar-szi{ki} u3 hu-ur5-ti{ki} ba-hul
+P517269,Nisaba 33 81,Schrijver 20-055,Girsu,Amar-Suen.03.00.00 (us2 year) ?,2047,Šulgi 48,2049,2042,2055,2032,0.5,C,13,mu us2-sa {d}amar-{d}suen lugal-e mu-hul
+P110096,HLC HLC 222 (pl. 109),OIM A31885,Girsu,,2037,Šū-Suen 1,2042,2034,2050,2029,0.49,C,94,mu dumu dab5-ba sukkal-mah-ke4-ne gen-na
+P124372,"OMRO 56, p.1-19 p. 14-16 10",NMA —,Girsu,,2037,Šū-Suen 1,2040,2032,2044,2028,0.49,C,80,mu aga3-us2 lugal-ke4-ne-sze3 gen-na
+P128500,RTC 347,AO 03484,Girsu,,2037,Šū-Suen 1,2040,2033,2061,2030,0.49,C,44,mu siki saga udu kur-ka-sze3 gen-na
+P131248,SAT 1 139,BM 021255,Girsu,,2037,Šū-Suen 1,2040,2032,2048,2028,0.49,C,55,3(disz) id-gur2 i3 u4 3(disz)-kam dingir-ra-bi2 dumu nu-banda3 mu muszen-sze3 tusz-a
+P134017,TIM 6 12,IM 012223,,,2029,Šū-Suen 9,2035,2026,2047,2024,0.49,C,48,mu bad3 ri-im-{d}suen ba-du3
+P506678,YRBC 414,RBC 00457,Umma,Šulgi.38 or Šū-Suen.05.07.00,2037,Šū-Suen 1,2041,2034,2056,2030,0.49,C,21,mu us2-sa bad3 ba-du3
+P514852,CUSAS 40 68,IM —,Irisagrig,"Amar-Suen.07.07.00, Amar-Suen.09.02.00",2037,Šū-Suen 1,2039,2030,2041,2026,0.49,C,26,mu hu-uh2-nu-ri{ki} ba-hul-ta
+P515353,CUSAS 40 569,IM —,Umma,Šulgi.--.11.25 (us2 year),2028,Ibbi-Suen 1,2033,2025,2042,2023,0.49,C,17,mu us2-sa ... {d}szul-gi ...
+P516285,CUSAS 40 1501,IM —,Irisagrig,"Amar-Suen.07.00.00, Amar-Suen.09.00.00",2029,Šū-Suen 9,2033,2026,2039,2022,0.49,C,23,mu hu-uh2-nu-ri{ki} ba-hul-ta
+P110332,STH 2 = HSS 4 59,SM 1899.02.320,Girsu,,2037,Šū-Suen 1,2042,2034,2048,2029,0.48,C,111,mu ab-ba-kal-la sipa-sze3 gen-na / mu ha-gar-sur-ra-sze3 gen-na
+P138615,UET 9 484,IM — ?,Ur,,2014,Ibbi-Suen 15,2022,2012,2031,2008,0.48,C,16,mu x HI x{ki} ...
+P203007,BM 019981,BM 019981,Girsu,"Šulgi.44.07.00, Šulgi.44.12.00",2050,Šulgi 45,2053,2046,2056,2042,0.48,C,286,mu si-mu-ur4-ru-um{ki} lu-lu-bu{ki} a-ra2 1(u) la2 1(disz)-kam-asz ba-hul
+P209327,Nisaba 9 342,BM 108289,Umma,,2057,Šulgi 38,2060,2052,2062,2040,0.48,C,16,sza3 bala mu us2-sa
+P506541,YRBC 225,RBC 00243,Puzriš-Dagan,Amar-Suen.02.09.00 ?,2047,Šulgi 48,2052,2044,2062,2041,0.48,C,8,mu ur-bi2-lum{ki} ba-hul
+P515242,CUSAS 40 458,IM —,Irisagrig,Šū-Suen.--.05.19,2029,Šū-Suen 9,2034,2027,2039,2024,0.48,C,26,mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 ...
+P515248,CUSAS 40 464,IM —,Irisagrig,"Amar-Suen.07.00.00, Amar-Suen.08.00.00",2038,Amar-Suen 9,2041,2030,2048,2025,0.48,C,19,mu hu-uh2-nu-ri{ki} ba-hul-ta
+P519815,New IM 3 007,IM 226676,Irisagrig,Ibbi-Suen 01.00.15,2029,Šū-Suen 9,2034,2027,2039,2024,0.48,C,57,mu {d}i-bi2-suen lugal
+P105644,BE 3/1 92,CBS 11189,Nippur,,2035,Šū-Suen 3,2042,2032,2059,2027,0.47,C,151,mu ...{ki} ba-hul
+P205200,BM 020381,BM 020381,Girsu,Amar-Suen.--.00.00,2049,Šulgi 46,2052,2044,2055,2029,0.47,C,14,mu {d}amar-{d}suen
+P209255,NATU 1 = Nisaba 6 12,BM 106051,Umma,,2049,Šulgi 46,2060,2047,2062,2029,0.47,C,628,mu ...{ki} ba-hul
+P210004,LB 0545,LB 0545,Girsu,,2042,Amar-Suen 5,2046,2038,2051,2028,0.47,C,207,mu ... ba-dim2
+P361846,Nisaba 33 814,PUL Ex 0251,Girsu,"Šulgi.46.03.00 (us2 year), Šulgi.46.04.00 (us2 year)",2048,Šulgi 47,2051,2039,2055,2028,0.47,C,32,mu us2-sa ur-bi2-lum{ki} ba-hul
+P362107,Nisaba 33 1069,PUL Ex 0638,Puzriš-Dagan,Šulgi.44.04m.03 (intercalated),2048,Šulgi 47,2051,2043,2054,2037,0.47,C,13,mu a-ra2 1(u) la2 1(disz@t)-kam-asz si-mu-ru-um{ki} lu-lu-bu{ki} ba-hul
+P506887,YRBC 694,RBC 02414,Umma,Šū-Suen.--.--.-- ?,2037,Šū-Suen 1,2040,2034,2044,2031,0.47,C,47,mu ... lugal-e ... mu-du3
+P515317,CUSAS 40 533,IM —,Umma,"Šulgi.45.00.00, Amar-Suen.01.00.00 (us2 year)",2039,Amar-Suen 8,2042,2034,2049,2027,0.47,C,32,mu us2-sa ki-masz{ki} / mu ha-ar-szi{ki} ki-masz{ki} ba-hul / mu {d}amar-{d}suen lugal
+P106734,BIN 5 300,NBC 03404,Umma,,2042,Amar-Suen 5,2045,2038,2051,2035,0.46,C,39,gurum2 umma{ki} mu ze2
+P123220,OIP 104 303,YBC 09827,Nippur,,2028,Ibbi-Suen 1,2034,2026,2043,2022,0.46,C,40,mu si-mu-ur-ru-um ba-hul
+P320458,"AOAT 249, 073*, 084*-085*",BM 015362,Girsu,,2044,Amar-Suen 3,2051,2041,2060,2034,0.46,C,35,mu ... ki-masz{ki} ...-lu ...
+P518313,Nisaba 33 1143,Anonymous 518313,Umma,Šulgi.46.00.00 (us2 year) ?,2048,Šulgi 47,2051,2044,2054,2040,0.46,C,113,mu us2-sa ur-bi2-lum{ki} ba-hul
+P120177,MVN 19 60,BM 012710,Girsu,,2051,Šulgi 44,2055,2048,2059,2037,0.45,C,19,mu en {d}x masz-e i3-pa3
+P406036,Nisaba 22 85,SM 1899.02.274,Girsu,,2038,Amar-Suen 9,2043,2034,2051,2028,0.45,C,23,mu szu-ku6-re-ne gen-na
+P507182,YRBC 1135,RBC 03276,Umma,Amar-Suen.02.00.00 ?,2045,Amar-Suen 2,2050,2042,2055,2034,0.45,C,23,mu ur-bi2-lum{ki} ba-hul
+P100618,Aleppo 286,NMSA 4091,Umma,,2063,Šulgi 32,2066,2058,2070,2050,0.44,C,25,mu ...{ki} ba-hul
+P110279,STH 2 = HSS 4 6,SM 1899.02.002,Girsu,,2039,Amar-Suen 8,2043,2034,2047,2029,0.44,C,551,mu {d}szu-{d}suen ... mu-du3
+P123101,OTR 166,CULC 280,Girsu,,2047,Šulgi 48,2052,2043,2057,2034,0.44,C,86,mu ur-bi2-lum{ki} si-mu-ur4-ru-um{ki} ...
+P362122,Nisaba 33 1078,PUL Ex 0659,Umma,Šulgi.44.00.00 ?,2033,Šū-Suen 5,2037,2029,2043,2025,0.44,C,171,mu si-mu-ru-um{ki} ba-hul
+P469508,YRBC 208,RBC 00225,Umma,Šulgi.41.00.00 (us2-us2 year,2048,Šulgi 47,2054,2045,2059,2042,0.44,C,12,mu us2-sa e2 puzur4-da-gan ba-du3 mu us2-sa a-ra2 2(disz)-kam-bi
+P514822,CUSAS 40 38,IM —,Garšana,"Amar-Suen.07 09.00, Amar-Suen.07.13.00",2034,Šū-Suen 4,2037,2030,2039,2026,0.44,C,25,mu hu-uh2-nu-ri{ki} ba-hul-ta
+P515802,CUSAS 40 1018,IM —,Irisagrig,Šū-Suen.04.07.00 ?,2033,Šū-Suen 5,2036,2028,2040,2025,0.44,C,24,mu {d}szu-{d}suen lugal lugal uri5{ki}-ma-ke4 bad3 mar-tu ...
+P116202,MVN 11 189,SM 1911.10.172,Puzriš-Dagan,,2034,Šū-Suen 4,2040,2031,2047,2027,0.43,C,28,mu gu-za-la2-e-ne
+P138249,UET 9 118,IM — ?,Ur,,2025,Ibbi-Suen 4,2028,2020,2038,2009,0.43,C,36,mu en-...
+P138437,UET 9 306,IM — ?,Ur,,2024,Ibbi-Suen 5,2031,2021,2057,2016,0.43,C,25,mu ... za-ab-sza-li{ki} ...
+P361804,Nisaba 33 767,PUL Ex 0208,Girsu,Šulgi.42.05.00 ?,2047,Šulgi 48,2051,2041,2058,2031,0.43,C,15,mu sza-asz-ru-um ba-hul
+P362188,Nisaba 33 418,PUL Ex 0733,Umma,Amar-Suen.06.12d.00 (intercalated),2041,Amar-Suen 6,2045,2037,2050,2033,0.43,C,88,mu sza-asz-ru-um{ki} ba-hul
+P407321,HSS 68 381,SM 1911.10.307,Puzriš-Dagan,Šū-Suen.--.01.00,2048,Šulgi 47,2051,2042,2054,2035,0.43,C,22,mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 ...
+P507253,YRBC 1075,RBC 03208,Umma,Amar-Suen.06.13.00 (intercalated),2040,Amar-Suen 7,2043,2035,2046,2031,0.43,C,30,mu sza-asz-szu2-ru-um{ki} a-ra2 2(disz@t)-kam ba-hul
+P514886,CUSAS 40 102,IM —,Irisagrig,Šū-Suen.03.01.09 (us2 year) ?,2034,Šū-Suen 4,2037,2028,2040,2025,0.43,C,63,mu us2-sa ma2-dara4-abzu {d}en-ki-ka ba-ab-du8
+P515141,CUSAS 40 357,IM —,Irisagrig,Amar-Suen.08!.09.00,2029,Šū-Suen 9,2036,2026,2040,2024,0.43,C,20,mu en nun{ki} ba-hun
+P206115,BM 018273,BM 018273,Girsu,Šulgi.48.00.00 (us2-us2 year) ?,2045,Amar-Suen 2,2049,2039,2055,2031,0.42,C,24,mu us2-sa mu us2-sa-bi
+P206238,MVN 22 130,BM 013818,Girsu,,2036,Šū-Suen 2,2040,2030,2048,2027,0.42,C,68,mu usz-bar-e-ne-sze3 gen-na
+P235715,Anonymous 235715 unpublished unassigned ?,Anonymous 235715,,,2052,Šulgi 43,2055,2046,2059,2033,0.42,C,38,mu sza-asz-ru-um{ki} ba-hul
+P362003,Nisaba 33 969,PUL Ex 0425,Girsu,Šulgi.48.08.00 (us2-us2 year),2048,Šulgi 47,2052,2044,2058,2038,0.42,C,12,mu us2-sa mu us2-sa-bi
+P362178,Nisaba 33 408,PUL Ex 0723,Umma,,2030,Šū-Suen 8,2038,2027,2045,2025,0.42,C,38,mu en {d}...
+P131215,SAT 1 106,BM 020238,Girsu,,2037,Šū-Suen 1,2044,2033,2051,2027,0.41,C,78,2(ban2) zi3 ur-ku3-nun lu2 {gesz}tukul-gu-la a-ab-ba-sze3 mu ku6 gen-na
+P202825,BM 020594,BM 020594,Girsu,"Šulgi.41.12.00, Šulgi.42.06.00",2052,Šulgi 43,2056,2047,2061,2032,0.41,C,15,mu sza-asz-ru-um{ki} ba-hul
+P204561,BM 027817,BM 027817,Girsu,Amar-Suen.03.11d.00 (intercalated),2045,Amar-Suen 2,2049,2040,2053,2033,0.41,C,24,mu gu-za mah {d}en-lil2-la2 ba-dim2
+P332626,StLouis 155,SLAM 131:1922,Girsu,,2037,Šū-Suen 1,2046,2033,2063,2028,0.41,C,80,mu ku6-sze3 gen-na
+P361937,Nisaba 33 907,PUL Ex 0343,Girsu,Šulgi.48.08.00 (us2-us2 year),2052,Šulgi 43,2055,2047,2059,2043,0.41,C,27,mu us2-sa ki-masz{ki} mu us2-sa-bi
+P362223,Nisaba 33 450,PUL Ex 0768,Umma,Ibbi-Suen.04.09.00 (us2 year) ?,2041,Amar-Suen 6,2045,2035,2051,2027,0.41,C,20,mu us2-sa si-mu-ru-um{ki} ba-hul
+P506857,YRBC 1005,RBC 00723,Umma,Amar-Suen.--.00.00,2042,Amar-Suen 5,2045,2036,2050,2032,0.41,C,97,mu {d}amar-{d}suen ...
+P515084,CUSAS 40 300,IM —,,,2031,Šū-Suen 7,2035,2027,2041,2024,0.41,C,27,mu us2-sa alan gal mu us2-sa-bi
+P515135,CUSAS 40 351,IM —,Irisagrig,Amar-Suen.02.01.16 ?,2029,Šū-Suen 9,2038,2026,2043,2023,0.41,C,20,mu ur-bi2-lum{ki} ba-hul
+P516358,CUSAS 40 1574,IM —,Irisagrig,"Amar-Suen.07.07.00, Amar-Suen.09.02.00",2036,Šū-Suen 2,2039,2030,2042,2026,0.41,C,26,mu hu-uh2-nu-ri{ki} ba-hul-ta
+P128504,RTC 351,AO 03488,Girsu,,2038,Amar-Suen 9,2045,2034,2051,2029,0.4,C,76,a-ab-ba-sze3 mu ku6-sze3 gen-na
+P131269,SAT 1 160,BM 020152,Girsu,,2040,Amar-Suen 7,2045,2036,2051,2028,0.4,D,72,6(disz) sila3 kasz u4 2(disz)-kam e2-ki-du10 muhaldim lugal mu nam-ar-gi4-num2-sze3 gen-na
+P134321,TMH NF 1-2 009,HS 1009,Nippur,,2030,Šū-Suen 8,2035,2026,2046,2024,0.4,D,19,mu ... ba-hun
+P205657,BM 029642,BM 029642,Girsu,"Šū-Suen.06.11.12, Šū-Suen.08.11.05",2031,Šū-Suen 7,2041,2028,2048,2025,0.4,D,124,mu na-ru2-a ba-du3-ta
+P206062,BM 025207,BM 025207,Girsu,Ibbi-Suen.03.11d.00 (intercalated),2030,Šū-Suen 8,2034,2026,2046,2023,0.4,D,20,mu si-mu-ru-um{ki} ba-hul
+P234810,KM 89016,KM 89016,Girsu,,2047,Šulgi 48,2050,2036,2056,2027,0.4,C,18,mu ... ba-hul
+P433120,"Reid, forthcoming",X.3.146,,,2041,Amar-Suen 6,2046,2037,2052,2031,0.4,D,18,mu ... {d}szu-{d}suen lugal uri5{ki}-ma-ke4 bad3 mar-tu mu-ri-iq-ti-id-ni-im mu-du3
+P507087,YRBC 899,RBC 03024,Umma,Šulgi.43 or Amar-Suen.07.00.00,2054,Šulgi 41,2057,2048,2062,2043,0.4,C,11,mu us2-sa sza-asz-ru-um{ki} ba-hul
+P515199,CUSAS 40 415,IM —,Irisagrig,"Amar-Suen.07.00.00, Amar-Suen.09.00.00",2031,Šū-Suen 7,2037,2028,2040,2025,0.4,D,17,mu hu-uh2-nu-ri{ki} ba-hul-ta
+P517254,Nisaba 33 64,Schrijver 20-038,Puzriš-Dagan,"Šulgi.42.11.19, Šulgi.42.11.20",2043,Amar-Suen 4,2047,2040,2050,2037,0.4,D,102,mu sza-asz-ru{ki} ba-hul
+P517491,Nisaba 33 315,Schrijver 20-313,Girsu,"Šulgi.41.07.00, Šulgi.41.10.00 (us2-us2 year)",2046,Amar-Suen 1,2049,2038,2055,2029,0.4,C,27,mu us2-sa mu puzur4-isz-da-gan mu us2-sa
+P119817,MVN 18 456,MM 0650,Umma,,2049,Šulgi 46,2052,2040,2055,2035,0.39,D,11,mu ... ba-hul
+P208358,BM 027493,BM 027493,Girsu,,2051,Šulgi 44,2059,2047,2064,2043,0.39,D,47,mu ...-x{ki} ba-hul
+P272701,Fowler X77-336,Fowler X77-336,Umma,,2043,Amar-Suen 4,2049,2039,2054,2034,0.39,D,17,mu x x x ...-x-um{ki} ba-hul
+P362348,Nisaba 33 555,PUL Ex 0898,Umma,"Ibbi-Suen.03.03.01, Ibbi-Suen.03.03.03",2029,Šū-Suen 9,2039,2026,2053,2024,0.39,D,30,mu si-mu-ru-um{ki} ba-hul
+P507250,YRBC 1072,RBC 03205,Umma,Amar-Suen.--.10.00,2046,Amar-Suen 1,2052,2042,2056,2038,0.39,D,20,mu {d}amar-{d}suen lugal uri5{ki}-ma-ke4 ... mu-hun
+P110903,ITT 2 1034,Ist L 01034,Girsu,,2034,Šū-Suen 4,2040,2030,2048,2026,0.38,D,31,mu {d}szu-{d}suen lugal-e ...
+P145883,JCS 52 (pp. 1-53) 052 89,ASM 12060,Umma,,2035,Šū-Suen 3,2049,2030,2072,2026,0.38,D,93,mu {d}... mu-du3
+P317148,PPAC 5 283,BM 015890,Girsu,,2046,Amar-Suen 1,2050,2039,2053,2029,0.38,D,120,mu ... ba-hul
+P330682,AAICAB 1/4 TCICA 30,Anonymous 330682,Puzriš-Dagan,,2044,Amar-Suen 3,2049,2040,2052,2036,0.38,D,12,mu ...{ki} ...
+P515221,CUSAS 40 437,IM —,Irisagrig,"Amar-Suen.07.07.00, Amar-Suen.09.02.00",2036,Šū-Suen 2,2039,2027,2041,2024,0.38,D,16,mu hu-uh2-nu-ri{ki} ba-hul-ta
+P516041,CUSAS 40 1257,IM —,Irisagrig,Šū-Suen.06.00.00 ?,2030,Šū-Suen 8,2038,2027,2042,2023,0.38,D,16,mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 ...-mah {d}en-lil2 {d}nin-lil2-ra mu-ne-dim2
+P106619,BIN 5 185,NBC 03195,Umma,,2044,Amar-Suen 3,2048,2037,2052,2030,0.37,D,32,mu ...{ki} ...-x
+P112999,Travail du métal p. 289 20,AO 04302,Girsu,,2044,Amar-Suen 3,2053,2040,2062,2033,0.37,D,168,mu ka5-a gu-za-la2
+P145575,Iraq 62 (p. 21-63) 055 JRL 1082,JRL 1082,Girsu,,2047,Šulgi 48,2052,2043,2062,2037,0.37,D,28,mu ... x x ... mu us2-sa-bi-ta
+P200897,Script.vKampen 05,SCBA —,Umma,,2037,Šū-Suen 1,2044,2033,2053,2027,0.37,D,18,mu sza-sza-ru-um{ki} ba-hul
+P361792,Nisaba 33 761,PUL Ex 0193,Girsu,Šulgi.48.00.00 (us2-us2 year),2048,Šulgi 47,2057,2044,2065,2036,0.37,D,212,mu us2-sa ki-masz{ki} mu us2-sa-a-bi
+P361824,Nisaba 33 791,PUL Ex 0228,Girsu,Šulgi.48.00.00 (us2-us2 year),2049,Šulgi 46,2053,2043,2057,2027,0.37,D,16,mu us2-sa mu us2-sa-bi
+P406464,Nisaba 22 105,SM 1909.05.342,Girsu,,2040,Amar-Suen 7,2045,2036,2056,2029,0.37,D,124,5(disz) sila3 zi3 {d}en-lil2-la2 mu sukkal
+P514821,CUSAS 40 37,IM —,Irisagrig,,2030,Šū-Suen 8,2038,2027,2045,2024,0.37,D,24,mu ...{ki} ...-hul
+P515386,CUSAS 40 602,IM —,Irisagrig,"Amar-Suen.07.07.00, Amar-Suen.09.02.00",2036,Šū-Suen 2,2039,2029,2042,2025,0.37,D,12,mu hu-uh2-nu-ri{ki} ba-hul-ta
+P515464,CUSAS 40 680,IM —,Irisagrig,"Amar-Suen.07.07.00, Amar-Suen.09.02.00 ?",2036,Šū-Suen 2,2039,2029,2042,2026,0.37,D,35,mu hu-uh2-nu-ri{ki} ba-hul-ta
+P516560,CUSAS 40 1776,IM —,Umma,Amar-Suen.02.01.?,2031,Šū-Suen 7,2037,2027,2045,2025,0.37,D,28,mu ur-bi2-lum{ki} ba-hul
+P201391,Princeton 2 392,PTS 1292,Umma,,2041,Amar-Suen 6,2045,2037,2049,2034,0.36,D,67,mu ... ba-dim2
+P315469,Nisaba 15 1117,Anonymous 315469,Irisagrig,,2030,Šū-Suen 8,2036,2027,2041,2024,0.36,D,11,mu bad3 ba-du3
+P498399,YRBC 126,RBC 00137,Umma,Šulgi.38.00.00 (us2 year) ?,2060,Šulgi 35,2064,2055,2068,2041,0.36,D,17,mu us2-sa bad3 ba-du3
+P515218,CUSAS 40 434,IM —,Irisagrig,"Amar-Suen.08.05.00, AS.09.02.00",2031,Šū-Suen 7,2037,2027,2040,2024,0.36,D,18,mu en eridu{ki} ba-hun-ta
+P516494,CUSAS 40 1710,IM —,Irisagrig,Šū-Suen.06.09.00 ?,2031,Šū-Suen 7,2037,2028,2040,2025,0.36,D,17,mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 ... {d}en-lil2 {d}nin-lil2
+P106916,BM Messenger 37,BM 020570,Girsu,,2043,Amar-Suen 4,2047,2039,2053,2034,0.35,D,31,mu tug2-sze3 im-szi-gen-na
+P126559,PDT 2 1230,Ist PD —,Puzriš-Dagan,,2045,Amar-Suen 2,2050,2040,2053,2036,0.35,D,25,mu ...-ru{ki} ... ba-hul
+P206205,MVN 22 133,BM 013821,Girsu,,2038,Amar-Suen 9,2045,2033,2060,2029,0.35,D,60,mu szu-ku6-re-ne-sze3 gen-na
+P206465,BM 024763,BM 024763,Girsu,,2039,Amar-Suen 8,2045,2035,2049,2030,0.35,D,37,mu szu-me-lum{ki} ba-hul
+P389025,LB 0510,LB 0510,,,2041,Amar-Suen 6,2045,2035,2051,2029,0.35,D,24,mu sza-asz-ru-um{ki} ba-hul / mu si-mu-ur4-ru-um{ki} lu-lu-bu a-ra2 1(u) la2 1(disz)-kam-asz ba-hul
+P518312,Nisaba 33 1142,Anonymous 518312,Umma,Šulgi.25.11.00 ?,2065,Šulgi 30,2070,2060,2073,2051,0.35,D,24,mu si-mu-ru-um{ki} ba-hul
+P519857,New IM 3 049,IM 226112,Irisagrig,,2033,Šū-Suen 5,2039,2029,2044,2025,0.35,D,18,mu {d}szu-{d}suen lugal uri5{ki-ma-ke4
+P115775,MVN 9 132,EAH 00144,Girsu,,2042,Amar-Suen 5,2047,2037,2053,2033,0.34,D,89,mu ma2 muszen-sze3 gen-na
+P118747,MVN 16 699,Ist Um 0699,Umma,,2040,Amar-Suen 7,2044,2034,2047,2031,0.34,D,46,mu en {d}...
+P125943,PDT 1 527,Ist PD —,Puzriš-Dagan,,2042,Amar-Suen 5,2047,2037,2052,2029,0.34,D,211,mu ... ba-hul
+P506806,YRBC 616,RBC 00669,Puzriš-Dagan,"Šulgi.45.00.00.00, Šulgi.46.00.00.00",2042,Amar-Suen 5,2048,2038,2054,2033,0.34,D,84,mu ur-bi2-lum{ki} ba-hul
+P515413,CUSAS 40 629,IM —,Irisagrig,,2038,Amar-Suen 9,2041,2029,2046,2026,0.34,D,16,mu x x da ba-hul
+P517471,Nisaba 33 293,Schrijver 20-291,Girsu,Šulgi.41.12.00 (us2-us2 year) ?,2048,Šulgi 47,2055,2041,2064,2030,0.34,D,17,mu us2-sa mu us2-sa-bi
+P131221,SAT 1 112,BM 020216,Girsu,,2038,Amar-Suen 9,2044,2032,2061,2028,0.33,D,74,5(disz) sila3 zi3 kaskal-sze3 la-bi-ru-um ki szesz lukur mu ku6 nig2-ki sze6-sze3 a-ab-ba-sze3 gen-na
+P131289,SAT 1 180,BM 020258,Girsu,,2041,Amar-Suen 6,2049,2037,2062,2030,0.33,D,57,5(disz) sila3 kasz lu2-{d}en-ki sukkal mu gada {d}en-lil2-la2-ka-sze3 gen-na / 1(ban2) 2(disz) sila3 kasz u4 4(disz)-kam a2-bi2-li2-a sukkal mu tug2 gada-sze3 gen-na
+P406054,Nisaba 22 89,SM 1899.02.327,Girsu,,2039,Amar-Suen 8,2048,2034,2060,2026,0.33,D,76,mu ma2 ku6-ka-sze3 gen-na
+P341970,NMSA 3736,NMSA 3736,Umma,,2045,Amar-Suen 2,2051,2040,2055,2035,0.32,D,20,mu en-mah-ga-an-na ba-hul
+P361838,Nisaba 33 805,PUL Ex 0242,Girsu,Šulgi.48.03.00 (us2-us2 year),2046,Amar-Suen 1,2050,2038,2055,2029,0.32,D,19,mu us2-sa ki-masz{ki} mu us2-sa-bi
+P362073,Nisaba 33 1036,PUL Ex 0524,Girsu,"Amar-Suen.03.00.00, Amar-Suen.05.00.00",2050,Šulgi 45,2058,2046,2064,2038,0.32,D,52,mu en-unu6-gal {d}inanna ba-hun / mu {gesz}gu-za {d}en-lil2-la2 ba-dim2 / 3(barig) 1(ban2) mu en-unu6-gal {d}inanna / mu en-mah-gal-an-na ba-hun
+P379847,PPAC 5 1401,BM 088993,Girsu,,2046,Amar-Suen 1,2052,2040,2061,2030,0.32,D,33,mu ...-lum{ki} ba-hul
+P469740,YRBC 299,RBC 00340,Umma,Amar-Suen.06.13.15 (intercalated),2040,Amar-Suen 7,2047,2036,2052,2032,0.32,D,21,mu sza-asz-ru-um{ki} ba-hul
+P506513,YRBC 175,RBC 00187,Umma,Amar-Suen.03.00.00 ?,2037,Šū-Suen 1,2046,2033,2056,2027,0.32,D,18,mu us2-sa ur-bi2-lum{ki}
+P519829,New IM 3 021,IM 226800,Irisagrig,,2030,Šū-Suen 8,2039,2027,2043,2024,0.32,D,21,mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4
+P519831,New IM 3 023,IM 221800,Irisagrig,,2033,Šū-Suen 5,2038,2028,2041,2025,0.32,D,17,mu en-{d}inanna unu{ki}-ga masz2-e i3-pa3
+P119923,MVN 18 562,MM 0763,Umma,,2041,Amar-Suen 6,2050,2037,2060,2033,0.31,D,50,mu ... ba-hun
+P139443,UET 9 1313,IM — ?,Ur,,2022,Ibbi-Suen 7,2031,2015,2052,2010,0.31,D,11,x. mu {d}szul-gi-...
+P206531,BPOA 1 66,BM 086063a,Girsu,,2049,Šulgi 46,2058,2040,2070,2032,0.31,D,32,mu ...{ki} ba-hul
+P342060,NMSA 3925,NMSA 3925,,,2050,Šulgi 45,2055,2041,2060,2035,0.31,D,59,mu ...-x-sza-an{ki} ... x
+P362018,Nisaba 33 984,PUL Ex 0452,Girsu,"Šulgi.48.10.00, Šulgi.48.11.00",2046,Amar-Suen 1,2050,2040,2057,2027,0.31,D,19,mu ha-ar-szi hu-ur5-ti ba-hul
+P362024,Nisaba 33 990,PUL Ex 0462,Girsu,Šulgi.48.08.00 (us2-us2 year),2045,Amar-Suen 2,2050,2037,2061,2031,0.31,D,15,mu us2-sa ki-masz{ki} mu us2-sa-a-bi
+P516256,CUSAS 40 1472,IM —,Umma,Amar-Suen.05 06.00,2039,Amar-Suen 8,2044,2033,2057,2027,0.31,D,84,mu unu6-gal {d}inanna en ba-hun
+P517237,Nisaba 33 40,Schrijver 20-016,,Šulgi.40.00.00 (us2-us2 year),2047,Šulgi 48,2053,2039,2060,2029,0.31,D,214,mu bad3 ma-da ba-du3 / mu us2-sa bad3 ma-da ba-du3 / mu e2 puzur4-isz-{d}da-gan ba-du3 / mu us2-sa e2 puzur4-...
+P517538,Nisaba 33 363,Anonymous 517538,Umma,"Šulgi.32.05.00, Šulgi.32.06.00",2061,Šulgi 34,2065,2047,2070,2034,0.31,D,33,mu si-mu-ru-um{ki} a-ra2 3(disz@t)-kam ba-hul / mu si-mu-ru-um{ki} a-ra2 3(disz@t)-kam ba-hul
+P122444,NRVN 1 227,Ist Ni 01414,Nippur,,2030,Šū-Suen 8,2039,2026,2049,2022,0.3,D,41,mu ... ba-hul-a
+P201282,Princeton 2 284,PTS 1121,Girsu,,2035,Šū-Suen 3,2042,2030,2063,2024,0.3,D,15,mu dim2-e-de3 gen-na
+P208655,BM 105344,BM 105344,Umma,"Šulgi.48.02.15, Šulgi.48.03.00 (us2-us2 year)",2035,Šū-Suen 3,2042,2031,2047,2027,0.3,D,108,mu us2-sa ki-masz{ki} mu us2-sa-bi
+P412050,CUNES 58-01-056,CUNES 58-01-056,,,2033,Šū-Suen 5,2038,2028,2048,2025,0.3,D,12,mu en x{ki} ba-hun
+P472690,YRBC 284,RBC 00325,Umma,Amar-Suen.02.00.00 ?,2041,Amar-Suen 6,2047,2036,2051,2031,0.3,D,46,mu ur-bi2-lum{ki} ba-hul
+P506765,YRBC 564,RBC 00614,Umma,Amar-Suen.03.00.00 ?,2047,Šulgi 48,2051,2038,2055,2033,0.3,D,20,mu us2-sa ur-bi2-i3-lum{ki} ba-hul
+P517319,Nisaba 33 139,Schrijver 20-123,Puzriš-Dagan,Amar-Suen.02.00.00 ?,2041,Amar-Suen 6,2048,2036,2052,2032,0.3,D,18,mu ... lugal-e ...-lum{ki} mu-hul
+P110086,HLC HLC 212 (pl. 107),OIM A31875,Girsu,,2037,Šū-Suen 1,2044,2031,2050,2027,0.29,D,60,mu lu2-{d}nanna-sze3 gen-na
+P111552,ITT 5 6844,Ist L 06844,Girsu,,2045,Amar-Suen 2,2050,2035,2056,2029,0.29,D,38,mu ...-x{ki} ba-hul
+P133141,TCTI 2 3945,Ist L 03945,Girsu,,2031,Šū-Suen 7,2045,2027,2055,2024,0.29,D,33,mu ...-um{ki} ba-hul
+P202335,BM 021326,BM 021326,Girsu,"Šulgi.48.00.00, Amar-Suen.01.00.00",2048,Šulgi 47,2053,2041,2058,2034,0.29,D,22,mu ha-ar-szi{ki} ba-hul-ta
+P276339,N 1188,N 1188,Nippur,,2033,Šū-Suen 5,2038,2027,2042,2024,0.29,D,8,mu ... bad3 ...
+P515704,CUSAS 40 920,IM —,Umma,"Ibbi-Suen.02.11.00, Ibbi-Suen.03.01.00",2038,Amar-Suen 9,2043,2031,2052,2027,0.29,D,14,mu si-mu-ru-um{ki} ba-hul
+P517407,Nisaba 33 227,Schrijver 20-220,Puzriš-Dagan,Šū-Suen.01.05.00 ?,2037,Šū-Suen 1,2048,2032,2059,2027,0.29,D,17,mu {d}szu-{d}suen x lugal
+P101451,AnOr 7 156,MM 0193,Puzriš-Dagan,,2038,Amar-Suen 9,2045,2033,2052,2028,0.28,D,40,mu ...-{d}suen ... ba-hun
+P119821,MVN 18 460,MM 0655,Umma,,2044,Amar-Suen 3,2059,2040,2063,2037,0.28,D,21,mu x x x x{ki} ...
+P210062,LB 3198,LB 3198,Girsu,,2050,Šulgi 45,2056,2040,2063,2031,0.28,D,15,mu hu-ur5-ti{ki} x 3(disz@t)-kam-asz ba-hul
+P361880,Nisaba 33 849,PUL Ex 0285,Girsu,Šulgi.48.03.00 (us2-us2 year),2045,Amar-Suen 2,2049,2036,2053,2027,0.28,D,21,mu us2-sa ki-masz{ki} mu us2-sa-a-bi
+P411382,Nisaba 32 164,CUNES 51-03-020,,,2031,Šū-Suen 7,2042,2027,2059,2024,0.28,D,36,mu en unu{ki} ...
+P506422,YRBC 20,RBC 00027,Umma,"Šulgi.43.00.00, Šulgi.44.00.00",2053,Šulgi 42,2058,2043,2061,2035,0.28,D,36,mu en {d}nanna / mu lu-lu-bum2 a-ra2 1(u) la2 1(disz@t)-kam ba-hul
+P506506,YRBC 149,RBC 00160,Umma,,2044,Amar-Suen 3,2050,2038,2054,2033,0.28,D,14,mu ...-{d}suen ... ba-hun
+P516228,CUSAS 40 1444,IM —,Irisagrig,,2032,Šū-Suen 6,2037,2027,2043,2024,0.28,D,17,mu ... ba-hun
+P516594,CUSAS 40 1810,IM —,Irisagrig,,2030,Šū-Suen 8,2037,2026,2041,2023,0.28,D,18,mu us2-sa ... lugal uri5{ki}-ma-ke4 ...
+P115291,MVN 7 455,Ist L 08062,Girsu,,2043,Amar-Suen 4,2052,2034,2065,2025,0.27,D,23,mu ... ba-du3
+P134293,TLB 3 152,LB 0571,,,2044,Amar-Suen 3,2054,2037,2064,2026,0.27,D,66,mu sza-asz-ru-um{ki} ba-hul ... ka
+P207549,BM 018022,BM 018022,Girsu,,2040,Amar-Suen 7,2048,2034,2057,2025,0.27,D,65,mu nam-ar-gi4-num2-sze3 gen-na
+P342106,NMSA 4102,NMSA 4102,Girsu,,2041,Amar-Suen 6,2048,2035,2053,2031,0.27,D,34,mu ur-bi2-i3-lum{ki} ba-hul
+P361885,Nisaba 33 854,PUL Ex 0290,Girsu,Amar-Suen.06.01.00 ?,2043,Amar-Suen 4,2049,2035,2056,2029,0.27,D,46,mu sza-asz-ru{ki} ba-hul / mu sza-asz-ru{ki} ba-hul
+P498155,YRBC 537,RBC 00586,Umma,Amar-Suen.03.00.00 ?,2041,Amar-Suen 6,2047,2036,2051,2032,0.27,D,20,mu us2-sa ur-bi2-lum{ki} ba-hul
+P516306,CUSAS 40 1522,IM —,Irisagrig,Šū-Suen.--.03.00,2032,Šū-Suen 6,2039,2028,2043,2025,0.27,D,16,mu {d}szu-{d}suen ... ...
+P519851,New IM 3 043,IM 112122,Irisagrig,,2030,Šū-Suen 8,2035,2026,2039,2023,0.27,D,20,mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4
+P107409,Buffalo SNS 11/2 138 07,BSNS C05183,Girsu,,2044,Amar-Suen 3,2049,2033,2061,2025,0.26,D,63,mu ... lugal ...-x{ki} mu-hul
+P122948,OTR 13,CULC 160,Girsu,,2044,Amar-Suen 3,2050,2038,2060,2029,0.26,D,39,mu muszen-sze3 tusz-a
+P123060,OTR 125,CULC 033,Girsu,,2039,Amar-Suen 8,2047,2034,2057,2029,0.26,D,43,mu lu2 ma2-sag-ga2-ke4-ne-sze3 gen-na
+P128506,RTC 353,AO 03490,Girsu,,2041,Amar-Suen 6,2048,2036,2062,2030,0.26,D,84,mu ib2-bur e2-ni-BI-ka-sze3 gen-na / mu ensi2-ka-sze3 gen-na / mu a-sza3 ku5-ra2-sze3 gen-na
+P202579,BM 028770,BM 028770,Girsu,Ur-Namma.B.10.00,2037,Šū-Suen 1,2050,2031,2062,2026,0.26,D,14,mu lugal-e giri3 si bi-sa2-a
+P202911,BM 028741,BM 028741,Girsu,Šulgi.42.11d.00 (intercalated) ?,2041,Amar-Suen 6,2047,2033,2052,2027,0.26,D,19,mu sza-asz-ru-um{ki} ba-hul
+P206528,BM 029925,BM 029925,Girsu,Šū-Suen.06.00.00 (us2-us2 year) ?,2040,Amar-Suen 7,2054,2032,2059,2026,0.26,D,11,mu us2-sa-a mu us2-sa-a-bi
+P207539,BM 024648,BM 024648,Girsu,,2043,Amar-Suen 4,2051,2037,2064,2028,0.26,D,13,mu ma2 muszen-ka-sze3 gen-na
+P506419,YRBC 17,RBC 00022,Umma,Amar-Suen.06.00.00 ?,2052,Šulgi 43,2059,2045,2062,2036,0.26,D,17,mu sza-asz-ru-um{ki} ba-hul
+P516299,CUSAS 40 1515,IM —,,Šū-Suen.03.še-sag11-ku5.00 (us2-us2 year),2030,Šū-Suen 8,2039,2026,2043,2025,0.26,D,182,mu us2-sa {d}szu-{d}suen lugal us2-sa-bi
+P519421,YRBC 1184,Rosen R 84,Umma,"Amar-Suen.02.06.00, Amar-Suen.02.11.00",2042,Amar-Suen 5,2051,2036,2056,2033,0.26,D,20,mu {d}amar-{d}suen lugal-ke4 ur-bi2-lum{ki} mu-hul
+P543944,LB 1964 (unpublished),LB 1964,,,2040,Amar-Suen 7,2047,2033,2053,2028,0.26,D,16,mu us2-sa ma2 ... ba-ab-du8
+P110164,HLC HLC 291 (pl. 126),OIM A31951,Girsu,,2045,Amar-Suen 2,2051,2036,2055,2028,0.25,D,7,mu ... ba-hul
+P120834,NATN 136,CBS 08382,Nippur,,2030,Šū-Suen 8,2036,2025,2044,2023,0.25,D,45,mu ... lugal-e ...{ki} mu-hul
+P121734,Nebraska 49,OPL —,Umma,,2030,Šū-Suen 8,2037,2026,2046,2023,0.25,D,28,mu ... ba-hul
+P205896,QNAR 1 BM 28990,BM 028990,Girsu,Ibbi-Suen.02.12.00 (Reichskalender),2044,Amar-Suen 3,2052,2034,2057,2026,0.25,D,20,mu en {d}inanna ba-hun
+P362013,Nisaba 33 979,PUL Ex 0444,Girsu,,2045,Amar-Suen 2,2054,2038,2063,2031,0.25,D,14,mu ... ba-hul
+P406481,Nisaba 22 118,SM 1909.05.361,Girsu,,2047,Šulgi 48,2055,2040,2064,2033,0.25,D,61,mu szu-ku6-re-sze3 gen-na / mu dam-gar3-ne-sze3 gen-na / mu dumu dab5-ba-sze3 gen-na
+P519810,New IM 3 002,IM 226583,Irisagrig,Šū-Suen 09.07.00,2033,Šū-Suen 5,2038,2027,2041,2024,0.25,D,20,mu {d}szu-suen lugal uri5{ki}-ma-ke4
+P519827,New IM 3 019,IM 226757,Irisagrig,,2030,Šū-Suen 8,2039,2026,2042,2024,0.25,D,17,mu {d}i-bi2-suen lugal
+P112948,MDP 23 303,NMI BK 00863,Susa,,2033,Šū-Suen 5,2042,2028,2059,2024,0.24,D,15,mu zi-in-ki-ri2{ki} ba-hul
+P206258,BM 015590,BM 015590,Girsu,,2037,Šū-Suen 1,2047,2031,2051,2026,0.24,D,11,mu us2-sa-a mu us2-sa-bi
+P299538,BPOA 10 pl. 2 NBC 8095,NBC 08095,Puzriš-Dagan,,2044,Amar-Suen 3,2052,2039,2058,2031,0.24,D,40,mu ...-{d}en-...
+P362253,Nisaba 33 468,PUL Ex 0798,Girsu,Ibbi-Suen.03.11d.00 (intercalated),2037,Šū-Suen 1,2044,2030,2050,2026,0.24,D,19,mu si-mu-ru-um{ki} ba-hul
+P362265,Nisaba 33 478,PUL Ex 0810,Girsu,Ibbi-Suen.03.11d.00 (intercalated),2039,Amar-Suen 8,2050,2033,2058,2026,0.24,D,22,mu si-mu-ru-um{ki} ba-hul
+P392638,Brumfield CDLB 2016/001 2.2,AA 079,Puzriš-Dagan,,2045,Amar-Suen 2,2053,2038,2063,2030,0.24,D,11,mu hu-ur5-ti{ki} ba-hul
+P407429,HSS 68 470,SM 1911.10.429,Puzriš-Dagan,Amar-Suen.--.02.00,2037,Šū-Suen 1,2050,2030,2060,2026,0.24,D,39,mu ... gu-za ...
+P507262,YRBC 1084,RBC 03217,Umma,Šulgi.41.00.00 ?,2042,Amar-Suen 5,2049,2036,2055,2031,0.24,D,13,mu us2-sa mu us2-sa-bi
+P340294,BPOA 1 1639,BM 111565,Umma,,2040,Amar-Suen 7,2048,2035,2056,2032,0.23,D,21,mu x{ki} ba-hul
+P516114,CUSAS 40 1330,IM —,,,2037,Šū-Suen 1,2044,2029,2056,2025,0.23,D,10,mu ... ba-du3
+P105530,BCT 2 290,A.0593_1982,,,2045,Amar-Suen 2,2054,2037,2065,2026,0.22,D,51,mu dumu lugal mar-ha-szi ba-gen-a
+P122464,NRVN 1 247,Ist Ni 13451,Nippur,,2039,Amar-Suen 8,2046,2029,2054,2025,0.22,D,26,mu ... x ... x ba-hun
+P207653,BM 027564,BM 027564,Girsu,,2049,Šulgi 46,2060,2038,2065,2030,0.22,D,11,mu e2 {d}ne3-eri11 ba-du3
+P361954,Nisaba 33 924,PUL Ex 0361,Girsu,Amar-Suen.04.11.00 ?,2044,Amar-Suen 3,2056,2033,2062,2026,0.22,D,13,mu en {d}... ba-hun
+P362009,Nisaba 33 975,PUL Ex 0435,Girsu,Šulgi.46.11d.00 (intercalated),2043,Amar-Suen 4,2050,2037,2055,2032,0.22,D,18,mu ki-masz{ki} hu-ur5-ti ki ma-da-bi u4 asz-a-ba-hul
+P362054,Nisaba 33 1019,PUL Ex 0498,Girsu,Šulgi.42.00.00 ?,2044,Amar-Suen 3,2051,2035,2058,2028,0.22,D,14,mu sza-asz-ru{ki} ba-hul
+P516527,CUSAS 40 1743,IM —,,Ibbi-Suen.03.ezem-mah.00,2036,Šū-Suen 2,2042,2029,2050,2025,0.22,D,22,mu si-mu-ru-um{ki} ba-hul
+P105572,BE 3/1 19,CBS 10932,Nippur,,2044,Amar-Suen 3,2054,2032,2064,2025,0.21,D,14,mu ... ba-hul
+P110641,ITT 2 771,Ist L 00771,Girsu,,2042,Amar-Suen 5,2050,2031,2063,2026,0.21,D,58,mu ...{ki} ...
+P145660,TCS 1 75,Ist Ni 01449,Nippur,,2031,Šū-Suen 7,2039,2027,2047,2024,0.21,D,13,mu kin-sze3 na-ba-du3
+P203992,BM 024403,BM 024403,Girsu,Šulgi.48.11d.00 (intercalated),2044,Amar-Suen 3,2050,2036,2058,2028,0.21,D,19,mu ha-ar-szi{ki} ba-hul
+P209809,Ontario 2 478,ROM 910x209.412,Umma,,2036,Šū-Suen 2,2045,2030,2060,2026,0.21,D,36,mu ... ba-hul
+P361891,Nisaba 33 860,PUL Ex 0296,Girsu,"Šulgi.41.07.00 (us2-us2 year), Šulgi.41.10.00 (us2-us2 year)",2047,Šulgi 48,2052,2031,2057,2025,0.21,D,27,mu us2-sa puzur4-isz-{d}da-gan mu us2-sa
+P362264,Nisaba 33 477,PUL Ex 0809,Girsu,Ibbi-Suen.03.11d.00 (intercalated),2036,Šū-Suen 2,2046,2029,2051,2025,0.21,D,16,mu si-mu-ru-um{ki} ba-hul
+P374754,Nisaba 18 154,BM 094073,Girsu,,2037,Šū-Suen 1,2046,2031,2053,2026,0.21,D,27,mu muszen-sze3 tusz-a
+P376935,Nisaba 31/2 13,BM 111156,Umma,,2048,Šulgi 47,2053,2039,2058,2033,0.21,D,54,mu ...{ki} ba-hul
+P421177,SMUI 1913.14.1220,SMUI 1913.14.1220,,,2051,Šulgi 44,2059,2039,2065,2027,0.21,D,10,mu bad3 ba-du3
+P500273,CTPSM 1 83,GMII 0221,Girsu,,2043,Amar-Suen 4,2048,2036,2053,2028,0.21,D,22,mu x ... ba-hul
+P506505,YRBC 147,RBC 00158,Umma,Šulgi.45.04.00  (us2 year) ?,2044,Amar-Suen 3,2050,2038,2055,2034,0.21,D,26,mu us2-sa ur-bi2-lum{ki} ba-hul
+P515356,CUSAS 40 572,IM —,Irisagrig,,2032,Šū-Suen 6,2039,2027,2044,2024,0.21,D,22,mu ...-ke4 ...{ki} mu-hul
+P516831,CUSAS 40 2047,IM —,,,2034,Šū-Suen 4,2043,2027,2056,2022,0.21,D,15,mu en {d}utu ba-hun-ga2
+P102162,"ASJ 4, p.85-127 p. 127 23",BM 015814,Girsu,,2040,Amar-Suen 7,2050,2028,2056,2025,0.2,D,189,mu x x ba-hul
+P202816,BM 024296,BM 024296,Girsu,Šulgi.41.02.00 ?,2049,Šulgi 46,2059,2038,2064,2027,0.2,D,16,mu us2-sa-a mu us2-sa-a-bi
+P340699,BPOA 2 2046,BM 111507,Umma,,2058,Šulgi 37,2062,2044,2065,2037,0.2,D,20,mu ...{ki} ba-hul
+P362225,Nisaba 33 452,PUL Ex 0770,Girsu,Ibbi-Suen.03.11d.00 (intercalated),2042,Amar-Suen 5,2050,2034,2060,2027,0.2,D,9,mu si-mu-ru-um{ki} ba-hul
+P362268,Nisaba 33 480,PUL Ex 0813,Girsu,Ibbi-Suen.03.11d.00 (intercalated),2032,Šū-Suen 6,2044,2027,2056,2024,0.2,D,21,mu si-mu-ru-um{ki} ba-hul
+P407439,HSS 68 477,SM 1911.10.438,Puzriš-Dagan,Šulgi.41.12d.00 (intercalated),2047,Šulgi 48,2054,2036,2064,2030,0.2,D,36,mu us2-sa e2 puzur4-isz-{d}da-gan ba-du3-a mu-us2-sa-bi
+P514940,CUSAS 40 156,IM —,Irisagrig,Amar-Suen.07.07.00 ?,2031,Šū-Suen 7,2040,2026,2048,2023,0.2,D,15,mu hu-ud-...{ki} ba-hul
+P516142,CUSAS 40 1358,IM —,,,2035,Šū-Suen 3,2042,2027,2052,2024,0.2,D,22,mu ... x x x ba-dim2
+P109120,DAS 409,AO 27571,Girsu,,2039,Amar-Suen 8,2049,2034,2056,2029,0.19,D,13,mu us2-sa x x x x {d}en-lil2 ...
+P114834,MVN 6 438,Ist L 07461,Girsu,,2042,Amar-Suen 5,2049,2035,2054,2027,0.19,D,73,...-{d}nin-gir2-su dumu ...-{d}suen nu-banda3-gu4 {d}nin-mar{ki} zah3 mu 5(disz)
+P202582,BM 023297,BM 023297,Girsu,Šulgi.36.06.00 ?,2039,Amar-Suen 8,2051,2031,2059,2026,0.19,D,61,mu ma2-gur8 {d}nin-lil2 ba-ab-du8
+P362266,Nisaba 33 479,PUL Ex 0811,Girsu,Ibbi-Suen.03.11d.00 (intercalated),2042,Amar-Suen 5,2050,2035,2057,2026,0.19,D,20,mu si-mu-ru-um{ki} ba-hul
+P362270,Nisaba 33 482,PUL Ex 0815,Girsu,Ibbi-Suen.03.11d.00 (intercalated),2042,Amar-Suen 5,2049,2036,2054,2028,0.19,D,14,mu si-mu-ru-um{ki} ba-hul
+P362279,Nisaba 33 491,PUL Ex 0824,Girsu,Ibbi-Suen.03.11d.00 (intercalated),2043,Amar-Suen 4,2050,2035,2056,2026,0.19,D,15,mu si-mu-ru-um ki ba-hul
+P362343,Nisaba 33 551,PUL Ex 0893,Umma,Šulgi.26.10.00 (us2-us2 year),2059,Šulgi 36,2065,2046,2069,2038,0.19,D,49,mu us2-sa si-mu-ru-um{ki} ba-hul / mu us2-sa si-mu-ru-um ba-hul
+P362400,Nisaba 33 605,PUL Ex 0952,Umma,Šulgi.41.06.00 (us2-us2 year),2041,Amar-Suen 6,2050,2035,2059,2029,0.19,D,47,mu us2-sa a-ra2 1(u) la2 1(disz@t)-kam si-mu-ru-um{ki} lu-lu-bu-um{ki} ba-hul-a
+P380571,PPAC 5 1711,BM 096808,Girsu,,2042,Amar-Suen 5,2049,2036,2058,2031,0.19,D,33,mu dam-gar3-sze3 gen-na
+P481067,"LAOS 1, p.9-34 24",SIL 087,Umma,,2051,Šulgi 44,2059,2045,2064,2035,0.19,D,13,mu bad3 ma-da ba-du3-ta
+P515012,CUSAS 40 228,IM —,Irisagrig,"Amar-Suen.07.00.00, Amar-Suen.08.00.00",2033,Šū-Suen 5,2039,2028,2042,2025,0.19,D,33,mu hu-uh2-nu-ri{ki} ba-hul-ta
+P105031,"BBVO 11 p. 271, 6N-T152",OIM A31120,Nippur,,2029,Šū-Suen 9,2040,2023,2054,2020,0.18,D,15,mu ... ba-hul
+P115158,MVN 7 279,Ist L 07880,Girsu,,2037,Šū-Suen 1,2048,2028,2063,2025,0.18,D,9,mu ...{ki} ba-du3
+P131014,TENUS 463,SUL 475,,,2039,Amar-Suen 8,2052,2030,2066,2024,0.18,D,36,mu {d}szul-gi ...-isz-da-gan ...-x{ki} ...
+P134150,TLB 3 9,LB 0212,Girsu,,2046,Amar-Suen 1,2063,2037,2067,2028,0.18,D,14,mu ...{ki} a-ra2 n-kam-asz ba-hul
+P145351,SAT 3 2151,YBC 01150,Umma,,2061,Šulgi 34,2067,2051,2070,2033,0.18,D,138,mu en-...
+P207055,PPAC 5 348,BM 026027,Girsu,,2045,Amar-Suen 2,2056,2034,2068,2026,0.18,D,23,mu geme2 usz-bar-re-ne gen-na
+P361870,Nisaba 33 839,PUL Ex 0275,Girsu,Šulgi.48.09.00 (us2-us2 year),2044,Amar-Suen 3,2049,2035,2055,2029,0.18,D,28,mu us2-sa ki-masz{ki} mu us2-sa-a-bi
+P378455,PPAC 5 913,BM 087012,Girsu,,2045,Amar-Suen 2,2054,2037,2061,2033,0.18,D,19,mu ... ba-hul
+P506800,YRBC 610,RBC 00662,Umma,Šū-Suen.06.00.00 ?,2044,Amar-Suen 3,2051,2033,2064,2029,0.18,D,18,mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 ...-mah {d}en-lil2 {d}nin-lil2-ra mu-ne-dim2
+P517306,Nisaba 33 126,Schrijver 20-110,Umma,"Šulgi.37.00.00, Šulgi.38.00.00 (us2 year)",2045,Amar-Suen 2,2053,2030,2057,2025,0.18,D,86,mu bad3 ba-du3 / mu us2-sa bad3 ba-du3
+P109119,DAS 408,AO 27570,Girsu,,2043,Amar-Suen 4,2050,2034,2055,2027,0.17,D,31,mu en ... ba-hun
+P119866,MVN 18 505,MM 0701,Umma,,2041,Amar-Suen 6,2051,2034,2062,2028,0.17,D,22,u3-ma-ni mu la2-ia3-na-sze3 en-nu-ga2 i3-in-ti-la-am3
+P132443,TCTI 2 3189,Ist L 03189,Girsu,,2042,Amar-Suen 5,2055,2035,2064,2027,0.17,D,34,mu szu-ku6 dal-de3 gen-na
+P209856,Ontario 2 288,ROM 910x209.623,Umma,,2040,Amar-Suen 7,2047,2029,2063,2025,0.17,D,29,mu ...-um{ki} ba-hul
+P362256,Nisaba 33 470,PUL Ex 0801,Girsu,Ibbi-Suen.03.11d.00 (intercalated),2040,Amar-Suen 7,2049,2033,2057,2026,0.17,D,9,mu si-mu-ru-u{ki} ba-hul
+P362263,Nisaba 33 476,PUL Ex 0808,Girsu,Ibbi-Suen.03.11d.00 (intercalated),2041,Amar-Suen 6,2050,2035,2060,2028,0.17,D,20,mu si-mu-ru-um{ki} ba-hul
+P453234,NMS A.1907.690.23,NMS A.1907.690.23,Girsu,,2032,Šū-Suen 6,2045,2024,2055,2020,0.17,D,22,mu {d}amar-{d}en-zu-ke4 lugal
+P517194,Kress 296,Kress 296,,,2041,Amar-Suen 6,2051,2030,2061,2025,0.17,D,1,mu ... x x x ...-x{ki} ...-num2{ki} ...
+P248997,"AAICAB 1/3 . 193, Bod A 41",Bod A 041,Girsu,,2042,Amar-Suen 5,2049,2028,2055,2025,0.16,D,48,mu ... x x ba-hul
+P266281,CBS 11118,CBS 11118,Umma,,2035,Šū-Suen 3,2051,2027,2069,2024,0.16,D,34,mu ... x x x x ba-hul
+P112638,MCS 3 01 2 HSM 6339,SM 1909.05.175,Girsu,,2038,Amar-Suen 9,2049,2029,2059,2024,0.15,D,5,nig2-ka9 sze mu ki-masz{ki} lu2 mar-sa-ka
+P135188,"Limet, TSU 17",MRAH O.0109,Puzriš-Dagan,,2040,Amar-Suen 7,2048,2029,2056,2025,0.15,D,17,mu {d}szu-{d}suen ...
+P202583,BM 015729,BM 015729,Girsu,Šulgi.09.05.00,2042,Amar-Suen 5,2050,2031,2064,2026,0.15,D,23,mu ma2 {d}nin-lil2 us2-sa
+P208469,MVN 22 204,BM 014052,Girsu,,2037,Šū-Suen 1,2049,2029,2055,2024,0.15,D,14,mu ... x ba-hul
+P356003,Nisaba 13 88,BM 098208,Girsu,,2041,Amar-Suen 6,2054,2034,2062,2029,0.15,D,51,mu lu2-en-na-sze3 gen-na / mu a-sza3 lu2-ma2-sag-ka a de2-de3 gen-na / mu dumu dab5-ba-ne gen-na / mu gurusz bahar2-ne-sze3 gen-na
+P115580,MVN 8 190,IM 043661,Nippur,,2038,Amar-Suen 9,2045,2028,2050,2025,0.14,D,33,mu {d}i-bi2-{d}suen
+P120187,MVN 19 78,BM 012615,Girsu,,2051,Šulgi 44,2063,2043,2069,2035,0.14,D,15,mu ba-hul
+P128491,RTC 338,AO 03475,Girsu,,2040,Amar-Suen 7,2052,2030,2063,2025,0.14,D,22,mu a tu5-a-sze3 gen-na
+P202249,BM 019333,BM 019333,Girsu,,2052,Šulgi 43,2063,2044,2067,2034,0.14,D,15,mu dumu lugal us2-sa
+P361813,Nisaba 33 775,PUL Ex 0217,Girsu,Šulgi.48.00.00 ?,2042,Amar-Suen 5,2049,2031,2057,2028,0.14,D,14,mu ha-ar-szi{ki} ba-hul
+P361932,Nisaba 33 902,PUL Ex 0338,Girsu,Šulgi.48.00.00 (us2-us2 year),2048,Šulgi 47,2054,2036,2058,2029,0.14,D,18,mu us2-sa-a mu us2-sa-a-bi
+P362070,Nisaba 33 1034,PUL Ex 0518,Girsu,Šulgi.42.11d.05 (intercalated),2039,Amar-Suen 8,2047,2030,2053,2026,0.14,D,67,mu sza-asz-ru-um{ki} ba-hul
+P378294,PPAC 5 895,BM 086820,Girsu,,2040,Amar-Suen 7,2047,2028,2054,2023,0.14,D,22,mu ... ba-dim2
+P512785,ZA 107 (pp. 151-217) 180 no. 22,IM 208087,Puzriš-Dagan,,2049,Šulgi 46,2057,2037,2063,2023,0.14,D,25,mu {d}x-{d}suen ... mu-hul
+P125955,PDT 1 539,Ist PD —,Puzriš-Dagan,,2045,Amar-Suen 2,2051,2031,2055,2025,0.13,D,269,mu ... lugal-e ... mu-hul
+P135979,"UCP 9/2 Part I, 75",HMA 9-02757,Umma,,2039,Amar-Suen 8,2050,2030,2054,2026,0.13,D,90,mu {d}gu-za ...
+P202585,BM 028745,BM 028745,Girsu,Šulgi.12.05.00,2047,Šulgi 48,2057,2032,2064,2027,0.13,D,33,mu {d}isztaran us2-sa
+P111166,ITT 3 5315,Ist L 05315,Girsu,,2037,Šū-Suen 1,2049,2030,2054,2027,0.12,D,24,mu x ... ba-hul
+P205401,BM 022275,BM 022275,Girsu,"Šū-Suen.03.11.00, Šū-Suen.03.11d.00 (intercalated)",2034,Šū-Suen 4,2049,2027,2057,2024,0.12,D,32,mu si-NU-ma-num2{ki} ba-hul
+P206259,BM 015611,BM 015611,Girsu,,2045,Amar-Suen 2,2056,2037,2060,2027,0.12,D,15,mu us2-sa-a mu us2-sa-bi
+P274383,ITT 5 10032,Ist L 10032,Girsu,,2040,Amar-Suen 7,2051,2028,2061,2025,0.12,D,7,mu en {d}... x x ...
+P362061,Nisaba 33 1026,PUL Ex 0507,Girsu,"Amar-Suen.06.00.00, Amar-Suen.07.00.00",2042,Amar-Suen 5,2051,2032,2058,2027,0.11,D,68,mu sza-asz-ru-um{ki} ba-hul-ta
+P202589,BM 024665,BM 024665,Girsu,Šulgi.17.05.00,2043,Amar-Suen 4,2063,2034,2072,2027,0.1,D,15,mu gesz-nu2 us2-sa
+P206349,BM 020910,BM 020910,Girsu,,2052,Šulgi 43,2063,2036,2066,2031,0.08,D,18,mu e2 IM ba-du3
+P332262,"JCS 54, p.1-23 p. 9 no. 58",Ist PD 0961,Umma,,2047,Šulgi 48,2061,2033,2065,2023,0.08,D,18,mu ...{ki} ba-hul
+P378604,PPAC 5 974,BM 087177,Girsu,,2034,Šū-Suen 4,2048,2027,2060,2024,0.08,D,12,mu en {d}... ba-hun
+P203184,BM 027786,BM 027786,Girsu,"Šulgi.45.07.00, Šulgi.45.08.00, Šulgi.45.09.00, Šulgi.45.10.00",2046,Amar-Suen 1,2057,2032,2061,2026,0.07,D,48,mu {d}szul-gi-ra / mu ur-bi2-lum{ki} ba-hul

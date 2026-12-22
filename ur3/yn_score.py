@@ -1,0 +1,7 @@
+"""Tablets that had no year in the 2021 dump: the estimates (saved before) against the year CDLI gives today (20) or the year name still readable on the tablet (yntable.py)."""
+import pickle,re,numpy as np; from net import *; from join import ends
+E=pickle.load(open('fresh_estimates.pkl','rb')); at={p:i for i,p in enumerate(E['ps'])}; J=pickle.load(open('joined.pkl','rb')); _,q=pickle.load(open('fresh_near.pkl','rb')); _,R=pickle.load(open('fresh_base.pkl','rb')); S=pickle.load(open('fresh_scored.pkl','rb')); P=E['P']; ours=med(P); lo,hi=ends(P,J['a80']); od=med(R['ordinary'][0]); th=R['theirs']; G=pickle.load(open('yntable.pkl','rb'))
+def show(n,ix,y):
+    ix=np.array(ix); y=np.array(y); k=q[ix]<.95; ix,y=ix[k],y[k]; t=~np.isnan(th[ix]); print(n,score(y,ours[ix]),'80% holds',np.mean((lo[ix]<=y)&(y<=hi[ix])).round(3),'| ordinary',score(y,od[ix]),'| place',score(y,R['place'][ix]),'| names (theirs) on',t.sum(),abs(th[ix]-y)[t].mean().round(2),'ours',abs(ours[ix]-y)[t].mean().round(2))
+NO=lambda d:not re.search('[A-Za-z]',d); a=[(at[p],-v[0]) for p,v in G.items() if NO(v[2]) and v[3]=='no year in 2021']; b=[(at[p],-v[0]) for p,v in G.items() if not(NO(v[2]) and v[3]=='no year in 2021')]; k=[(i,S['true'][i]) for i in np.where((S['kind']=='no year in 2021')&(S['true']<0))[0]]
+show('CDLI gives one year today',*zip(*k)); show('year name read, no king in the catalogue',*zip(*a)); show('both',*zip(*(k+a))); show('added since 2021, catalogue not exact, year name read',*zip(*b))

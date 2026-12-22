@@ -1,0 +1,9 @@
+1202 dated Garshana texts
+count exact year 0.523 within 1 0.759 mean 1.01
+votes exact year 0.304 within 1 0.631 mean 1.64
+logistic exact year 0.56 within 1 0.799 mean 0.97
+svm exact year 0.572 within 1 0.796 mean 0.94
+forest exact year 0.538 within 1 0.766 mean 1.0
+ours, middle estimate exact year 0.484 within 1 0.809 mean 0.89
+ours, likeliest year exact year 0.547 within 1 0.809 mean 0.88
+networks alone, likeliest year exact year 0.5 within 1 0.81 mean 0.99
