@@ -1,11 +1,7 @@
 cdli,publication,museum_no,external_date,external_first_bce,external_last_bce,estimate_bce,earliest_bce,latest_bce,width_years,error_years,in_range,source,king_in_oath
-P512421,"RA 104, p.9-40 p. 28-30",IM 082916,"Samsu-iluna, year unknown",1749,1712,1720,1726,1715,11,0,overlaps,https://archibab.fr/T13279,Samsu-iluna
-P464385,"RA 069, p.109-136 p. 110 no. 1",BM 013153,Ammi-ditana or Ammi-saduqa,1683,1626,1632,1639,1626,13,0,overlaps,https://archibab.fr/T33405,
-P258464,PBS 8/2 208,CBS 01130,Samsu-iluna 3,1747,1747,1751,1768,1739,29,4,yes,https://archibab.fr/T28785,
-P256788,OB Contracts E3 no. 32,UM 29-16-214,"Samsu-iluna, year unknown",1749,1712,1723,1731,1717,14,0,overlaps,https://cdli.earth/P256788,
-P511808,Fs Wilcke p. 313-332 p. 313-332,BM 096998,Ammi-ditana 29,1655,1655,1658,1682,1650,32,3,yes,https://archibab.fr/T1959,Ammi-ditana
-P366225,CT 48 29,BM 082424 & BM 082424A,"Apil-Sin, year unknown",1830,1813,1829,1837,1815,22,0,overlaps,https://archibab.fr/T21331,
-P511830,NABU 1991/110 3,BM 096990,Ammi-ditana 32,1652,1652,1655,1661,1649,12,3,yes,https://archibab.fr/T39135,Ammi-ditana
-P512561,"JCS 34, p.127-230 p. 174-175, 224 no. 35",OIM A26375,Hammurabi 41,1752,1752,1760,1809,1747,62,8,yes,https://archibab.fr/T2735,
-P512445,"Akkadica 137, p.1-52 p. 49 no. 28",IM 082043,"Ammi-saduqa, year unknown",1646,1626,1639,1645,1632,13,0,overlaps,https://archibab.fr/T22258,
-P511800,Fs de Meyer 143-153 text F,BM 097489 & BM 097489a,Hammurabi 8,1785,1785,1769,1781,1758,23,16,no,https://archibab.fr/T24434,
+P512421,"RA 104, p.9-40 p. 28-30",IM 082916,"Samsu-iluna, year unknown",1749,1712,1720,1725,1716,9,0,overlaps,https://archibab.fr/T13279,Samsu-iluna
+P464385,"RA 069, p.109-136 p. 110 no. 1",BM 013153,Ammi-ditana or Ammi-saduqa,1683,1626,1632,1637,1628,9,0,overlaps,https://archibab.fr/T33405,
+P258464,PBS 8/2 208,CBS 01130,Samsu-iluna 3,1747,1747,1752,1770,1739,31,5,yes,https://archibab.fr/T28785,
+P366225,CT 48 29,BM 082424 & BM 082424A,"Apil-Sin, year unknown",1830,1813,1831,1834,1822,12,1,overlaps,https://archibab.fr/T21331,
+P512445,"Akkadica 137, p.1-52 p. 49 no. 28",IM 082043,"Ammi-saduqa, year unknown",1646,1626,1639,1643,1634,9,0,overlaps,https://archibab.fr/T22258,
+P511800,Fs de Meyer 143-153 text F,BM 097489 & BM 097489a,Hammurabi 8,1785,1785,1769,1780,1757,23,16,no,https://archibab.fr/T24434,

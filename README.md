@@ -4,9 +4,31 @@ Many Old Babylonian contracts have lost their date. Their witnesses and parties 
 
 ## Results
 
-**This is version 5. The clean test below was made on version 4.** Version 5 makes two changes. It no longer uses undated tablets as evidence for each other, and the wording model also reads short runs of characters. In cross-validation by publication on 1,613 development contracts, the mean error is 13.0 years against 13.6 for version 4 (gain 0.6, 95% interval 0.1 to 1.7) and the median is 7 for both. There is no clean test of version 5.
+**This is version 6.** It adds 579 exact dates that were already in CDLI's data but not usable before (`results/new_dates.csv`):
 
-**Weak spot: places with few dated texts.** When a city had fewer than five dated texts to learn from, only 58% of the narrow ranges held the true date (24 contracts, nearly all from Kutalla). Version 4 had 26%, because undated tablets of one archive reinforced each other's error. Estimates from such places are marked in the `warning` column and should not be relied on.
+- 399 tablets dated to kings the model did not know, such as Sumu-el of Larsa, Damiq-ilishu of Isin and Rim-Anum of Uruk.
+- 180 tablets with a year name in the text and no usable date in the catalogue. `read_years.py` compares it with year names on dated tablets. On dated tablets, with their own publication left out, this reading was within a year in 97% of cases. Four of these tablets are also dated in ARCHIBAB, and all four dates agree.
+
+It also uses titles: "Ilshu-bani the scribe" is matched as one person.
+
+| Cross-validation, 1,765 development contracts | Median error | Mean error |
+| --- | --- | --- |
+| Whole publication hidden (strict) | 7 years | 13.4 years |
+| Other dated texts of the publication visible (as in real use) | 5 years | 9.7 years |
+
+The two rows answer different questions. The second is easier, and is not an improvement over the first.
+
+**Published estimates checked against the tablets themselves.** Among the 346 estimates published with version 5, 37 turned out to be tablets with a readable year name. The range held that year for 31 of them, and the median error was 4 years (`results/year_name_check.csv`). Two or three of the year names may be misread.
+
+**Clean test, and what it showed.** 145 of the newly dated contracts were set aside before any tuning and scored once, with the publication hidden (`results/clean_test_2.csv`).
+
+- Titles alone gave no significant gain: mean error 31.0 years against 31.2 for version 5 (95% interval of the gain -0.5 to 1.1).
+- On the 77 contracts with a year name read from the text, the median error was 9 years and the mean 14.7.
+- On the 68 contracts of kings the model did not know, it was wrong by about 50 years. Earlier versions had this fault too.
+
+After that test the new dates were added. In cross-validation the mean error on contracts of those kings fell from 49 to 24 years (95% interval of the gain 14 to 33). The other contracts did not change (12.7 and 12.8). There is no clean test of version 6 with the new dates.
+
+**Weak spot: places with few dated texts.** In version 5, when a city had fewer than five dated texts to learn from, only 58% of the narrow ranges held the true date (24 contracts, nearly all from Kutalla). Estimates from such places are marked in the `warning` column and should not be relied on.
 
 **Clean test of version 4.** 336 dated contracts from 26 publications, found in a later and fuller CDLI download and never used before. The model and the test script were fixed before the download was complete, and the test was run once. Each contract was dated with its whole publication hidden. Copies of texts already known were left out.
 
@@ -22,19 +44,19 @@ Many Old Babylonian contracts have lost their date. Their witnesses and parties 
 
 `results/clean_test.csv` lists every contract with its true and estimated date. These contracts have since been added to the development data, so a clean test of a later version will need new ones.
 
-**Older held-out set.** On 214 contracts from publications set aside in the first data file, the median error is 8 years and the mean 17.8. Version 3 had 10 and 24.5, with fewer texts to learn from. This set has been used many times. `results/test_tablets.csv` lists it.
+**Older held-out set.** On 214 contracts from publications set aside in the first data file, the median error is 7 years and the mean 16.2. Version 5 had 8 and 17.8. This set has been used many times. `results/test_tablets.csv` lists it.
 
 **Is the wording model reading leftover dates?** It only sees the lines before the first witness and the witness lines, because dates come after the witnesses. Lines near an oath, names of kings, and month and day words are removed. The gain stayed after these cuts.
 
 **Kings in oaths.** Some undated contracts name the king by whom the parties swear. The model does not see him. Twelve such contracts had an estimate, and all twelve ranges overlapped his reign. Afterwards the king was used to narrow the estimates of these contracts only (`king_in_oath`). He is never used in the tests.
 
-**Check against outside dates.** Twenty-two tablets with no date on CDLI are dated in ARCHIBAB. Ten were checked early on (`results/blind_check.csv`): nine ranges contain or overlap the ARCHIBAB date. Twelve come from a random sample of the estimates of version 3: nine ranges fit, and version 3, which the sample was drawn from, had ten. None of the 22 is a clean test of this version.
+**Check against outside dates.** Eighteen tablets that still have no date in the data used here are dated in ARCHIBAB. Six were checked early on (`results/blind_check.csv`): five ranges contain or overlap the ARCHIBAB date. Twelve come from a random sample of the estimates of version 3: nine ranges fit. None of the 18 is a clean test of this version.
 
 **Earlier tests.** `results/new_records_test.csv` (version 2 on 630 new contracts, median 13 years) and `results/later_tablets_test.csv` (version 1 on 121 later ones, median 12) are kept for reference.
 
 ## New estimates
 
-`results/estimates.csv` lists 346 documents with a range of 50 years or less and no exact date or king on CDLI on 22 December 2026. Version 3 had 237. Ten of the 346 carry the warning about places with few dated texts. The column `archibab_2026_12_22` says what was found in ARCHIBAB: 18 are listed there without a date, 10 were not found, and 318 were not checked. Some may already have been dated in print. The list includes administrative texts with witnesses. On dated ones the mean error is about the same as on legal texts.
+`results/estimates.csv` lists 285 documents with a range of 50 years or less, no exact date or king on CDLI on 22 December 2026, and no readable year name. Version 5 had 346, and 37 of those now have a date from their own year name. Weights and ranges for these estimates come from the "real use" row above. Six of the 285 carry the warning about places with few dated texts. The column `archibab_2026_12_22` says what was found in ARCHIBAB: 18 are listed there without a date, 10 were not found, and 257 were not checked. Some may already have been dated in print. The list includes administrative texts with witnesses.
 
 `results/estimates_raw.csv` holds every estimate, including wide ranges and tablets dated elsewhere.
 
@@ -43,7 +65,8 @@ Many Old Babylonian contracts have lost their date. Their witnesses and parties 
     npm install cdli-api-client
     node download.js
     pip install numpy scipy scikit-learn
-    python ob_dating.py ob.ndjson ob_texts.ndjson
+    python read_years.py ob.ndjson ob_texts.ndjson
+    python ob_dating.py ob.ndjson ob_texts.ndjson --dates new_dates.csv
 
 The data is not included here. Results will change as CDLI is updated.
 
@@ -51,7 +74,7 @@ The data is not included here. Results will change as CDLI is updated.
 
 1. Remove the date formula, then collect names that follow markers such as *igi* (witness), *dumu* (son of) and *ki* (from), and father-son pairs. Common spelling variants are merged. Names whose damaged signs the editor restored are used, father-son pairs are followed across lines and on seals, and a word that usually follows a marker elsewhere counts as a name without one.
 2. Find dated tablets that share a name or a pair. Tablets from the same city and from other cities are weighed separately. Tablets dated only to a reign count as spread over that reign.
-3. Give extra weight to tablets that share several people with the contract. Allow for a generation between tablets when the same name is a father in one and active in the other. Tablets with close museum numbers add a little.
+3. Give extra weight to tablets that share several people with the contract. Allow for a generation between tablets when the same name is a father in one and active in the other. Tablets with close museum numbers add a little. A name together with a title, such as scribe or overseer, counts as extra evidence.
 4. Learn from the dated contracts how wording and spelling changed over time, with names and numbers masked, and add that as one more piece of evidence.
 5. Combine this with how the city's dated tablets are spread over time. The weights are fitted on the other 60% of the publications and on the second data file.
 6. Widen the ranges to match the error measured there.
