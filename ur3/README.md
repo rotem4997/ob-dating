@@ -70,6 +70,10 @@ The range meant to hold the true year 80% of the time held it 81% of the time, a
 | A | 80% or more | 364 | 98% | 99% |
 | B | 60 to 80% | 1,857 | 91% | 89% |
 
+**Food lists for travellers ("messenger texts"): the grade can be wrong without showing it.** 650 of the 2,221 tablets are of this kind: 498 from Umma and 152 from Girsu (lists with "id-gur2" oil jars). On dated lists, with their own volume hidden, grades A and B are right within two years for 95% at Umma (1,320 tablets). For the Girsu type only 9 dated tablets could be checked; all 9 were right, which is too few to rely on.
+
+This accuracy holds only if the undated lists come from years that also have dated lists. We do not know that they do. As a test, all dated Umma lists of one year were hidden from a simpler model than the one used here. With 2040 BCE hidden, 283 of its 307 lists still got grade A or B, and grade A was right within two years for only 12%. For 2039 it was 11%, for 2036 58%, for 2034 99%. So neither the grade nor anything else we tried shows when the true year is one without dated lists. Hardly any dated Umma lists are known from before 2040, and only one from 2038 and 2037 together. 438 of the 498 Umma tablets are placed in 2040 or 2039. Treat these years as a suggestion, not as a date.
+
 `broken_mu_line` marks 171 tablets with a broken line that may have held a year name.
 
 `results/possible_year_name_on_tablet.csv` lists 464 more tablets with a line that looks like a year name, whole or in part. Read that line first, and ignore estimates there with grade C or D. Some of these lines are not year names.
