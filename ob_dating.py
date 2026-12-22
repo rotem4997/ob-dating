@@ -316,6 +316,18 @@ class Model:
                 q = [z for z in Q if (known and D.city[z] == c0) == (scope == 'same')]; g = g0 if scope == 'same' else s.all
                 if q: out[k] += np.log((sum(D.lap[h][z] for z in q)+a*g)/(len(q)+a)/g)
         return out
+    def amount(s, p):
+        """How much evidence there is: dated texts from the place, whether the place is known, shared people there and elsewhere, shared father-son pairs, words."""
+        D = s.D; c = D.city[p]; known = c not in ('', 'uncertain'); ex = D.copies(p); same = other = pair = 0
+        for f in 'mq':
+            for _, Q in s.links(p, f):
+                Q = [q for q in Q if q in s.ref]
+                if not Q: continue
+                if f == 'q': pair += 1
+                elif known and any(D.city[q] == c for q in Q): same += 1
+                else: other += 1
+        place = sum(q not in ex for q in s.local[c]) if known else 0
+        return np.array([np.log1p(place), known, np.log1p(same), np.log1p(other), np.log1p(pair), np.log1p(len(D.words[p][0].split())), c.startswith('Sippar')], float)
     def rows(s, ps, skip=()):
         """Everything, for the tablets that share at least one person with a dated tablet."""
         X = {p: s.full(p) for p in ps}; ps = [p for p in ps if X[p][1:5].any()]; W = s.style(ps, skip) if ps else {}
@@ -339,8 +351,9 @@ def quantile(P, q): return int(YEARS[min(np.searchsorted(P.cumsum(), q), len(YEA
 # Reliability of an estimate, from the probability the model gives to the ten years on each side of it.
 # D also covers every place with fewer than FEW dated texts: there the model is often sure and wrong.
 GRADES, FEW = [('A', .85), ('B', .65), ('C', .4), ('D', 0)], 5
+def chance(P): return P[abs(YEARS-quantile(P, .5)) <= 10].sum()
 def grade(P, dated_nearby):
-    p = P[abs(YEARS-quantile(P, .5)) <= 10].sum()
+    p = chance(P)
     return 'D' if dated_nearby is not None and dated_nearby < FEW else next(g for g, least in GRADES if p >= least)
 def summary(P): return quantile(P, .5), quantile(P, .1), quantile(P, .9)
 
@@ -359,7 +372,7 @@ def one_fold(a):
     i, tablets, skip, how = a; D = SHARED[0]; ps = [p for p in tablets if fold(D, p, how) == i]
     if how == 'publication': S = {D.series[p] for p in ps}; hidden = {q for q in D.span if D.series[q] in S}
     else: hidden = set(ps).union(*(D.copies(p) for p in ps))
-    return Model(D, hidden).rows(ps, skip)
+    M = Model(D, hidden); X = M.rows(ps, skip); return {p: (x, M.amount(p)) for p, x in X.items()}
 SHARED = []
 def hide(D, tablets, skip=(), how='publication'):
     """Evidence for each tablet with its whole publication hidden (the strict test), or with only a tenth of the tablets hidden.
@@ -369,6 +382,34 @@ def hide(D, tablets, skip=(), how='publication'):
     for p in tablets: D.copies(p)
     with mp.get_context('fork').Pool(min(4, os.cpu_count())) as pool:
         return {p: x for r in pool.map(one_fold, [(i, tablets, skip, how) for i in range(FOLDS)]) for p, x in r.items()}
+
+class Calibration:
+    """Corrects how sure the model is. People linked to a contract are active for decades, so all the evidence can be off together
+    by part of a career, and more shared people do not help against that. The estimate is sharpened or flattened, then mixed with a
+    copy of itself blurred over part of a career, and with a little of a very broad distribution. How much of each depends on the
+    amount of evidence. Learned by log score from estimates of dated contracts made with those contracts hidden."""
+    GAP = abs(YEARS[:, None]-YEARS[None, :]).astype(float); WORDING = len(PARTS)+2+len(ROLES)+len(LOTS)
+    def __init__(s, P, X, A, y, l2=.01):
+        Z = s.features(P, X, A); s.mean, s.sd = Z.mean(0), Z.std(0); s.sd[s.sd == 0] = 1; Z = (Z-s.mean)/s.sd; L = np.log(P+1e-12); B = s.broad(X); k = Z.shape[1]
+        T = np.exp(-s.GAP/2); T = (T/T.sum(0))[:, np.asarray(y)-YEARS[0]].T   # a year is credited with its near neighbours
+        def loss(t):
+            q, g, a, b, M = s.parts(t, L, Z, B); S = np.array([(q*T).sum(1), (g*T).sum(1), (B*T).sum(1)]); e = (a*S).sum(0)+1e-12; h = -1/(len(e)*e); G = np.zeros(len(t))
+            V = a[0][:, None]*T+a[1][:, None]*(T@M.T); d = h*b*((q*V*L).sum(1)-(q*V).sum(1)*(q*L).sum(1)); G[0] = d.sum(); G[1:k+1] = d@Z
+            W = s.GAP/np.exp(t[k+1]); G[k+1] = (h*a[1]*((q@(M*(W-(M*W).sum(1, keepdims=True))))*T).sum(1)).sum()
+            d = h*a[1]*(S[1]-e); G[k+2] = d.sum(); G[k+3:-1] = d@Z; G[-1] = (h*a[2]*(S[2]-e)).sum(); r = np.zeros(len(t)); r[1:k+1] = t[1:k+1]; r[k+3:-1] = t[k+3:-1]
+            return -np.log(e).mean()+l2*(r**2).sum(), G+2*l2*r
+        t = np.zeros(2*k+4); t[k+1:k+3] = np.log(15), -1; t[-1] = -3; s.t = minimize(loss, t, jac=True, method='L-BFGS-B', options=dict(maxiter=150)).x
+    def features(s, P, X, A):
+        soft = lambda L: (lambda q: q/q.sum(1, keepdims=True))(np.exp(L-L.max(1, keepdims=True))); mid = lambda P, q: np.array([quantile(p, q) for p in P])
+        by_words = soft(X[:, 0]+X[:, s.WORDING]); by_people = soft(X[:, 0]+.3*X[:, 1:6].sum(1))
+        return np.column_stack([A, np.log1p(abs(mid(by_words, .5)-mid(by_people, .5))), np.log1p(mid(P, .9)-mid(P, .1))])
+    def broad(s, X):
+        K = np.exp(-s.GAP/25); q = np.exp(X[:, 0]-X[:, 0].max(1, keepdims=True)); q = q/q.sum(1, keepdims=True)@(K/K.sum(1, keepdims=True)); return .5*q/q.sum(1, keepdims=True)+.5/len(YEARS)
+    def parts(s, t, L, Z, B):
+        k = Z.shape[1]; b = np.exp(t[0]+Z@t[1:k+1]); q = L*b[:, None]; q = np.exp(q-q.max(1, keepdims=True)); q /= q.sum(1, keepdims=True)
+        M = np.exp(-s.GAP/np.exp(t[k+1])); M /= M.sum(1, keepdims=True); a = np.array([np.zeros(len(Z)), t[k+2]+Z@t[k+3:-1], np.full(len(Z), t[-1])]); a = np.exp(a-a.max(0)); return q, q@M, a/a.sum(0), b, M
+    def __call__(s, P, X, A):
+        B = s.broad(X); q, g, a, _, _ = s.parts(s.t, np.log(P+1e-12), (s.features(P, X, A)-s.mean)/s.sd, B); return a[0][:, None]*q+a[1][:, None]*g+a[2][:, None]*B
 
 def wbin(w): return 0 if w <= 20 else 1 if w <= 40 else 2 if w <= 70 else 3
 def widen(E): E = np.sort(E); return max(0, int(E[min(int(np.ceil((len(E)+1)*.8))-1, len(E)-1)]))
@@ -388,13 +429,17 @@ def by_grade(D, R):
         if v: e = np.array([x[0] for x in v]); out[g] = dict(tablets=len(v), median_error=float(np.median(e)), mean_error=round(float(e.mean()), 1), within_10=round(float((e <= 10).mean()), 3), over_40=round(float((e > 40).mean()), 3), wide_range_holds=round(float(np.mean([x[1] for x in v])), 3))
     return out
 def train(D, tablets, skip=(), how='publication'):
-    X = hide(D, tablets, skip, how); ps = sorted(X); R = {}
+    """Weights, calibration, widening of the ranges, and the estimate for each tablet made without it."""
+    E = hide(D, tablets, skip, how); ps = sorted(E); X, A = (np.array([E[p][k] for p in ps]) for k in (0, 1)); y = np.array([D.Y[p] for p in ps]); f = np.array([fold(D, p, how) for p in ps]); P = np.zeros((len(ps), len(YEARS))); S = np.zeros_like(P)
     for i in range(FOLDS):
-        tr = [p for p in ps if fold(D, p, how) != i]; w = fit([X[p] for p in tr], [D.Y[p] for p in tr])
-        for p in ps:
-            if fold(D, p, how) == i: P = posterior(X[p], w); R[p] = *summary(P), quantile(P, .025), quantile(P, .975), grade(P, nearby(D, p, how))
+        w = fit(X[f != i], y[f != i]); P[f == i] = [posterior(x, w) for x in X[f == i]]
+    for i in range(FOLDS): k = f == i; S[k] = Calibration(P[~k], X[~k], A[~k], y[~k])(P[k], X[k], A[k])
+    R = {p: (*summary(c), quantile(c, .025), quantile(c, .975), grade(c, nearby(D, p, how))) for p, c in zip(ps, S)}
     Q = {b: widen([max(R[p][1]-D.Y[p], D.Y[p]-R[p][2]) for p in ps if wbin(R[p][2]-R[p][1]) == b]) for b in range(4)}
-    return fit([X[p] for p in ps], [D.Y[p] for p in ps]), Q, R
+    return fit(X, y), Calibration(P, X, A, y), Q, R
+def estimate(E, w, calibration):
+    """Probability of each year for each tablet, from {tablet: (rows, amount of evidence)}."""
+    ps = sorted(E); X, A = (np.array([E[p][k] for p in ps]) for k in (0, 1)); return dict(zip(ps, calibration(np.array([posterior(x, w) for x in X]), X, A)))
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('data', nargs='+'); ap.add_argument('--out', default='results'); ap.add_argument('--dates', help='more dates, made by read_years.py')
@@ -408,7 +453,7 @@ def main():
     D = Corpus(T, K, more)
     # Test: 40% of the publications, tablets of the first file only, dated by CDLI. The second file was added later and is used for development.
     held = [p for p in D.test if p in first and p not in more and bucket('lock'+D.series[p]) < 40]; dev = sorted(set(D.test)-set(held))
-    w, Q, R = train(D, dev, held); X = hide(D, held); H = {p: summary(posterior(X[p], w)) for p in sorted(X)}
+    w, cal, Q, R = train(D, dev, held); H = {p: summary(P) for p, P in estimate(hide(D, held), w, cal).items()}
     cov, table = C.defaultdict(list), []
     for p, (m, lo, hi) in H.items():
         q = Q[wbin(hi-lo)]; lo, hi = lo-q, hi+q; cov['<=50' if hi-lo <= 50 else '>50'].append((lo <= D.Y[p] <= hi, hi-lo, abs(m-D.Y[p])))
@@ -417,22 +462,23 @@ def main():
               test=scores([abs(H[p][0]-D.Y[p]) for p in H]), test_publications=len({D.series[p] for p in H}),
               test_ranges={k: dict(tablets=len(v), coverage=round(float(np.mean([x[0] for x in v])), 3), median_width=float(np.median([x[1] for x in v])), median_error=float(np.median([x[2] for x in v]))) for k, v in cov.items()},
               weights=[round(float(x), 3) for x in w], widening=Q, grades_publication_hidden=by_grade(D, R))
-    w, Q, R = train(D, dev, held, 'tablet'); ev['development_with_sister_tablets_visible'] = scores([abs(R[p][0]-D.Y[p]) for p in R]); ev['grades_with_sister_tablets_visible'] = by_grade(D, R); ev['weights_for_undated'] = [round(float(x), 3) for x in w]; ev['widening_for_undated'] = Q
+    w, cal, Q, R = train(D, dev, held, 'tablet'); ev['development_with_sister_tablets_visible'] = scores([abs(R[p][0]-D.Y[p]) for p in R]); ev['grades_with_sister_tablets_visible'] = by_grade(D, R); ev['weights_for_undated'] = [round(float(x), 3) for x in w]; ev['widening_for_undated'] = Q
     json.dump(ev, open(f'{a.out}/evaluation.json', 'w'), indent=1); print(json.dumps(ev, indent=1))
     save(f'{a.out}/test_tablets.csv', sorted(table, key=lambda r: (r['error_years'], r['cdli'])))
     M = Model(D); rows = []; dated_in = C.Counter(D.city[p] for p in D.span)
     ps = [p for p in sorted(T) if p not in D.span and is_witnessed(T[p]) and not (king(K, p)[0] or '').strip('0 -x') and K[p]['genre'] & DOCUMENTS and not K[p]['school']]; X = M.rows(ps)
-    for p in sorted(X):
-        P = posterior(X[p], w); g = grade(P, nearby(D, p)); a95, b95 = quantile(P, .025), quantile(P, .975); k = oath_king(T[p]); m, lo, hi = summary(P); q = Q[wbin(hi-lo)]; lo, hi = lo-q, hi+q
+    for p, P in estimate({p: (x, M.amount(p)) for p, x in X.items()}, w, cal).items():
+        g = grade(P, nearby(D, p)); a95, b95 = quantile(P, .025), quantile(P, .975); k = oath_king(T[p]); m, lo, hi = summary(P); q = Q[wbin(hi-lo)]; lo, hi = lo-q, hi+q
         if k:
             start, end = REIGN[k]; inside = (YEARS >= start) & (YEARS <= end); P = P*inside; P /= P.sum(); g = grade(P, nearby(D, p)); a95, b95 = quantile(P, .025), quantile(P, .975); m, lo, hi = summary(P); q = Q[wbin(hi-lo)]; lo, hi = max(start, lo-q), min(end, hi+q)
+        a95, b95 = min(a95, lo), max(b95, hi)
         u = [(f, x, [z for z in L if z in M.ref]) for f in 'qm' for x, L in M.links(p, f)]; u = [z for z in u if z[2]]
         date = lambda z: str(-D.span[z][0]) if D.Y[z] is not None else f'{-D.span[z][0]}-{-D.span[z][1]}'
         best = sorted(u, key=lambda z: (z[0] != 'q', len(z[2]), z[1]))[:6]
         rows.append(dict(cdli='P'+p, publication=K[p]['primary_publication'], museum_no=K[p]['museum_no'], genre=', '.join(sorted(K[p]['genre'])), place=K[p]['provenience'].split(' (')[0],
-            reliability=g, estimate_bce=-m, earliest_bce=-lo, latest_bce=-hi, width_years=hi-lo, earliest_95_bce=-a95, latest_95_bce=-b95, king_in_oath=k or '', dated_texts_from_place=dated_in[D.city[p]] if D.city[p] not in ('', 'uncertain') else '', shared_people=len(u), father_son_matches=sum(z[0] == 'q' for z in u),
+            reliability=g, chance_within_10_years=round(float(chance(P)), 2), estimate_bce=-m, earliest_bce=-lo, latest_bce=-hi, width_years=hi-lo, earliest_95_bce=-a95, latest_95_bce=-b95, king_in_oath=k or '', dated_texts_from_place=dated_in[D.city[p]] if D.city[p] not in ('', 'uncertain') else '', shared_people=len(u), father_son_matches=sum(z[0] == 'q' for z in u),
             evidence=' | '.join((' son of '.join(x) if f == 'q' else x)+': '+', '.join(f'P{z} ({date(z)})' for z in L[:3]) for f, x, L in best)))
-    rows.sort(key=lambda r: (r['reliability'], r['width_years'], r['cdli'])); save(f'{a.out}/estimates_raw.csv', rows)
+    rows.sort(key=lambda r: (r['reliability'], -r['chance_within_10_years'], r['cdli'])); save(f'{a.out}/estimates_raw.csv', rows)
     print(len(rows), 'undated documents estimated;', sum(r['width_years'] <= 50 for r in rows), 'with a range of 50 years or less')
 def save(path, rows):
     with open(path, 'w', newline='', encoding='utf-8') as f: w = csv.DictWriter(f, rows[0].keys()); w.writeheader(); w.writerows(rows)

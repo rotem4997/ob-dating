@@ -6,31 +6,31 @@
   "tablets": 1764,
   "median_error": 7.0,
   "mean_error": 13.4,
-  "within_5": 0.438,
-  "within_15": 0.725,
-  "over_40": 0.073
+  "within_5": 0.437,
+  "within_15": 0.723,
+  "over_40": 0.07
  },
  "test": {
   "tablets": 214,
   "median_error": 7.0,
-  "mean_error": 16.2,
+  "mean_error": 16.4,
   "within_5": 0.407,
-  "within_15": 0.692,
-  "over_40": 0.131
+  "within_15": 0.682,
+  "over_40": 0.136
  },
  "test_publications": 32,
  "test_ranges": {
   "<=50": {
-   "tablets": 141,
-   "coverage": 0.794,
-   "median_width": 21.0,
+   "tablets": 142,
+   "coverage": 0.803,
+   "median_width": 20.0,
    "median_error": 5.0
   },
   ">50": {
-   "tablets": 73,
-   "coverage": 0.808,
-   "median_width": 87.0,
-   "median_error": 26.0
+   "tablets": 72,
+   "coverage": 0.819,
+   "median_width": 86.0,
+   "median_error": 26.5
   }
  },
  "weights": [
@@ -38,17 +38,17 @@
   0.117,
   0.303,
   0.204,
-  0.347,
-  0.499,
+  0.348,
+  0.498,
   0.109,
   0.107,
   0.0,
   0.033,
-  0.124,
+  0.123,
   0.0,
   0.884,
   0.5,
-  0.326
+  0.323
  ],
  "widening": {
   "0": 1,
@@ -58,99 +58,99 @@
  },
  "grades_publication_hidden": {
   "A": {
-   "tablets": 401,
+   "tablets": 380,
    "median_error": 3.0,
-   "mean_error": 5.4,
-   "within_10": 0.865,
-   "over_40": 0.005,
-   "wide_range_holds": 0.898
+   "mean_error": 5.0,
+   "within_10": 0.882,
+   "over_40": 0.008,
+   "wide_range_holds": 0.937
   },
   "B": {
-   "tablets": 430,
-   "median_error": 5.5,
-   "mean_error": 10.0,
-   "within_10": 0.716,
-   "over_40": 0.035,
-   "wide_range_holds": 0.942
+   "tablets": 490,
+   "median_error": 6.0,
+   "mean_error": 9.7,
+   "within_10": 0.714,
+   "over_40": 0.027,
+   "wide_range_holds": 0.961
   },
   "C": {
-   "tablets": 513,
-   "median_error": 8.0,
-   "mean_error": 13.5,
-   "within_10": 0.596,
-   "over_40": 0.055,
-   "wide_range_holds": 0.965
+   "tablets": 494,
+   "median_error": 9.0,
+   "mean_error": 14.6,
+   "within_10": 0.553,
+   "over_40": 0.069,
+   "wide_range_holds": 0.955
   },
   "D": {
-   "tablets": 420,
-   "median_error": 17.5,
+   "tablets": 400,
+   "median_error": 18.0,
    "mean_error": 24.5,
-   "within_10": 0.319,
-   "over_40": 0.198,
-   "wide_range_holds": 0.936
+   "within_10": 0.318,
+   "over_40": 0.185,
+   "wide_range_holds": 0.945
   }
  },
  "development_with_sister_tablets_visible": {
   "tablets": 1765,
-  "median_error": 5.0,
+  "median_error": 4.0,
   "mean_error": 9.7,
-  "within_5": 0.556,
-  "within_15": 0.827,
-  "over_40": 0.041
+  "within_5": 0.568,
+  "within_15": 0.823,
+  "over_40": 0.042
  },
  "grades_with_sister_tablets_visible": {
   "A": {
-   "tablets": 620,
+   "tablets": 832,
    "median_error": 2.0,
-   "mean_error": 4.2,
-   "within_10": 0.921,
-   "over_40": 0.006,
-   "wide_range_holds": 0.926
+   "mean_error": 4.4,
+   "within_10": 0.901,
+   "over_40": 0.007,
+   "wide_range_holds": 0.934
   },
   "B": {
-   "tablets": 502,
-   "median_error": 5.0,
-   "mean_error": 7.7,
-   "within_10": 0.771,
-   "over_40": 0.016,
-   "wide_range_holds": 0.968
+   "tablets": 408,
+   "median_error": 6.0,
+   "mean_error": 9.9,
+   "within_10": 0.699,
+   "over_40": 0.027,
+   "wide_range_holds": 0.949
   },
   "C": {
-   "tablets": 410,
-   "median_error": 7.0,
-   "mean_error": 12.2,
-   "within_10": 0.632,
-   "over_40": 0.046,
-   "wide_range_holds": 0.956
+   "tablets": 308,
+   "median_error": 8.0,
+   "mean_error": 13.1,
+   "within_10": 0.61,
+   "over_40": 0.062,
+   "wide_range_holds": 0.948
   },
   "D": {
-   "tablets": 233,
+   "tablets": 217,
    "median_error": 16.0,
-   "mean_error": 24.7,
-   "within_10": 0.309,
-   "over_40": 0.18,
-   "wide_range_holds": 0.948
+   "mean_error": 24.5,
+   "within_10": 0.341,
+   "over_40": 0.175,
+   "wide_range_holds": 0.945
   }
  },
  "weights_for_undated": [
-  1.011,
+  1.012,
   0.099,
   0.24,
   0.23,
   0.35,
-  0.549,
+  0.548,
   0.068,
-  0.064,
+  0.065,
   0.011,
   0.077,
   0.32,
-  0.14,
+  0.141,
   0.873,
-  0.496,
-  0.331
+  0.499,
+  0.328
  ],
  "widening_for_undated": {
-  "0": 0,
+  "0": 1,
   "1": 0,
   "2": 0,
   "3": 0
