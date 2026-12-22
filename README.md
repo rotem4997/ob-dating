@@ -77,7 +77,7 @@ After that test the new dates were added. In cross-validation the mean error on 
 - On the older held-out set it dates 185 of 214, with a median error of 12 years against 7. With name and father only (84 contracts) the difference is not significant.
 - Version 8 was developed on these contracts, and the held-out set has been used many times. With people identified by specialists, ProsopyEstimation could do better than it does here.
 
-**Clean test against ProsopyEstimation, on names only.** CDLI has an exact year but no text for 651 tablets published in YOS 12 and YOS 13. Neither method had seen them. The people named in them were taken from the printed name indexes of the two volumes. The rules were fixed first and the test was run once. All YOS texts were hidden from both methods, and both got the same evidence.
+**Clean test against ProsopyEstimation, on texts known only from a name index.** CDLI has an exact year but no text for 651 tablets published in YOS 12 and YOS 13. Neither method had seen them. The people named in them were taken from the printed name indexes of the two volumes. The rules were fixed first and the test was run once. All YOS texts were hidden from both methods. Both got the same names. Our method also used the museum number and, for the 374 tablets where CDLI gives one, the place. ProsopyEstimation uses names only.
 
 This is not exactly version 8 as published. There was no wording to use, and names were reduced to a phonetic form so that the spellings of the index and of CDLI could be matched. The model was then fitted as usual on the development contracts.
 
@@ -88,6 +88,8 @@ This is not exactly version 8 as published. There was no wording to use, and nam
 | Mean error on the same 341 | 23.4 years | 37.9 years |
 
 - The gain in the mean error on those 341 is 14.6 years (95% interval 10 to 19).
+- Without the place and the museum number, our method has a median error of 11 years and a mean of 27.5 on the same 341. The gain over ProsopyEstimation is then 10.5 years (95% interval 6 to 15). This was measured after the test.
+- A simple guess, the typical year of the place, has a median error of 21 years on those 341, the same as ProsopyEstimation, and a mean of 40.1.
 - On all 635 the median error is 11 years and the mean 26.0. Using the place alone gives 21 and 39.2, and giving every tablet the same year gives 24 and 53.4.
 - Where the father's name is known (53 tablets) there is no clear difference: the mean error is 15.3 years against 13.6 for ProsopyEstimation.
 - The ranges are too narrow here. Those meant to hold the true year 80% of the time held it 74% of the time, and those meant for 95% held it 90%.
@@ -95,20 +97,21 @@ This is not exactly version 8 as published. There was no wording to use, and nam
 - Few of these tablets get grade A without the wording: 15, of which 10 are within ten years. Of the 250 with grade B, 66% are.
 - The indexes are not ours to republish, so neither they nor an extract are included here.
 
-**Two more tests on names only, one of them failed.** The same was done with 216 exactly dated tablets from YOS 5, YOS 8, BE 6/1 and BE 6/2 whose text CDLI does not have. The indexes were read by OCR. Each tablet was dated with its whole volume hidden. Half were locked for a test, with the rules written first.
+**Two more tests on texts known only from a name index, one of them failed.** The same was done with 216 exactly dated tablets from YOS 5, YOS 8, BE 6/1 and BE 6/2 whose text CDLI does not have. The indexes were read by OCR. Each tablet was dated with its whole volume hidden. Half were locked for a test, with the rules written first.
 
 | Tablets dated by both methods | Method of version 8, mean error | ProsopyEstimation, mean error |
 | --- | --- | --- |
 | First half, 101 tablets, clean test | 26.2 years | 40.7 years |
 | Second half, 100 tablets, not fully clean | 30.0 years | 50.0 years |
 
+- Here too our method also had the place, where known, and the museum number. In the first half the typical year of the place alone has a mean error of 32.4 years on the same 101 tablets.
 - On all it could date, the method had a median error of 20 years and a mean of 28.9 in the first half (106 tablets), and 19 and 30.5 in the second (107).
 - A new variant, meant to correct the ranges, failed the first test: its mean error was 66.6 years. An index name was linked once for every spelling of it, so one person counted many times.
 - With that fixed, the variant was tested on the second half. Its 80% ranges held 67% of the time instead of 55%, and its 95% ranges 93.5% instead of 84%. The error itself did not improve significantly (mean 28.2 years).
 - The second test is not fully clean. Its tablets had never been scored, but they were used as evidence in one development run, and the fault was found on the other half of the same volumes.
 - This variant is only for tablets known from names alone. It is not in this repository and does not affect the published estimates.
 
-**Outside check against a printed register.** Some tablets of BE 6/2 have no date on CDLI, but the volume's own register gives one. Their estimates, from names only, were fixed before the register was read. For 17 of them it gives an exact year: median error 9 years, mean 19.9, ten within ten years, the worst off by 94. The 95% range held 15 of the 17.
+**Outside check against a printed register.** Some tablets of BE 6/2 have no date on CDLI, but the volume's own register gives one. Their estimates, from names, place and museum number, were fixed before the register was read. For 17 of them it gives an exact year: median error 9 years, mean 19.9, ten within ten years, the worst off by 94. The 95% range held 15 of the 17.
 
 **Check on contracts dated only to a king.** 235 contracts with a text are dated on CDLI to a reign without an exact year. They had never been scored. Version 8 dated them with the publication hidden. The 95% range reached the reign for 93% of them. The estimate fell inside the reign, or within ten years of it, for 36 of 42 contracts with grade A and 60 of 74 with grade B. This is easier than hitting an exact year.
 
@@ -144,7 +147,14 @@ This is not exactly version 8 as published. There was no wording to use, and nam
 
 ## New estimates
 
-`results/estimates.csv` lists 354 documents with a range of 50 years or less, no exact date or king on CDLI on 22 December 2026, and no readable year name. The 18 tablets found dated in ARCHIBAB are left out. Version 8 had 357: three now have a wider range and drop out. The list is sorted by grade: 123 A, 124 B, 91 C and 16 D. Thirteen carry a warning about places with few dated texts. The column `archibab_2026_12_22` says what was found in ARCHIBAB: 17 are listed there without a date, 10 were not found, and 327 were not checked. Some may already have been dated in print. The list includes administrative texts with witnesses.
+`results/estimates.csv` lists 292 documents with a range of 50 years or less, no exact date or king in the CDLI catalogue on 22 December 2026, and no year name that we found in the text on CDLI. This does not mean that nobody has dated them: some may already have been dated in print. The 18 tablets found dated in ARCHIBAB are left out. The list is sorted by grade: 92 A, 106 B, 82 C and 12 D. Nine carry a warning about places with few dated texts. The column `archibab_2026_12_22` says what was found in ARCHIBAB: 15 are listed there without a date, 10 were not found, and 267 were not checked. The list includes administrative texts with witnesses.
+
+**Correction.** Version 9 first listed 354 documents and said that none had a readable year name. That was wrong. On 62 of them the text on CDLI still shows a year name or traces of one. They are now in `results/year_name_on_tablet.csv`. The model never saw those lines, so they also serve as a check:
+
+- For 26 we identified a single year. The median error is 2 years and the mean 4.9, and 22 are within ten years. The wide range holds 25. With the whole publication of each tablet hidden, the median error is 4.5 years, the mean 10.2, 20 are within ten years and the wide range holds all 26.
+- For 15 only the king or a few possible years are known. The wide range fits all of them.
+- For 21 the year name is broken, local or not identified.
+- We identified the years by comparison with dated tablets, after the estimates were known. No specialist has checked them. The worst miss with grade A is MHET 2/5 620: estimate 1751, year name 1771.
 
 `results/estimates_raw.csv` holds every estimate, including wide ranges and tablets dated elsewhere. The columns `earliest_95_bce` and `latest_95_bce` give the wide range.
 
