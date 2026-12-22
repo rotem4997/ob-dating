@@ -75,6 +75,24 @@ After that test the new dates were added. In cross-validation the mean error on 
 - On the older held-out set it dates 185 of 214, with a median error of 12 years against 7. With name and father only (84 contracts) the difference is not significant.
 - Version 8 was developed on these contracts, and the held-out set has been used many times. With people identified by specialists, ProsopyEstimation could do better than it does here.
 
+**Clean test against ProsopyEstimation, on names only.** CDLI has an exact year but no text for 651 tablets published in YOS 12 and YOS 13. Neither method had seen them. The people named in them were taken from the printed name indexes of the two volumes. The rules were fixed first and the test was run once. All YOS texts were hidden from both methods, and both got the same evidence.
+
+This is not exactly version 8 as published. There was no wording to use, and names were reduced to a phonetic form so that the spellings of the index and of CDLI could be matched. The model was then fitted as usual on the development contracts.
+
+| 651 tablets | Method of version 8 | ProsopyEstimation |
+| --- | --- | --- |
+| Get a date | 635 | 341 |
+| Median error on the same 341 | 10 years | 21 years |
+| Mean error on the same 341 | 23.4 years | 37.9 years |
+
+- The gain in the mean error on those 341 is 14.6 years (95% interval 10 to 19).
+- On all 635 the median error is 11 years and the mean 26.0. Using the place alone gives 21 and 39.2, and giving every tablet the same year gives 24 and 53.4.
+- Where the father's name is known (53 tablets) there is no clear difference: the mean error is 15.3 years against 13.6 for ProsopyEstimation.
+- The ranges are too narrow here. Those meant to hold the true year 80% of the time held it 74% of the time, and those meant for 95% held it 90%.
+- Tablets later than Samsu-iluna (after 1711 BCE) are much harder: median error 21 years and mean 40.5, against 7 and 13.1 for his reign.
+- Few of these tablets get grade A without the wording: 15, of which 10 are within ten years. Of the 250 with grade B, 66% are.
+- The indexes are not ours to republish, so neither they nor an extract are included here.
+
 **Weak spot: early texts.** Eighteen contracts name an early local king of Sippar (Immerum, Ilumma-ila or Buntahtun-ila), so they should be earlier than about 1845 BCE. They were never used before. Version 8 dates them about 20 years too late on average. Spreading the city's dates more evenly over the years cut this to about 14 years, but made the older held-out set worse (mean 18.3 years against 16.4), so it is not used. Treat estimates between about 1850 and 1800 BCE as possibly too late.
 
 **Weak spot: places with few dated texts.** In version 5, when a city had fewer than five dated texts to learn from, only 58% of the narrow ranges held the true date (24 contracts, nearly all from Kutalla). Estimates from such places are marked in the `warning` column and should not be relied on.
