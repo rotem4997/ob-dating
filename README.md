@@ -54,3 +54,7 @@ Copies of the same contract are never used as evidence. Years follow the Middle 
 Dating tablets through people is not new. For Nuzi, see "Computational Dating for the Nuzi Cuneiform Archive" (arXiv:2308.12883).
 
 The code and analysis were made with an AI model (Claude).
+
+## License
+
+The code is released under the MIT License. The tablet data comes from CDLI and ARCHIBAB and is not covered by it.
