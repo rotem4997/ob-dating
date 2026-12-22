@@ -32,8 +32,6 @@ REIGN = {'Sumu-la-El': (-1880, -1845), 'Sumu-la-el': (-1880, -1845), 'Sabium': (
 FOLDS = 10
 # Evidence from dated tablets: feature (m = name, q = father-son pair), kernel width in years, smoothing, same city or another one
 PARTS = [('m', 5, 2, 'same'), ('q', 3, .5, 'same'), ('m', 12, 5, 'other'), ('q', 6, 1, 'other')]
-# Evidence from undated tablets that were estimated in a first pass
-SECOND = [('m', 8, 3), ('q', 4, 1)]
 
 # Shared name seen as a father in one tablet and as an active person in the other: the dates differ by about a generation.
 # Key: role in the tablet to date, then role in the dated tablet (f = father only, a = active). Values: shift and width in years.
@@ -42,7 +40,7 @@ ROLES = {'aa': (0, 6), 'fa': (22, 14), 'af': (-22, 14), 'ff': (0, 12)}
 LOTS = (100, 1000)
 # Wording model: 20-year periods, and the starting weights of all rows
 PERIODS = np.arange(-1885, -1590, 20)
-START = np.array([.9]+[.4]*7+[.1]*6+[.5])
+START = np.array([.9]+[.4]*5+[.1]*6+[.5])
 
 # Only these kinds of tablets get an estimate. School texts and literature can copy older names.
 DOCUMENTS = {'Legal', 'Administrative', 'Business / Contracts', 'Receipt', 'Marriage Documents', 'Dowries and other gifts', 'Purchase and sale contracts'}
@@ -202,7 +200,6 @@ DIST = abs(YEARS[:, None]-YEARS[None, :])
 LAP = {h: np.exp(-DIST/h)/(2*h) for h in (3, 4, 5, 6, 12)}
 WIDE = np.exp(-.5*(DIST/15)**2)
 def shifted(shift, h): return np.exp(-abs(YEARS[:, None]-YEARS[None, :]-shift)/h)/(2*h)
-SPREAD = {h: np.exp(-DIST/h)/np.exp(-DIST/h).sum(0) for h in (4, 8)}
 
 class Corpus:
     """Everything that does not depend on which tablets are hidden."""
@@ -235,7 +232,7 @@ class Corpus:
 class Model:
     """Evidence for a tablet when the dates of the tablets in `hidden` are unknown."""
     def __init__(s, D, hidden=()):
-        s.D, s.ref = D, {p for p in D.span if p not in hidden}; s.first = {}
+        s.D, s.ref = D, {p for p in D.span if p not in hidden}
         s.all = s.background(s.ref); s.local = C.defaultdict(list)
         for p in sorted(s.ref): s.local[D.city[p]].append(p)
     def background(s, ps):
@@ -259,23 +256,9 @@ class Model:
                 if Q: L += np.log((sum(D.lap[h][q] for q in Q)+a*g)/(len(Q)+a)/g)
             rows.append(L)
         return np.array(rows)
-    def first_pass(s, w):
-        """Estimate every tablet without a known date. Those with a range of 60 years or less can help date others."""
-        for p in s.D.T:
-            if p in s.ref or not any(s.D.F[p].values()): continue
-            X = s.evidence(p)
-            if not X[1:].any(): continue
-            P = posterior(X, w); lo, hi = quantile(P, .1), quantile(P, .9)
-            if hi-lo <= 60: s.first[p] = {h: SPREAD[h]@P for h in SPREAD}, min(1, 20/max(hi-lo, 20))
     def full(s, p):
-        """All evidence: `evidence`, then SECOND, then tablets that share several people."""
+        """`evidence`, then dated tablets that share several people."""
         D, rows = s.D, list(s.evidence(p))
-        for f, h, a in SECOND:
-            L = np.zeros(len(YEARS))
-            for x, Q in s.links(p, f):
-                Q = [s.first[q] for q in Q if q in s.first]
-                if Q: L += np.log((sum(w*P[h] for P, w in Q)+a*s.all)/(sum(w for _, w in Q)+a)/s.all)
-            rows.append(L)
         near = C.Counter()
         for f, w in (('m', 1), ('q', 2)):
             for x, Q in s.links(p, f):
@@ -308,6 +291,9 @@ class Model:
         for k in range(3):
             v = TfidfVectorizer(token_pattern=r'\S+', lowercase=k == 0, ngram_range=(1, 2 if k == 0 else 1), min_df=5, sublinear_tf=True)
             A.append(v.fit_transform([D.words[p][k] for p in tr])); B.append(v.transform([D.words[p][k] for p in ps]))
+        # Short runs of characters catch endings and spellings that whole words miss
+        v = TfidfVectorizer(analyzer='char', ngram_range=(3, 5), min_df=8, sublinear_tf=True, max_features=40000)
+        A.append(v.fit_transform([D.words[p][0] for p in tr])); B.append(v.transform([D.words[p][0] for p in ps]))
         m = LogisticRegression(C=3, max_iter=300).fit(hstack(A).tocsr(), y); P = m.predict_proba(hstack(B).tocsr())
         K = np.exp(-.5*((YEARS[None]-PERIODS[m.classes_][:, None])/12)**2); K /= K.sum(1, keepdims=True); prior = np.bincount(y, minlength=len(PERIODS))[m.classes_]/len(y)
         return dict(zip(ps, np.log((P@K+1e-4)/(prior@K+1e-4))))
@@ -330,20 +316,16 @@ def fold(D, p): return bucket('F'+D.series[p]) % FOLDS
 def hidden(D, tablets, i): return {D.series[p] for p in tablets if fold(D, p) == i}
 def one_fold(a):
     """All rows for the tablets of one fold, with every tablet of their publications hidden."""
-    i, tablets, w1, skip = a; D = SHARED[0]; S = hidden(D, tablets, i); M = Model(D, {q for q in D.span if D.series[q] in S}); X1 = {p: M.evidence(p) for p in tablets if fold(D, p) == i}
-    if w1 is None: return X1
-    M.first_pass(w1); ps = [p for p in X1 if X1[p][1:].any()]; W = M.style(ps, skip) if ps else {}
-    return {p: np.vstack([M.full(p), M.more(p), W[p]]) for p in ps}
+    i, tablets, skip = a; D = SHARED[0]; S = hidden(D, tablets, i); M = Model(D, {q for q in D.span if D.series[q] in S})
+    X = {p: M.full(p) for p in tablets if fold(D, p) == i}; ps = [p for p in X if X[p][1:5].any()]; W = M.style(ps, skip) if ps else {}
+    return {p: np.vstack([X[p], M.more(p), W[p]]) for p in ps}
 SHARED = []
-def hide_publications(D, tablets, w1=None, skip=()):
+def hide_publications(D, tablets, skip=()):
     """Evidence for each tablet with every tablet of its publication hidden. The wording model does not learn from `skip`."""
     SHARED[:] = [D]
     for p in tablets: D.copies(p)
     with mp.get_context('fork').Pool(min(4, os.cpu_count())) as pool:
-        run = lambda w: {p: x for r in pool.map(one_fold, [(i, tablets, w, skip) for i in range(FOLDS)]) for p, x in r.items()}
-        if w1 is None:
-            X1 = run(None); ps = [p for p in tablets if X1[p][1:].any()]; w1 = fit([X1[p] for p in ps], [D.Y[p] for p in ps])
-        return run(w1), w1
+        return {p: x for r in pool.map(one_fold, [(i, tablets, skip) for i in range(FOLDS)]) for p, x in r.items()}
 
 def wbin(w): return 0 if w <= 20 else 1 if w <= 40 else 2 if w <= 70 else 3
 def widen(E): E = np.sort(E); return max(0, int(E[min(int(np.ceil((len(E)+1)*.8))-1, len(E)-1)]))
@@ -352,13 +334,13 @@ def scores(e):
                                  within_15=round(float((e <= 15).mean()), 3), over_40=round(float((e > 40).mean()), 3))
 
 def train(D, tablets, skip=()):
-    X, w1 = hide_publications(D, tablets, skip=skip); ps = sorted(X); R = {}
+    X = hide_publications(D, tablets, skip); ps = sorted(X); R = {}
     for i in range(FOLDS):
         tr = [p for p in ps if fold(D, p) != i]; w = fit([X[p] for p in tr], [D.Y[p] for p in tr])
         for p in ps:
             if fold(D, p) == i: R[p] = summary(posterior(X[p], w))
     Q = {b: widen([max(R[p][1]-D.Y[p], D.Y[p]-R[p][2]) for p in ps if wbin(R[p][2]-R[p][1]) == b]) for b in range(4)}
-    return w1, fit([X[p] for p in ps], [D.Y[p] for p in ps]), Q, R
+    return fit([X[p] for p in ps], [D.Y[p] for p in ps]), Q, R
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('data', nargs='+'); ap.add_argument('--out', default='results')
@@ -369,7 +351,7 @@ def main():
     D = Corpus(T, K)
     # Test: 40% of the publications, tablets of the first file only. The second file was added later and is used for development.
     held = [p for p in D.test if p in first and bucket('lock'+D.series[p]) < 40]; dev = sorted(set(D.test)-set(held))
-    w1, w, Q, R = train(D, dev, held); X, _ = hide_publications(D, held, w1); H = {p: summary(posterior(X[p], w)) for p in sorted(X)}
+    w, Q, R = train(D, dev, held); X = hide_publications(D, held); H = {p: summary(posterior(X[p], w)) for p in sorted(X)}
     cov, table = C.defaultdict(list), []
     for p, (m, lo, hi) in H.items():
         q = Q[wbin(hi-lo)]; lo, hi = lo-q, hi+q; cov['<=50' if hi-lo <= 50 else '>50'].append((lo <= D.Y[p] <= hi, hi-lo, abs(m-D.Y[p])))
@@ -380,7 +362,7 @@ def main():
               weights=[round(float(x), 3) for x in w], widening=Q)
     json.dump(ev, open(f'{a.out}/evaluation.json', 'w'), indent=1); print(json.dumps(ev, indent=1))
     save(f'{a.out}/test_tablets.csv', sorted(table, key=lambda r: (r['error_years'], r['cdli'])))
-    M = Model(D); M.first_pass(w1); rows = []
+    M = Model(D); rows = []; dated_in = C.Counter(D.city[p] for p in D.span)
     ps = [p for p in sorted(T) if p not in D.span and is_witnessed(T[p]) and not (king(K, p)[0] or '').strip('0 -x') and K[p]['genre'] & DOCUMENTS and not K[p]['school']]; W = M.style(ps)
     for p in ps:
         X = np.vstack([M.full(p), M.more(p), W[p]])
@@ -392,7 +374,7 @@ def main():
         date = lambda z: str(-D.span[z][0]) if D.Y[z] is not None else f'{-D.span[z][0]}-{-D.span[z][1]}'
         best = sorted(u, key=lambda z: (z[0] != 'q', len(z[2]), z[1]))[:6]
         rows.append(dict(cdli='P'+p, publication=K[p]['primary_publication'], museum_no=K[p]['museum_no'], genre=', '.join(sorted(K[p]['genre'])), place=K[p]['provenience'].split(' (')[0],
-            estimate_bce=-m, earliest_bce=-lo, latest_bce=-hi, width_years=hi-lo, king_in_oath=k or '', shared_people=len(u), father_son_matches=sum(z[0] == 'q' for z in u),
+            estimate_bce=-m, earliest_bce=-lo, latest_bce=-hi, width_years=hi-lo, king_in_oath=k or '', dated_texts_from_place=dated_in[D.city[p]] if D.city[p] not in ('', 'uncertain') else '', shared_people=len(u), father_son_matches=sum(z[0] == 'q' for z in u),
             evidence=' | '.join((' son of '.join(x) if f == 'q' else x)+': '+', '.join(f'P{z} ({date(z)})' for z in L[:3]) for f, x, L in best)))
     rows.sort(key=lambda r: (r['width_years'], r['cdli'])); save(f'{a.out}/estimates_raw.csv', rows)
     print(len(rows), 'undated documents estimated;', sum(r['width_years'] <= 50 for r in rows), 'with a range of 50 years or less')
