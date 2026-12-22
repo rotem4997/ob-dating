@@ -104,7 +104,7 @@ This is not exactly version 8 as published. There was no wording to use, and nam
 | First half, 101 tablets, clean test | 26.2 years | 40.7 years |
 | Second half, 100 tablets, not fully clean | 30.0 years | 50.0 years |
 
-- Here too our method also had the place, where known, and the museum number. In the first half the typical year of the place alone has a mean error of 32.4 years on the same 101 tablets.
+- Here too our method had the place, where known, and the museum number as well. In the first half the typical year of the place alone has a mean error of 32.4 years on the same 101 tablets.
 - On all it could date, the method had a median error of 20 years and a mean of 28.9 in the first half (106 tablets), and 19 and 30.5 in the second (107).
 - A new variant, meant to correct the ranges, failed the first test: its mean error was 66.6 years. An index name was linked once for every spelling of it, so one person counted many times.
 - With that fixed, the variant was tested on the second half. Its 80% ranges held 67% of the time instead of 55%, and its 95% ranges 93.5% instead of 84%. The error itself did not improve significantly (mean 28.2 years).
