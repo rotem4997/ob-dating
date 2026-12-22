@@ -5,8 +5,9 @@ Input:  ob.ndjson, saved from cdli.earth by download.js.
 Output: results/evaluation.json, results/estimates_raw.csv
 Usage:  python ob_dating.py ob.ndjson
 """
-import argparse, collections as C, csv, json, math, os, random, re
+import argparse, collections as C, csv, hashlib, json, os, re
 import numpy as np
+from scipy.optimize import minimize
 
 # Middle Chronology, first regnal year (negative = BCE)
 FIRST = {'Sumu-abum': -1894, 'Sumu-la-El': -1880, 'Sumu-la-el': -1880, 'Sabium': -1844, 'Apil-Sin': -1830,
@@ -21,8 +22,15 @@ BROKEN = re.compile(r"\[|\]|\bx\b|\.\.\.|\(|\)|/|\||[A-Z]{2}")
 PAIR_BROKEN = re.compile(r'\[|\]|\bx\b|\.\.\.')
 LINE = re.compile(r"\d+'?\.")
 YEARS = np.arange(-1900, -1590)
-# Fixed on a 40% development split of the exactly dated tablets
-H, A_NAME, A_PAIR, TEMPER = 4, 2, .5, .7
+REIGN = {'Sumu-la-El': (-1880, -1845), 'Sumu-la-el': (-1880, -1845), 'Sabium': (-1844, -1831), 'Apil-Sin': (-1830, -1813),
+         'Sin-muballit': (-1812, -1793), 'Hammurapi': (-1792, -1750), 'Samsu-iluna': (-1749, -1712), 'Abi-ešuḫ': (-1711, -1684),
+         'Abi-ešuh': (-1711, -1684), 'Ammi-ditana': (-1683, -1647), 'Ammi-saduqa': (-1646, -1626), 'Samsu-ditana': (-1625, -1595),
+         'Rim-Sin': (-1822, -1763), 'Warad-Sin': (-1834, -1823)}
+FOLDS = 10
+# Evidence from dated tablets: feature (m = name, q = father-son pair), kernel width in years, smoothing, same city or another one
+PARTS = [('m', 8, 2, 'same'), ('q', 4, .5, 'same'), ('m', 16, 5, 'other'), ('q', 8, 1, 'other')]
+# Evidence from undated tablets that were estimated in a first pass
+SECOND = [('m', 8, 3), ('q', 4, 1)]
 
 def load(path):
     """Read the records saved by download.js."""
@@ -86,84 +94,184 @@ def city(K, p): return K[p]['provenience'].split(' (')[0].split('-')[0]
 def is_witnessed(lines):
     return sum(1 for l in lines if LINE.match(l) and re.search(r'(^|[\s_\[#])igi[\]_#]* ', re.sub(r"^\S+ ", '', l))) >= 2
 
-def smooth(ys, h=15):
-    g = np.full(len(YEARS), 1e-4)
-    for y in ys: g += np.exp(-.5*((YEARS-y)/h)**2)
-    return g/g.sum()
+def without_date(lines):
+    """Drop date formulas. Oaths ("by the life of the king") also start with mu and are kept."""
+    text = lambda l: re.sub(r"^\S+ ", '', re.sub(r'[\[\]#!?_<>]', '', l))
+    parts = ('@envelope', '@tablet', '@object', '@seal'); wit = [i for i, l in enumerate(lines) if LINE.match(l) and re.search(r'(^|\s)igi ', text(l))]
+    out, skip = [], False
+    for i, l in enumerate(lines):
+        if l.startswith(parts): skip = False
+        if not LINE.match(l): continue
+        c = text(l); near = ' '.join(text(x) for x in lines[i:i+3] if LINE.match(x))
+        before_witness = any(j > i and not any(x.startswith(parts) for x in lines[i:j]) for j in wit)
+        oath = before_witness and re.search('in-pa|it-mu|tesz2', near) is not None
+        if re.search(r'(^|\s)(igi|dumu|dumu-munus|kiszib3) ', c) or c.startswith('{disz}') or oath: skip = False
+        elif re.match(r'(iti|u4 \d|mu )|.*\bu4 \d.*kam|.*\bmu ', c): skip = True
+        if not skip: out.append(l)
+    return out
 
-class Dater:
+def same_spelling(s):
+    s = re.sub(r'(^|-)sin(?=-|$)', r'\1{d}suen', s).replace('ARAD2', 'ARAD').replace('i-li2', 'i3-li2')
+    return re.sub(r'(?<=[a-z,])\d+(?=-|$)', '', s)
+def people(lines):
+    f = features(without_date(lines))
+    return {'m': {same_spelling(x[1]) for x in f if x[0] == 'n'}, 'q': {(same_spelling(x[1]), same_spelling(x[2])) for x in f if x[0] == 'p'}}
+def bucket(s): return int(hashlib.md5(s.encode()).hexdigest(), 16) % 100
+
+DIST = abs(YEARS[:, None]-YEARS[None, :])
+LAP = {h: np.exp(-DIST/h)/(2*h) for h in (4, 8, 16)}
+WIDE = np.exp(-.5*(DIST/15)**2)
+SPREAD = {h: np.exp(-DIST/h)/np.exp(-DIST/h).sum(0) for h in (4, 8)}
+
+class Corpus:
+    """Everything that does not depend on which tablets are hidden."""
     def __init__(s, T, K):
-        s.T, s.K = T, K; s.Y = {p: year(K, p) for p in T}; s.F = {p: features(T[p]) for p in T}
-        s.dated = sorted(p for p in T if s.Y[p] is not None)
-        s.idx, s.bycity, s.byseries = C.defaultdict(list), C.defaultdict(list), C.defaultdict(set)
-        for p in s.dated:
-            s.bycity[city(K, p)].append(p); s.byseries[series(K, p)].add(p)
-            for f in s.F[p]: s.idx[f].append(p)
-        s.kern = {d: np.exp(-abs(YEARS-d)/H)/(2*H) for d in YEARS}; s.all = smooth([s.Y[p] for p in s.dated])
+        s.T, s.K = T, K; s.Y = {p: year(K, p) for p in T}; s.F = {p: people(T[p]) for p in T}
+        s.city = {p: city(K, p) for p in T}; s.series = {p: series(K, p) for p in T}; s.span, s.idx = {}, {'m': C.defaultdict(list), 'q': C.defaultdict(list)}
+        for p in T:
+            k = king(K, p)[0]
+            if s.Y[p] is not None: s.span[p] = (s.Y[p], s.Y[p])
+            elif k in REIGN: s.span[p] = REIGN[k]
+            for f in 'mq':
+                for x in s.F[p][f]: s.idx[f][x].append(p)
+        cut = lambda M, p: M[s.span[p][0]-YEARS[0]:s.span[p][1]-YEARS[0]+1].mean(0)
+        s.lap = {h: {p: cut(LAP[h], p) for p in s.span} for h in LAP}; s.wide = {p: cut(WIDE, p) for p in s.span}
+        s.dated = sorted(p for p in T if s.Y[p] is not None); s.test = [p for p in s.dated if is_witnessed(T[p])]; s._copies = {}
     def copies(s, p):
-        """Copies of the same contract: never used as evidence."""
-        c = C.Counter(q for f in s.F[p] for q in s.idx[f] if q != p)
-        return {q for q, k in c.items() if k >= 4 and k >= .7*min(len(s.F[p]), len(s.F[q]))}
-    def predict(s, p, hide_series=False):
-        ex = {p} | s.copies(p) | (s.byseries[series(s.K, p)] if hide_series else set()); c0 = city(s.K, p)
-        loc = [s.Y[q] for q in s.bycity[c0] if q not in ex] if c0 not in ('', 'uncertain') else []
-        g = smooth(loc) if len(loc) >= 5 else s.all
-        L, used = np.zeros(len(YEARS)), []
-        for f in sorted(s.F[p]):
-            qs = [q for q in s.idx[f] if q not in ex and city(s.K, q) == c0]
-            if not qs: continue
-            a = A_NAME if f[0] == 'n' else A_PAIR
-            L += np.log((sum(s.kern[s.Y[q]] for q in qs)+a*g)/(len(qs)+a)/g); used.append((f, qs))
-        L = TEMPER*L+np.log(g); P = np.exp(L-L.max()); c = (P/P.sum()).cumsum()
-        z = lambda v, q: int(YEARS[np.searchsorted(v, q)])
-        return z(c, .5), z(c, .1), z(c, .9), used, z(g.cumsum(), .5)
+        """Copies of the same contract, dated or not: never used as evidence."""
+        if p not in s._copies:
+            c = C.Counter(q for f in 'mq' for x in s.F[p][f] for q in s.idx[f][x] if q != p); n = lambda q: sum(map(len, s.F[q].values()))
+            s._copies[p] = {q for q, k in c.items() if k >= 4 and k >= .7*min(n(p), n(q))} | {p}
+        return s._copies[p]
 
-def wbin(w): return 0 if w <= 12 else 1 if w <= 25 else 2 if w <= 50 else 3
-def widen(E):
-    E = np.sort(E); return max(0, int(E[min(int(np.ceil((len(E)+1)*.8))-1, len(E)-1)]))
-def quantiles(R): return {i: widen([max(r[2]-r[0], r[0]-r[3]) for r in R if wbin(r[3]-r[2]) == i]) for i in range(4)}
+class Model:
+    """Evidence for a tablet when the dates of the tablets in `hidden` are unknown."""
+    def __init__(s, D, hidden=()):
+        s.D, s.ref = D, {p for p in D.span if p not in hidden}; s.first = {}
+        s.all = s.background(s.ref); s.local = C.defaultdict(list)
+        for p in sorted(s.ref): s.local[D.city[p]].append(p)
+    def background(s, ps):
+        g = np.full(len(YEARS), 1e-4)
+        for p in sorted(ps): g += s.D.wide[p]
+        return g/g.sum()
+    def links(s, p, f):
+        ex = s.D.copies(p)
+        for x in sorted(s.D.F[p][f]):
+            Q = [q for q in s.D.idx[f][x] if q not in ex]
+            if len(Q) <= 400: yield x, Q
+    def evidence(s, p):
+        """Prior from the city, then one row for each entry of PARTS."""
+        D, c0 = s.D, s.D.city[p]; known = c0 not in ('', 'uncertain'); ex = D.copies(p)
+        loc = [q for q in s.local[c0] if q not in ex] if known else []; g0 = s.background(loc) if len(loc) >= 5 else s.all
+        rows = [np.log(g0)]
+        for f, h, a, scope in PARTS:
+            g = g0 if scope == 'same' else s.all; L = np.zeros(len(YEARS))
+            for x, Q in s.links(p, f):
+                Q = [q for q in Q if q in s.ref and (known and D.city[q] == c0) == (scope == 'same')]
+                if Q: L += np.log((sum(D.lap[h][q] for q in Q)+a*g)/(len(Q)+a)/g)
+            rows.append(L)
+        return np.array(rows)
+    def first_pass(s, w):
+        """Estimate every tablet without a known date. Those with a range of 60 years or less can help date others."""
+        for p in s.D.T:
+            if p in s.ref or not any(s.D.F[p].values()): continue
+            X = s.evidence(p)
+            if not X[1:].any(): continue
+            P = posterior(X, w); lo, hi = quantile(P, .1), quantile(P, .9)
+            if hi-lo <= 60: s.first[p] = {h: SPREAD[h]@P for h in SPREAD}, min(1, 20/max(hi-lo, 20))
+    def full(s, p):
+        """All evidence: `evidence`, then SECOND, then tablets that share several people."""
+        D, rows = s.D, list(s.evidence(p))
+        for f, h, a in SECOND:
+            L = np.zeros(len(YEARS))
+            for x, Q in s.links(p, f):
+                Q = [s.first[q] for q in Q if q in s.first]
+                if Q: L += np.log((sum(w*P[h] for P, w in Q)+a*s.all)/(sum(w for _, w in Q)+a)/s.all)
+            rows.append(L)
+        near = C.Counter()
+        for f, w in (('m', 1), ('q', 2)):
+            for x, Q in s.links(p, f):
+                Q = [q for q in Q if q in s.ref]
+                if len(Q) <= 150:
+                    for q in Q: near[q] += w/np.log(2+len(Q))*(1 if D.city[q] == D.city[p] else .5)
+        v = {q: n**3 for q, n in sorted(near.items())}
+        rows.append(np.log((sum(n*D.lap[4][q] for q, n in v.items())+s.all)/(sum(v.values())+1)/s.all) if v else np.zeros(len(YEARS)))
+        return np.array(rows)
 
-def evaluate(D, tablets, hide_series):
-    R = []
-    for p in tablets:
-        m, lo, hi, u, b = D.predict(p, hide_series)
-        if u: R.append((D.Y[p], m, lo, hi, b, series(D.K, p)))
-    e = np.array([abs(r[0]-r[1]) for r in R]); eb = np.array([abs(r[0]-r[4]) for r in R])
-    return R, dict(tablets=len(R), median_error=float(np.median(e)), mean_error=round(float(e.mean()), 1), within_5=round(float((e <= 5).mean()), 3),
-        within_15=round(float((e <= 15).mean()), 3), over_40=round(float((e > 40).mean()), 3), baseline_median_error=float(np.median(eb)), baseline_mean_error=round(float(eb.mean()), 1))
+def posterior(X, w): L = w@X; P = np.exp(L-L.max()); return P/P.sum()
+def quantile(P, q): return int(YEARS[min(np.searchsorted(P.cumsum(), q), len(YEARS)-1)])
+def summary(P): return quantile(P, .5), quantile(P, .1), quantile(P, .9)
 
-def coverage(R):
-    """Calibrate on half of the publications, measure on the other half, 200 times."""
-    G, rg, cov, wid = sorted({r[5] for r in R}), random.Random(0), C.defaultdict(list), C.defaultdict(list)
-    for _ in range(200):
-        rg.shuffle(G); h = set(G[:len(G)//2]); q = quantiles([r for r in R if r[5] in h])
-        for r in R:
-            if r[5] in h: continue
-            i = wbin(r[3]-r[2]); lo, hi = r[2]-q[i], r[3]+q[i]; w = '<=50' if hi-lo <= 50 else '>50'
-            cov[w].append(lo <= r[0] <= hi); wid[w].append(hi-lo)
-    return {w: dict(coverage=round(float(np.mean(cov[w])), 3), median_width=float(np.median(wid[w]))) for w in cov}
+def fit(XS, ys, l2=.3):
+    """Weights that minimise the continuous ranked probability score, pulled towards modest values."""
+    w0 = np.array([.9]+[.4]*(len(XS[0])-1))
+    def f(w):
+        s, g = 0, np.zeros(len(w))
+        for X, y in zip(XS, ys):
+            P = posterior(X, w); c = P.cumsum(); r = c-(YEARS >= y); s += (r**2).sum(); g += 2*(np.cumsum(X*P, 1)-np.outer(X@P, c))@r
+        return s/len(XS)+l2*((w-w0)**2).sum(), g/len(XS)+2*l2*(w-w0)
+    return minimize(f, w0, jac=True, method='L-BFGS-B', bounds=[(0, 2)]*len(w0)).x
+
+def hide_publications(D, tablets, w1=None):
+    """Evidence for each tablet with every tablet of its publication hidden."""
+    X1, X = {}, {}; fold = lambda p: bucket('F'+D.series[p]) % FOLDS; M = {}
+    for i in range(FOLDS):
+        S = {D.series[p] for p in tablets if fold(p) == i}; M[i] = Model(D, {q for q in D.span if D.series[q] in S})
+        for p in tablets:
+            if fold(p) == i: X1[p] = M[i].evidence(p)
+    if w1 is None: w1 = fit([X1[p] for p in tablets if X1[p][1:].any()], [D.Y[p] for p in tablets if X1[p][1:].any()])
+    for i in range(FOLDS):
+        M[i].first_pass(w1)
+        for p in tablets:
+            if fold(p) == i and X1[p][1:].any(): X[p] = M[i].full(p)
+    return X, w1, fold
+
+def wbin(w): return 0 if w <= 20 else 1 if w <= 40 else 2 if w <= 70 else 3
+def widen(E): E = np.sort(E); return max(0, int(E[min(int(np.ceil((len(E)+1)*.8))-1, len(E)-1)]))
+def scores(e):
+    e = np.array(e); return dict(tablets=len(e), median_error=float(np.median(e)), mean_error=round(float(e.mean()), 1), within_5=round(float((e <= 5).mean()), 3),
+                                 within_15=round(float((e <= 15).mean()), 3), over_40=round(float((e > 40).mean()), 3))
+
+def train(D, tablets):
+    X, w1, fold = hide_publications(D, tablets); ps = sorted(X); R = {}
+    for i in range(FOLDS):
+        tr = [p for p in ps if fold(p) != i]; w = fit([X[p] for p in tr], [D.Y[p] for p in tr])
+        for p in ps:
+            if fold(p) == i: R[p] = summary(posterior(X[p], w))
+    Q = {b: widen([max(R[p][1]-D.Y[p], D.Y[p]-R[p][2]) for p in ps if wbin(R[p][2]-R[p][1]) == b]) for b in range(4)}
+    return w1, fit([X[p] for p in ps], [D.Y[p] for p in ps]), Q, R
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('data'); ap.add_argument('--out', default='results')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-    T, K = load(a.data); D = Dater(T, K)
-    test = [p for p in D.dated if is_witnessed(T[p])]
-    R, strict = evaluate(D, test, True); _, loose = evaluate(D, test, False); Q = quantiles(R)
-    ev = dict(texts=len(T), exactly_dated=len(D.dated), dated_contracts_with_witnesses=len(test), hiding_whole_publication=strict,
-              hiding_one_tablet=loose, ranges=coverage(R), widening=Q)
+    T, K = load(a.data); D = Corpus(T, K)
+    # 40% of the publications are kept for the test and play no part in training
+    held = [p for p in D.test if bucket('lock'+D.series[p]) < 40]; dev = [p for p in D.test if bucket('lock'+D.series[p]) >= 40]
+    w1, w, Q, R = train(D, dev); X, _, _ = hide_publications(D, held, w1); H = {p: summary(posterior(X[p], w)) for p in sorted(X)}
+    cov, table = C.defaultdict(list), []
+    for p, (m, lo, hi) in H.items():
+        q = Q[wbin(hi-lo)]; lo, hi = lo-q, hi+q; cov['<=50' if hi-lo <= 50 else '>50'].append((lo <= D.Y[p] <= hi, hi-lo, abs(m-D.Y[p])))
+        table.append(dict(cdli='P'+p, publication=K[p]['primary_publication'], true_bce=-D.Y[p], estimate_bce=-m, earliest_bce=-lo, latest_bce=-hi, error_years=abs(m-D.Y[p]), in_range='yes' if lo <= D.Y[p] <= hi else 'no'))
+    ev = dict(texts=len(T), exactly_dated=len(D.dated), dated_contracts_with_witnesses=len(D.test), development=scores([abs(R[p][0]-D.Y[p]) for p in R]),
+              test=scores([abs(H[p][0]-D.Y[p]) for p in H]), test_publications=len({D.series[p] for p in H}),
+              test_ranges={k: dict(tablets=len(v), coverage=round(float(np.mean([x[0] for x in v])), 3), median_width=float(np.median([x[1] for x in v])), median_error=float(np.median([x[2] for x in v]))) for k, v in cov.items()},
+              weights=[round(float(x), 3) for x in w], widening=Q)
     json.dump(ev, open(f'{a.out}/evaluation.json', 'w'), indent=1); print(json.dumps(ev, indent=1))
-    rows = []
+    save(f'{a.out}/test_tablets.csv', sorted(table, key=lambda r: (r['error_years'], r['cdli'])))
+    M = Model(D); M.first_pass(w1); rows = []
     for p in sorted(T):
-        if D.Y[p] is None and is_witnessed(T[p]) and not (king(K, p)[0] or '').strip('0 -x'):
-            m, lo, hi, u, _ = D.predict(p)
-            if not u: continue
-            q = Q[wbin(hi-lo)]
-            best = sorted(u, key=lambda f: (f[0][0] != 'p', len(f[1]), f[0]))[:6]
-            rows.append(dict(cdli='P'+p, publication=K[p]['primary_publication'], museum_no=K[p]['museum_no'], place=K[p]['provenience'].split(' (')[0],
-                estimate_bce=-m, earliest_bce=-(lo-q), latest_bce=-(hi+q), width_years=hi-lo+2*q, shared_people=len(u), father_son_matches=sum(f[0] == 'p' for f, _ in u),
-                evidence=' | '.join(' son of '.join(f[1:])+': '+', '.join(f'P{x} ({-D.Y[x]})' for x in qs[:3]) for f, qs in best)))
-    rows.sort(key=lambda r: (r['width_years'], r['cdli']))
-    with open(f'{a.out}/estimates_raw.csv', 'w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, rows[0].keys()); w.writeheader(); w.writerows(rows)
+        if p in D.span or not is_witnessed(T[p]) or (king(K, p)[0] or '').strip('0 -x'): continue
+        X = M.full(p)
+        if not X[1:5].any(): continue
+        m, lo, hi = summary(posterior(X, w)); q = Q[wbin(hi-lo)]
+        u = [(f, x, [z for z in L if z in M.ref]) for f in 'qm' for x, L in M.links(p, f)]; u = [z for z in u if z[2]]
+        date = lambda z: str(-D.span[z][0]) if D.Y[z] is not None else f'{-D.span[z][0]}-{-D.span[z][1]}'
+        best = sorted(u, key=lambda z: (z[0] != 'q', len(z[2]), z[1]))[:6]
+        rows.append(dict(cdli='P'+p, publication=K[p]['primary_publication'], museum_no=K[p]['museum_no'], place=K[p]['provenience'].split(' (')[0],
+            estimate_bce=-m, earliest_bce=-(lo-q), latest_bce=-(hi+q), width_years=hi-lo+2*q, shared_people=len(u), father_son_matches=sum(z[0] == 'q' for z in u),
+            evidence=' | '.join((' son of '.join(x) if f == 'q' else x)+': '+', '.join(f'P{z} ({date(z)})' for z in L[:3]) for f, x, L in best)))
+    rows.sort(key=lambda r: (r['width_years'], r['cdli'])); save(f'{a.out}/estimates_raw.csv', rows)
     print(len(rows), 'undated contracts estimated;', sum(r['width_years'] <= 50 for r in rows), 'with a range of 50 years or less')
+def save(path, rows):
+    with open(path, 'w', newline='', encoding='utf-8') as f: w = csv.DictWriter(f, rows[0].keys()); w.writeheader(); w.writerows(rows)
 if __name__ == '__main__': main()
