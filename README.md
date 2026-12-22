@@ -4,29 +4,30 @@ Many Old Babylonian contracts have lost their date. Their witnesses and parties 
 
 ## Results
 
-Forty percent of the publications were set aside for the test. Each test tablet was dated with every other tablet from its publication hidden, because tablets published together often come from one archive.
+**Test on held-out publications.** Forty percent of the publications in the first data file were set aside. Each test tablet was dated with every other tablet from its publication hidden, because tablets published together often come from one archive.
 
-| 163 test contracts sharing a person with a dated tablet from the same city | Median error | Mean error | Off by more than 40 years |
-| --- | --- | --- | --- |
-| This version | 7 years | 17.4 years | 13% |
-| Previous version | 8 years | 21.7 years | 14% |
-| Guess from the city alone | 51 years | 53.2 years | 56% |
+| Same 213 test contracts | Median error | Mean error |
+| --- | --- | --- |
+| This version | 10 years | 24.1 years |
+| Previous version | 11 years | 27.2 years |
 
-- The gain over the previous version is 4.3 years in the mean error (95% interval 0.3 to 10, resampling publications). Most of it comes from fewer very large errors. A typical contract is dated about as well as before.
-- This version also tries contracts that only share people with tablets from other cities or with undated tablets. With those included, the test has 213 contracts, a median error of 11 years and a mean error of 27.2. The extra 50 contracts are dated badly.
-- Ranges are meant to contain the true date 80% of the time. In the test, ranges of 50 years or less did so 85% of the time (98 contracts, median error 6 years). Wider ranges did so only 70% of the time. Do not rely on them.
+- The gain in the mean error is 3.1 years (95% interval 0.6 to 6.0, resampling publications).
+- Ranges are meant to contain the true date 80% of the time. Ranges of 50 years or less did so 80% of the time (121 contracts, median error 5 years). Wider ranges did so 70% of the time. Do not rely on them.
+- This set is not untouched. Earlier versions were tested on it several times, and this version was run on it twice: the second run added a rule that keeps kings named in oaths out of the evidence.
 
 `results/test_tablets.csv` lists every test tablet with its true and estimated date.
 
-**The test was run more than once.** The first run gave a mean error of 15.2 years, but parts of some date formulas had been left in the text. They were removed, word evidence was dropped so that only people count, and the test was repeated. Some of these tablets had also been used while developing the previous version.
+**Clean test of the previous version.** The first download missed legal texts that CDLI does not tag as Akkadian. They include 630 dated contracts that had never been used. On these the previous version had a median error of 13 years and a mean error of 21.1 (`results/new_records_test.csv`). A guess from the city alone had 27 and 38.4. The earlier README reported a median of 7 years, for 163 contracts sharing a person with a dated tablet from the same city. 13 is the fairer figure for that version.
 
-**Check against outside dates.** Ten tablets with no date on CDLI are dated in ARCHIBAB (`results/blind_check.csv`). In eight the range is 50 years or less. All ten ranges contain or overlap the ARCHIBAB date, although one estimate is 38 years off. These tablets were also used to check the previous version.
+**There is no clean test of this version yet.** The 630 contracts were used to develop it. In cross-validation by publication on 1,230 development contracts, the median error is 8 years and the mean 15.3. The previous version had 10 and 17.6 with the same data. These figures are somewhat optimistic, because several variants were compared on the same contracts.
+
+**Check against outside dates.** Ten tablets with no date on CDLI are dated in ARCHIBAB (`results/blind_check.csv`). Nine of the ten ranges contain or overlap the ARCHIBAB date. The previous version had ten of ten, with wider ranges in most cases. These tablets were also used to check earlier versions.
 
 **Tablets that came later.** The first version claimed a median error of 8 years. On 121 contracts that CDLI added or dated afterwards it was 12 (`results/later_tablets_test.csv`), which is why whole publications are now hidden in the test.
 
 ## New estimates
 
-`results/estimates.csv` lists 75 contracts with a range of 50 years or less and no date on CDLI on 22 December 2026. The previous version had 55. The column `archibab_2026_12_22` says what was found in ARCHIBAB: 9 are listed there without a date, 6 were not found by museum number, and 60 were not checked. Some may already have been dated in print.
+`results/estimates.csv` lists 237 contracts with a range of 50 years or less and no exact date or king on CDLI on 22 December 2026. The previous version had 75. Most of the increase comes from the added texts. The column `archibab_2026_12_22` says what was found in ARCHIBAB: 7 are listed there without a date, 6 were not found by museum number, and 224 were not checked. Some may already have been dated in print.
 
 `results/estimates_raw.csv` holds every estimate, including wide ranges and tablets dated elsewhere.
 
@@ -35,17 +36,17 @@ Forty percent of the publications were set aside for the test. Each test tablet 
     npm install cdli-api-client
     node download.js
     pip install numpy scipy
-    python ob_dating.py ob.ndjson
+    python ob_dating.py ob.ndjson ob_legal.ndjson
 
 The data is not included here. Results will change as CDLI is updated.
 
 ## How it works
 
-1. Remove the date formula, then collect names that follow markers such as *igi* (witness), *dumu* (son of) and *ki* (from), and father-son pairs. Common spelling variants are merged.
+1. Remove the date formula, then collect names that follow markers such as *igi* (witness), *dumu* (son of) and *ki* (from), and father-son pairs. Common spelling variants are merged. Names whose damaged signs the editor restored are used, father-son pairs are followed across lines and on seals, and a word that usually follows a marker elsewhere counts as a name without one.
 2. Find dated tablets that share a name or a pair. Tablets from the same city and from other cities are weighed separately. Tablets dated only to a reign count as spread over that reign.
 3. Estimate the undated tablets once, and let those with a fairly narrow range help date the others.
 4. Give extra weight to tablets that share several people with the contract.
-5. Combine this with how the city's dated tablets are spread over time. The weights are fitted on the other 60% of the publications.
+5. Combine this with how the city's dated tablets are spread over time. The weights are fitted on the other 60% of the publications and on the second data file.
 6. Widen the ranges to match the error measured there.
 
 Copies of the same contract are never used as evidence. Years follow the Middle Chronology.

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Estimate dates for undated Old Babylonian contracts from the people named in them.
 
-Input:  ob.ndjson, saved from cdli.earth by download.js.
-Output: results/evaluation.json, results/estimates_raw.csv
-Usage:  python ob_dating.py ob.ndjson
+Input:  ob.ndjson and ob_legal.ndjson, saved from cdli.earth by download.js.
+Output: results/evaluation.json, results/test_tablets.csv, results/estimates_raw.csv
+Usage:  python ob_dating.py ob.ndjson ob_legal.ndjson
 """
 import argparse, collections as C, csv, hashlib, json, os, re
 import numpy as np
@@ -28,7 +28,7 @@ REIGN = {'Sumu-la-El': (-1880, -1845), 'Sumu-la-el': (-1880, -1845), 'Sabium': (
          'Rim-Sin': (-1822, -1763), 'Warad-Sin': (-1834, -1823)}
 FOLDS = 10
 # Evidence from dated tablets: feature (m = name, q = father-son pair), kernel width in years, smoothing, same city or another one
-PARTS = [('m', 8, 2, 'same'), ('q', 4, .5, 'same'), ('m', 16, 5, 'other'), ('q', 8, 1, 'other')]
+PARTS = [('m', 5, 2, 'same'), ('q', 3, .5, 'same'), ('m', 12, 5, 'other'), ('q', 6, 1, 'other')]
 # Evidence from undated tablets that were estimated in a first pass
 SECOND = [('m', 8, 3), ('q', 4, 1)]
 
@@ -113,20 +113,52 @@ def without_date(lines):
 def same_spelling(s):
     s = re.sub(r'(^|-)sin(?=-|$)', r'\1{d}suen', s).replace('ARAD2', 'ARAD').replace('i-li2', 'i3-li2')
     return re.sub(r'(?<=[a-z,])\d+(?=-|$)', '', s)
-def people(lines):
-    f = features(without_date(lines))
-    return {'m': {same_spelling(x[1]) for x in f if x[0] == 'n'}, 'q': {(same_spelling(x[1]), same_spelling(x[2])) for x in f if x[0] == 'p'}}
+OATH = re.compile(r'in-pa|it-mu|tesz2|\bmu {d}|\bnisz ')
+EARLY = re.compile(r'(su-mu-la-(el|dingir|il)|sa-bi-(um|u)|a-pil-{d}suen|{d}suen-mu-ba-li-it,?|ri-im-{d}suen|ARAD-{d}suen|im-me-ru-um|su-mu-a-bu-um|su-mu-el|{d}suen-i-din-nam|{d}suen-e-ri-ba-am|s,il-li-{d}iszkur)$')
+DAMAGED = re.compile(r'\[|\]|\bx\b|\.\.\.|\(|\)|/|\|')
+def restored(lines):
+    """Drop the brackets around signs that the editor restored in full. Lines with a gap keep theirs."""
+    return [l if re.search(r'\[[^\]]*(\.\.\.|\bx\b)', l) else re.sub(r'[\[\]]', '', l) for l in lines]
+def join(lines):
+    """Put a line that starts with dumu (son of) back on the line with the name before it. Common on seals."""
+    out = []
+    for l in lines:
+        if out and LINE.match(l) and LINE.match(out[-1]) and re.match(r"^\S+\s+_?dumu(-munus)?[#_ ]", l) and 'dumu' not in out[-1]:
+            w = tokens(out[-1])
+            if w and '-' in w[-1]: out[-1] += ' '+re.sub(r"^\S+\s+", '', l); continue
+        out.append(l)
+    return out
+def words(lines):
+    for l in lines:
+        for t in tokens(l):
+            c = clean(t).replace('{disz}', '')
+            if '-' in c: yield c
+def lexicon(texts):
+    """Words that usually follow a marker such as igi or dumu. They count as names without the marker too."""
+    marked, total = C.Counter(), C.Counter()
+    for lines in texts:
+        L = without_date(restored(lines)); marked.update(same_spelling(x) for x in names(L)); total.update(same_spelling(x) for x in words(L))
+    return {x for x in marked if marked[x] >= 3 and marked[x] >= .4*total[x]}
+def people(lines, lex):
+    """m: names (and a few titles), q: father-son pairs."""
+    L = without_date(restored(lines)); J = join(L); f = features(J); q = {(same_spelling(x[1]), same_spelling(x[2])) for x in f if x[0] == 'p'}
+    m = {same_spelling(x[1]) for x in f if x[0] == 'n'} | {x for p in q for x in p}
+    m |= {same_spelling(x) for x in names(J) if x.startswith('ARAD') and not KINGS.search(x)}
+    # Oaths name the king, and undated tablets rarely keep the oath, so unmarked words near one are not used.
+    near = {i+k for i, l in enumerate(L) if OATH.search(re.sub(r'[#!?_<>]', '', l)) for k in range(-3, 2)}
+    m |= {x for x in (same_spelling(c) for i, l in enumerate(L) if i not in near for c in words([l]) if not KINGS.search(c) and not EARLY.match(same_spelling(c))) if x in lex}
+    return {'m': {x for x in m if not DAMAGED.search(x)}, 'q': {p for p in q if not DAMAGED.search(p[0]+p[1])}}
 def bucket(s): return int(hashlib.md5(s.encode()).hexdigest(), 16) % 100
 
 DIST = abs(YEARS[:, None]-YEARS[None, :])
-LAP = {h: np.exp(-DIST/h)/(2*h) for h in (4, 8, 16)}
+LAP = {h: np.exp(-DIST/h)/(2*h) for h in (3, 4, 5, 6, 12)}
 WIDE = np.exp(-.5*(DIST/15)**2)
 SPREAD = {h: np.exp(-DIST/h)/np.exp(-DIST/h).sum(0) for h in (4, 8)}
 
 class Corpus:
     """Everything that does not depend on which tablets are hidden."""
     def __init__(s, T, K):
-        s.T, s.K = T, K; s.Y = {p: year(K, p) for p in T}; s.F = {p: people(T[p]) for p in T}
+        s.T, s.K = T, K; s.Y = {p: year(K, p) for p in T}; lex = lexicon(T.values()); s.F = {p: people(T[p], lex) for p in T}
         s.city = {p: city(K, p) for p in T}; s.series = {p: series(K, p) for p in T}; s.span, s.idx = {}, {'m': C.defaultdict(list), 'q': C.defaultdict(list)}
         for p in T:
             k = king(K, p)[0]
@@ -242,11 +274,14 @@ def train(D, tablets):
     return w1, fit([X[p] for p in ps], [D.Y[p] for p in ps]), Q, R
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('data'); ap.add_argument('--out', default='results')
+    ap = argparse.ArgumentParser(); ap.add_argument('data', nargs='+'); ap.add_argument('--out', default='results')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-    T, K = load(a.data); D = Corpus(T, K)
-    # 40% of the publications are kept for the test and play no part in training
-    held = [p for p in D.test if bucket('lock'+D.series[p]) < 40]; dev = [p for p in D.test if bucket('lock'+D.series[p]) >= 40]
+    T, K = load(a.data[0]); first = set(K)
+    for f in a.data[1:]:
+        t, k = load(f); T.update({p: x for p, x in t.items() if p not in K}); K.update({p: x for p, x in k.items() if p not in K})
+    D = Corpus(T, K)
+    # Test: 40% of the publications, tablets of the first file only. The second file was added later and is used for development.
+    held = [p for p in D.test if p in first and bucket('lock'+D.series[p]) < 40]; dev = sorted(set(D.test)-set(held))
     w1, w, Q, R = train(D, dev); X, _, _ = hide_publications(D, held, w1); H = {p: summary(posterior(X[p], w)) for p in sorted(X)}
     cov, table = C.defaultdict(list), []
     for p, (m, lo, hi) in H.items():
