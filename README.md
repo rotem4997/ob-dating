@@ -4,33 +4,35 @@ Many Old Babylonian contracts have lost their date. Their witnesses and parties 
 
 ## Results
 
-**This is version 8.** It corrects how sure the model is. The estimated dates hardly change (one year in the median). Each estimate has a reliability grade and a second, wider range.
+**This is version 9.** It limits how much certainty a long list of names can add. The published dates move by one year at most. Each estimate has a reliability grade and a second, wider range.
 
 The grade comes from the probability the model gives to the ten years on each side of its estimate (`chance_within_10_years`): A from 85%, B from 65%, C from 40%, D below that. Places with fewer than five dated texts always get D. The cut-offs have not changed since version 7, which introduced them.
 
-**What was wrong.** In version 7, estimates with grade A missed by more than ten years more often when many people were shared, not less, typically by 20 to 27 years. People are active for decades, so all the evidence for a contract can be off together by part of a career. The model counted it as independent. Version 8 blurs each estimate over part of a career, by an amount learned from dated contracts that depends on the evidence.
+**What version 9 changes.** Every shared name used to add certainty, without limit. A sheep record from Ur (YOS 5 1), tried with 44 names from a printed index, got grade A and was about 200 years off. Now names and father-son pairs beyond 25 add nothing more, and the same record gets grade D with a wide range that reaches its true date. No document in the published list had this problem. The longest one, CT 47 68, stays at grade B with a lower chance. In cross-validation the change in accuracy is not significant (mean error 13.4 years before, 13.5 after).
+
+**What version 8 corrected.** In version 7, estimates with grade A missed by more than ten years more often when many people were shared, not less, typically by 20 to 27 years. People are active for decades, so all the evidence for a contract can be off together by part of a career. The model counted it as independent. Version 8 blurs each estimate over part of a career, by an amount learned from dated contracts that depends on the evidence.
 
 Cross-validation on dated contracts, whole publication hidden (strict):
 
 | Grade | Dated contracts | Median error | Mean error | Within 10 years | Off by more than 40 | Wide range holds |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 380 | 3 years | 5.0 years | 88% | 0.8% | 94% |
-| B | 490 | 6 years | 9.7 years | 71% | 2.7% | 96% |
-| C | 494 | 9 years | 14.6 years | 55% | 6.9% | 96% |
-| D | 400 | 18 years | 24.5 years | 32% | 18.5% | 94% |
+| A | 380 | 3 years | 5.1 years | 88% | 0.8% | 94% |
+| B | 501 | 5 years | 9.9 years | 72% | 3.0% | 96% |
+| C | 493 | 9 years | 14.3 years | 55% | 6.5% | 96% |
+| D | 390 | 18 years | 25.1 years | 30% | 19.5% | 94% |
 
 The same with other dated texts of the publication visible, which is closer to how undated documents are estimated:
 
 | Grade | Dated contracts | Median error | Mean error | Within 10 years | Off by more than 40 | Wide range holds |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 832 | 2 years | 4.4 years | 90% | 0.7% | 93% |
-| B | 408 | 6 years | 9.9 years | 70% | 2.7% | 95% |
-| C | 308 | 8 years | 13.1 years | 61% | 6.2% | 95% |
-| D | 217 | 16 years | 24.5 years | 34% | 17.5% | 94% |
+| A | 830 | 2 years | 4.4 years | 90% | 0.7% | 93% |
+| B | 410 | 6 years | 9.8 years | 70% | 2.7% | 95% |
+| C | 303 | 8 years | 13.0 years | 61% | 5.6% | 95% |
+| D | 222 | 16 years | 24.5 years | 34% | 18.0% | 95% |
 
-- Against version 7, the wide range in grade A holds 94% of the time instead of 90% in the strict test. It is meant to hold 95%.
-- With other texts of the publication visible, grade A grows from 619 to 832 contracts and its share within 10 years falls from 92% to 90%.
-- In the strict test the overall gain in log score is not significant (0.027, 95% interval -0.003 to 0.046). With other texts visible it is (0.051, 0.020 to 0.089).
+- For version 8 against version 7, the wide range in grade A holds 94% of the time instead of 90% in the strict test. It is meant to hold 95%.
+- With other texts of the publication visible, grade A grew from 619 to 832 contracts and its share within 10 years fell from 92% to 90%.
+- In the strict test the overall gain of version 8 in log score is not significant (0.027, 95% interval -0.003 to 0.046). With other texts visible it is (0.051, 0.020 to 0.089).
 - These are development results, not a clean test.
 - Contracts from before about 1840 BCE are still dated too late, and their ranges are too narrow: the strict wide range held only about two thirds of 42 such contracts. Few dated texts are that early.
 - Grade A is not a guarantee. Of the 18 undated tablets checked in ARCHIBAB, 11 have grade A, and the wide range misses for two of them: MC 3 51 (estimate off by 11 years) and UET 5 124 (26 years). VS 18 7 has grade B and is off by 49 years.
@@ -93,6 +95,25 @@ This is not exactly version 8 as published. There was no wording to use, and nam
 - Few of these tablets get grade A without the wording: 15, of which 10 are within ten years. Of the 250 with grade B, 66% are.
 - The indexes are not ours to republish, so neither they nor an extract are included here.
 
+**Two more tests on names only, one of them failed.** The same was done with 216 exactly dated tablets from YOS 5, YOS 8, BE 6/1 and BE 6/2 whose text CDLI does not have. The indexes were read by OCR. Each tablet was dated with its whole volume hidden. Half were locked for a test, with the rules written first.
+
+| Tablets dated by both methods | Method of version 8, mean error | ProsopyEstimation, mean error |
+| --- | --- | --- |
+| First half, 101 tablets, clean test | 26.2 years | 40.7 years |
+| Second half, 100 tablets, not fully clean | 30.0 years | 50.0 years |
+
+- On all it could date, the method had a median error of 20 years and a mean of 28.9 in the first half (106 tablets), and 19 and 30.5 in the second (107).
+- A new variant, meant to correct the ranges, failed the first test: its mean error was 66.6 years. An index name was linked once for every spelling of it, so one person counted many times.
+- With that fixed, the variant was tested on the second half. Its 80% ranges held 67% of the time instead of 55%, and its 95% ranges 93.5% instead of 84%. The error itself did not improve significantly (mean 28.2 years).
+- The second test is not fully clean. Its tablets had never been scored, but they were used as evidence in one development run, and the fault was found on the other half of the same volumes.
+- This variant is only for tablets known from names alone. It is not in this repository and does not affect the published estimates.
+
+**Outside check against a printed register.** Some tablets of BE 6/2 have no date on CDLI, but the volume's own register gives one. Their estimates, from names only, were fixed before the register was read. For 17 of them it gives an exact year: median error 9 years, mean 19.9, ten within ten years, the worst off by 94. The 95% range held 15 of the 17.
+
+**Check on contracts dated only to a king.** 235 contracts with a text are dated on CDLI to a reign without an exact year. They had never been scored. Version 8 dated them with the publication hidden. The 95% range reached the reign for 93% of them. The estimate fell inside the reign, or within ten years of it, for 36 of 42 contracts with grade A and 60 of 74 with grade B. This is easier than hitting an exact year.
+
+**Weak spot: Abi-eshuh.** Few dated tablets come from his reign (1711 to 1684 BCE). When only names are known, thin evidence leaves such tablets in the busier reign before him, some 30 years too early. The 24 contracts of his with a text, among the 235 above, show no such bias.
+
 **Weak spot: early texts.** Eighteen contracts name an early local king of Sippar (Immerum, Ilumma-ila or Buntahtun-ila), so they should be earlier than about 1845 BCE. They were never used before. Version 8 dates them about 20 years too late on average. Spreading the city's dates more evenly over the years cut this to about 14 years, but made the older held-out set worse (mean 18.3 years against 16.4), so it is not used. Treat estimates between about 1850 and 1800 BCE as possibly too late.
 
 **Weak spot: places with few dated texts.** In version 5, when a city had fewer than five dated texts to learn from, only 58% of the narrow ranges held the true date (24 contracts, nearly all from Kutalla). Estimates from such places are marked in the `warning` column and should not be relied on.
@@ -111,7 +132,7 @@ This is not exactly version 8 as published. There was no wording to use, and nam
 
 `results/clean_test.csv` lists every contract with its true and estimated date. These contracts have since been added to the development data, so a clean test of a later version will need new ones.
 
-**Older held-out set.** On 214 contracts from publications set aside in the first data file, the median error is 7 years and the mean 16.4. Versions 6 and 7 had 7 and 16.2, version 5 had 8 and 17.8. This set has been used many times. `results/test_tablets.csv` lists it.
+**Older held-out set.** On 214 contracts from publications set aside in the first data file, the median error is 7 years and the mean 16.5. Version 8 had 7 and 16.4, versions 6 and 7 had 7 and 16.2, version 5 had 8 and 17.8. This set has been used many times. `results/test_tablets.csv` lists it.
 
 **Is the wording model reading leftover dates?** It only sees the lines before the first witness and the witness lines, because dates come after the witnesses. Lines near an oath, names of kings, and month and day words are removed. The gain stayed after these cuts.
 
@@ -123,7 +144,7 @@ This is not exactly version 8 as published. There was no wording to use, and nam
 
 ## New estimates
 
-`results/estimates.csv` lists 357 documents with a range of 50 years or less, no exact date or king on CDLI on 22 December 2026, and no readable year name. The 18 tablets found dated in ARCHIBAB are left out. Version 7 had 285; the corrected ranges add 76 and remove 4. The list is sorted by grade: 125 A, 124 B, 92 C and 16 D. Fourteen carry a warning about places with few dated texts. The column `archibab_2026_12_22` says what was found in ARCHIBAB: 17 are listed there without a date, 10 were not found, and 330 were not checked. Some may already have been dated in print. The list includes administrative texts with witnesses.
+`results/estimates.csv` lists 354 documents with a range of 50 years or less, no exact date or king on CDLI on 22 December 2026, and no readable year name. The 18 tablets found dated in ARCHIBAB are left out. Version 8 had 357: three now have a wider range and drop out. The list is sorted by grade: 123 A, 124 B, 91 C and 16 D. Thirteen carry a warning about places with few dated texts. The column `archibab_2026_12_22` says what was found in ARCHIBAB: 17 are listed there without a date, 10 were not found, and 327 were not checked. Some may already have been dated in print. The list includes administrative texts with witnesses.
 
 `results/estimates_raw.csv` holds every estimate, including wide ranges and tablets dated elsewhere. The columns `earliest_95_bce` and `latest_95_bce` give the wide range.
 
@@ -144,7 +165,7 @@ The data is not included here. Results will change as CDLI is updated. Repeated 
 3. Give extra weight to tablets that share several people with the contract. Allow for a generation between tablets when the same name is a father in one and active in the other. Tablets with close museum numbers add a little. A name together with a title, such as scribe or overseer, counts as extra evidence.
 4. Learn from the dated contracts how wording and spelling changed over time, with names and numbers masked, and add that as one more piece of evidence.
 5. Combine this with how the city's dated tablets are spread over time. The weights are fitted on the other 60% of the publications and on the second data file.
-6. Correct how sure the estimate is, allowing for evidence that is off together by part of a career, and widen the ranges to match the error measured on dated contracts.
+6. Limit what more than 25 shared names can add. Then correct how sure the estimate is, allowing for evidence that is off together by part of a career, and widen the ranges to match the error measured on dated contracts.
 
 Copies of the same contract are never used as evidence. Years follow the Middle Chronology.
 

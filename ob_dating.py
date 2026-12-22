@@ -40,6 +40,8 @@ ROLES = {'aa': (0, 6), 'fa': (22, 14), 'af': (-22, 14), 'ff': (0, 12)}
 TITLED = [(4, .7, 'same'), (6, 1.5, 'other')]
 NOT_TITLES = {'dumu', 'dumu-munus', 'u3', 'igi', 'ki', 'sza', 'a-na', 'i-na', 'kiszib3', 'kiszib', 'szu', 'dumu-mesz', 'it-ti', 'e2', 'da', 'ARAD', 'szesz', 'szesz-a-ni', 'szesz-ni',
               'i3-la2-e', 'in-szi-sa10', 'u2-sze-s,i2', 'ba-an-ti', '...', 'x', 'mu', 'iti', 'sag-bi', 'ka-ni-ik'}
+# Shared names and father-son pairs beyond this number add no more certainty
+MOST = 25
 # Museum numbers close to each other often come from the same find or purchase
 LOTS = (100, 1000)
 # Wording model: 20-year periods, and the starting weights of all rows
@@ -331,7 +333,12 @@ class Model:
     def rows(s, ps, skip=()):
         """Everything, for the tablets that share at least one person with a dated tablet."""
         X = {p: s.full(p) for p in ps}; ps = [p for p in ps if X[p][1:5].any()]; W = s.style(ps, skip) if ps else {}
-        return {p: np.vstack([X[p], s.more(p), W[p], s.offices(p)]) for p in ps}
+        return {p: s.limit(p, np.vstack([X[p], s.more(p), W[p], s.offices(p)])) for p in ps}
+    def limit(s, p, X):
+        """Shared names are counted one by one, so a long list of names would look certain. Beyond MOST links the rows built from names stop growing."""
+        links = np.expm1(s.amount(p)[2:5]).sum(); by_name = np.r_[1:1+len(PARTS), len(PARTS)+2:len(PARTS)+2+len(ROLES), len(X)-len(TITLED):len(X)]
+        if links > MOST: X[by_name] *= MOST/links
+        return X
     def style(s, ps, skip=()):
         """One row per tablet: how much more likely each year is given the wording. Learned from dated contracts, copies of `ps` left out."""
         D = s.D; ex = set(skip).union(*(D.copies(p) for p in ps)); tr = [p for p in D.test if p in s.ref and p not in ex]
