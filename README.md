@@ -4,12 +4,27 @@ Many Old Babylonian contracts have lost their date. Their witnesses and parties 
 
 ## Results
 
-**This is version 6.** It adds 579 exact dates that were already in CDLI's data but not usable before (`results/new_dates.csv`):
+**This is version 7.** The dates are the same as in version 6. What is new is a reliability grade and a second, wider range for each estimate, so that a reader can tell a solid estimate from a guess.
+
+The grade comes from the probability the model gives to the ten years on each side of its estimate: A from 85%, B from 65%, C from 40%, D below that. Places with fewer than five dated texts always get D, because there the model can be sure and wrong. The cut-offs were chosen before looking at the results. This is what each grade was worth in cross-validation on dated contracts, with the whole publication hidden:
+
+| Grade | Dated contracts | Median error | Mean error | Within 10 years | Off by more than 40 | Wide range holds | Undated documents |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A | 401 | 3 years | 5.4 years | 86% | 0.5% | 90% | 99 |
+| B | 430 | 5.5 years | 10.0 years | 72% | 3.5% | 94% | 100 |
+| C | 513 | 8 years | 13.5 years | 60% | 5.5% | 96% | 169 |
+| D | 420 | 17.5 years | 24.5 years | 32% | 19.8% | 94% | 335 |
+
+- These are development results, not a clean test.
+- The wide range is meant to hold the true year 95% of the time. In grade A it does so only about 90% of the time.
+- Grade A is not a guarantee. Of the 18 undated tablets checked in ARCHIBAB, 11 have grade A, and for two of them the wide range misses the date there, where the estimate is off by 12 years (MC 3 51) and 26 years (UET 5 124).
+
+**Version 6** added 579 exact dates that were already in CDLI's data but not usable before (`results/new_dates.csv`):
 
 - 399 tablets dated to kings the model did not know, such as Sumu-el of Larsa, Damiq-ilishu of Isin and Rim-Anum of Uruk.
 - 180 tablets with a year name in the text and no usable date in the catalogue. `read_years.py` compares it with year names on dated tablets. On dated tablets, with their own publication left out, this reading was within a year in 97% of cases. Four of these tablets are also dated in ARCHIBAB, and all four dates agree.
 
-It also uses titles: "Ilshu-bani the scribe" is matched as one person.
+It also began to use titles: "Ilshu-bani the scribe" is matched as one person.
 
 | Cross-validation, 1,765 development contracts | Median error | Mean error |
 | --- | --- | --- |
@@ -53,15 +68,15 @@ After that test the new dates were added. In cross-validation the mean error on 
 
 **Kings in oaths.** Some undated contracts name the king by whom the parties swear. The model does not see him. Twelve such contracts had an estimate, and all twelve ranges overlapped his reign. Afterwards the king was used to narrow the estimates of these contracts only (`king_in_oath`). He is never used in the tests.
 
-**Check against outside dates.** Eighteen tablets that still have no date in the data used here are dated in ARCHIBAB. Six were checked early on (`results/blind_check.csv`): five ranges contain or overlap the ARCHIBAB date. Twelve come from a random sample of the estimates of version 3: nine ranges fit. None of the 18 is a clean test of this version.
+**Check against outside dates.** Eighteen tablets that still have no date in the data used here are dated in ARCHIBAB. Six were checked early on (`results/blind_check.csv`): five ranges contain or overlap the ARCHIBAB date. Twelve come from a random sample of the estimates of version 3: nine ranges fit. None of the 18 is a clean test of this version. These counts refer to the narrower range.
 
 **Earlier tests.** `results/new_records_test.csv` (version 2 on 630 new contracts, median 13 years) and `results/later_tablets_test.csv` (version 1 on 121 later ones, median 12) are kept for reference.
 
 ## New estimates
 
-`results/estimates.csv` lists 285 documents with a range of 50 years or less, no exact date or king on CDLI on 22 December 2026, and no readable year name. Version 5 had 346, and 37 of those now have a date from their own year name. Weights and ranges for these estimates come from the second row of the table above. Six of the 285 carry the warning about places with few dated texts. The column `archibab_2026_12_22` says what was found in ARCHIBAB: 18 are listed there without a date, 10 were not found, and 257 were not checked. Some may already have been dated in print. The list includes administrative texts with witnesses.
+`results/estimates.csv` lists 285 documents with a range of 50 years or less, no exact date or king on CDLI on 22 December 2026, and no readable year name. Version 5 had 346, and 37 of those now have a date from their own year name. Weights and ranges for these estimates come from the second row of the table above. Six of the 285 carry the warning about places with few dated texts. The column `archibab_2026_12_22` says what was found in ARCHIBAB: 18 are listed there without a date, 10 were not found, and 257 were not checked. The list is sorted by grade: 88 A, 97 B, 91 C and 9 D. Some may already have been dated in print. The list includes administrative texts with witnesses.
 
-`results/estimates_raw.csv` holds every estimate, including wide ranges and tablets dated elsewhere.
+`results/estimates_raw.csv` holds every estimate, including wide ranges and tablets dated elsewhere. The columns `earliest_95_bce` and `latest_95_bce` give the wide range.
 
 ## Run it
 
@@ -71,7 +86,7 @@ After that test the new dates were added. In cross-validation the mean error on 
     python read_years.py ob.ndjson ob_texts.ndjson
     python ob_dating.py ob.ndjson ob_texts.ndjson --dates new_dates.csv
 
-The data is not included here. Results will change as CDLI is updated.
+The data is not included here. Results will change as CDLI is updated. Repeated runs on the same data can differ by a year.
 
 ## How it works
 
