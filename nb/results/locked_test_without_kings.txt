@@ -1,0 +1,13 @@
+KINGS False level 0.59
+-- LOCKED: 1955 tablets, 16 archives
+   {'model': 'theirs', 'n': 1955.0, 'hit': 63.84, 'median': 3.382352941176464, 'mean': 5.67, 'over20': 3.79, 'width': 8.55}
+   {'model': 'ours', 'n': 1955.0, 'hit': 74.07, 'median': 2.0, 'mean': 4.81, 'over20': 3.07, 'width': 7.85}
+-- without Egibi: 640 tablets, 15 archives
+   {'model': 'theirs', 'n': 640.0, 'hit': 48.91, 'median': 5.5, 'mean': 7.84, 'over20': 7.03, 'width': 9.24}
+   {'model': 'ours', 'n': 640.0, 'hit': 62.34, 'median': 5.0, 'mean': 8.06, 'over20': 7.5, 'width': 11.14}
+-- without likely copies: 1862 tablets, 16 archives
+   {'model': 'theirs', 'n': 1862.0, 'hit': 62.57, 'median': 3.5, 'mean': 5.81, 'over20': 3.97, 'width': 8.58}
+   {'model': 'ours', 'n': 1862.0, 'hit': 73.47, 'median': 2.0, 'mean': 4.98, 'over20': 3.22, 'width': 8.11}
+exact hit, no tolerance 0.538 0.661
+hit gain 0.102 by tablet [0.079 0.126] by archive [0.078 0.182]
+mean error gain 0.855 by tablet [0.472 1.18 ] by archive [-1.67   1.286]

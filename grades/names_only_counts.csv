@@ -1,0 +1,15 @@
+test,version,grade,tablets,within_10_years,more_than_25_years_off
+"YOS 12, 13",8,A,15,10,0
+"YOS 12, 13",8,B,250,165,28
+"YOS 12, 13",8,C,266,118,79
+"YOS 12, 13",8,D,104,17,63
+"YOS 5, 8, BE 6",8,A,13,7,1
+"YOS 5, 8, BE 6",8,B,34,9,13
+"YOS 5, 8, BE 6",8,C,41,5,19
+"YOS 5, 8, BE 6",8,D,18,4,6
+YOS 14,18,B,6,0,6
+YOS 14,18,C,14,2,12
+YOS 14,18,D,43,3,33
+Kohler and Ungnad,18,B,5,4,0
+Kohler and Ungnad,18,C,23,5,9
+Kohler and Ungnad,18,D,72,13,43
